@@ -77,6 +77,24 @@ function sonidoGamer(tipo){
     if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }
     if(audioCtx.state==='suspended'){ audioCtx.resume(); }
     var ctx=audioCtx;
+    if(tipo==='wah'||tipo==='mario'||tipo==='racha20'||tipo==='fanfarria30'){
+      var seq=[];
+      if(tipo==='wah') seq=[[392,0,0.35,'sawtooth'],[370,350,0.35,'sawtooth'],[349,700,0.35,'sawtooth'],[311,1050,0.6,'sawtooth']];
+      if(tipo==='mario') seq=[[659,0,0.25,'square'],[784,120,0.25,'square'],[1318,240,0.25,'square'],[1046,360,0.25,'square'],[1174,480,0.25,'square'],[1568,700,0.5,'square']];
+      if(tipo==='racha20') seq=[[523,0,0.28,'square'],[659,130,0.28,'square'],[784,260,0.28,'square'],[1046,390,0.28,'square'],[784,520,0.28,'square'],[1046,650,0.28,'square'],[1318,780,0.28,'square'],[1568,910,0.4,'square']];
+      if(tipo==='fanfarria30') seq=[[523,0,0.3,'square'],[523,150,0.3,'square'],[523,300,0.3,'square'],[659,450,0.3,'square'],[784,600,0.3,'square'],[1046,750,0.3,'square'],[784,900,0.3,'square'],[1046,1050,0.3,'square'],[1174,1200,0.3,'square'],[1318,1350,0.3,'square'],[1568,1500,0.3,'square'],[2093,1700,0.6,'square']];
+      seq.forEach(function(n){
+        setTimeout(function(){
+          var o=ctx.createOscillator(), g=ctx.createGain();
+          o.type=n[3]; o.frequency.value=n[0];
+          g.gain.setValueAtTime(0.14,ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+n[2]);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(); o.stop(ctx.currentTime+n[2]);
+        }, n[1]);
+      });
+      return;
+    }
     var o=ctx.createOscillator(), g=ctx.createGain();
     o.connect(g); g.connect(ctx.destination);
     var t=ctx.currentTime;
@@ -262,22 +280,22 @@ fechas:[
 ['¿Que hace YEAR(fecha)?','Saca solo el año',['Saca el mes','Saca el dia','Borra'],'YEAR = año.'],
 ['¿Que hace MONTH(fecha)?','Saca solo el mes',['Saca el año','Saca el dia','Borra'],'MONTH = mes.'],
 ['V o F: Las fechas van entre comillas.','Verdadero',['Falso'],'Verdadero. 2024-01-01 va con comillas.'],
-['V o F: julianday sirve para restar fechas.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: julianday sirve para restar fechas.','Verdadero',['Falso],'Verdadero.'],
 ['¿Como se restan fechas?','julianday(fecha2) - julianday(fecha1)',['fecha2 - fecha1','fecha2 + fecha1','Ninguna'],'julianday para restar.'],
 ['¿Que formato tiene una fecha?','aaaa-mm-dd',['dd-mm-aaaa','mm-dd-aaaa','Ninguno'],'aaaa-mm-dd.'],
 ['¿Que hace BETWEEN con fechas?','Busca fechas entre 2 fechas',['Busca numeros','Busca texto','Borra'],'BETWEEN con fechas.'],
-['V o F: YEAR(played_at) = 2024 trae solo 2024.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: YEAR(played_at) = 2024 trae solo 2024.','Verdadero',['Falso],'Verdadero.'],
 ['¿Que hace MONTH = 5?','Trae solo mayo',['Trae solo 2024','Trae todo','Borra'],'5 = mayo.']
 ],
 joins:[
 ['¿Que hace INNER JOIN?','Junta 2 tablas, solo los que tienen pareja',['Trae todos aunque no tengan pareja','Pega resultados','Borra'],'INNER = solo parejas.'],
 ['¿Que hace LEFT JOIN?','Trae TODOS los de la izquierda, aunque no tengan pareja',['Solo parejas','Pega resultados','Borra'],'LEFT = izquierda completa.'],
 ['¿Que hace ON en un JOIN?','Dice como se conectan las 2 tablas',['Filtra','Ordena','Borra'],'ON = conexion.'],
-['V o F: INNER JOIN solo trae parejas.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: LEFT JOIN trae todos los de la izquierda.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: INNER JOIN solo trae parejas.','Verdadero',['Falso],'Verdadero.'],
+['V o F: LEFT JOIN trae todos los de la izquierda.','Verdadero',['Falso],'Verdadero.'],
 ['¿Que es un JOIN?','Juntar 2 tablas por una columna en comun',['Pegar resultados','Filtrar','Borrar'],'JOIN = juntar horizontal.'],
 ['¿Que es la llave foranea en un JOIN?','La columna que conecta con el id de otra tabla',['Una columna cualquiera','Una tabla','Un comando'],'FK = conexion.'],
-['V o F: JOIN pega horizontal y UNION pega vertical.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: JOIN pega horizontal y UNION pega vertical.','Verdadero',['Falso],'Verdadero.'],
 ['¿Que hace ON players.id = matches.player_id?','Conecta players con matches',['Filtra','Ordena','Borra'],'ON conecta.'],
 ['¿Cual JOIN trae todos aunque no tengan pareja?','LEFT JOIN',['INNER JOIN','UNION','Ninguno'],'LEFT JOIN.']
 ],
@@ -285,8 +303,8 @@ union:[
 ['¿Que hace UNION?','Pega 2 resultados uno abajo del otro, sin repetidos',['Junta por columna','Filtra','Borra'],'UNION = sin duplicados.'],
 ['¿Que hace UNION ALL?','Pega 2 resultados con repetidos',['Pega sin repetidos','Junta por columna','Borra'],'UNION ALL = con duplicados.'],
 ['¿Cuantas columnas deben tener los 2 SELECT en UNION?','La misma cantidad',['No importa','Solo 1','Ninguna'],'Mismo numero de columnas.'],
-['V o F: UNION quita repetidos.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: UNION ALL si deja repetidos.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: UNION quita repetidos.','Verdadero',['Falso],'Verdadero.'],
+['V o F: UNION ALL si deja repetidos.','Verdadero',['Falso],'Verdadero.'],
 ['¿UNION pega horizontal o vertical?','Vertical, uno abajo del otro',['Horizontal','No pega','Borra'],'UNION = vertical.'],
 ['¿Que es mas rapido, UNION o UNION ALL?','UNION ALL, porque no quita duplicados',['UNION','Son iguales','Ninguno'],'UNION ALL es mas rapido.'],
 ['V o F: UNION y JOIN son lo mismo.','Falso',['Verdadero'],'Falso. UNION pega vertical, JOIN horizontal.'],
@@ -297,12 +315,12 @@ autojoin:[
 ['¿Que es AUTOJOIN / SELF-JOIN?','Una tabla se junta consigo misma',['Juntar 2 tablas diferentes','Pegar resultados','Borrar tabla'],'SELF-JOIN = misma tabla, 2 apodos.'],
 ['¿Por que AUTOJOIN usa apodos a y b?','Porque es la misma tabla y si no, SQL se confunde',['Porque se ve bonito','Porque es obligatorio','Porque borra datos'],'Sin apodos, SQL no sabe cual es cual.'],
 ['¿Que tabla se usa en un SELF-JOIN?','La misma tabla 2 veces con apodos diferentes',['2 tablas diferentes','Ninguna tabla','Una tabla borrada'],'SELF = uno mismo.'],
-['V o F: AUTOJOIN usa la misma tabla 2 veces.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: Sin apodos, AUTOJOIN se confunde.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: AUTOJOIN usa la misma tabla 2 veces.','Verdadero',['Falso],'Verdadero.'],
+['V o F: Sin apodos, AUTOJOIN se confunde.','Verdadero',['Falso],'Verdadero.'],
 ['¿Que significa a = assassin, b = mentor?','a es el assassin y b es su mentor',['Son 2 tablas','Son 2 columnas','Nada'],'Apodos.'],
 ['¿Que hace ON a.mentor_id = b.id?','Conecta assassin con su mentor',['Filtra','Ordena','Borra'],'ON conecta.'],
 ['¿Para que sirve AUTOJOIN en un juego?','Para sacar assassin y su mentor de la misma tabla',['Para borrar','Para ordenar','Para filtrar'],'Mentor y aprendiz.'],
-['V o F: AUTOJOIN necesita apodos.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: AUTOJOIN necesita apodos.','Verdadero',['Falso],'Verdadero.'],
 ['¿Cual es la sintaxis base?','FROM assassins a JOIN assassins b ON a.mentor_id = b.id',['FROM assassins JOIN assassins','FROM a JOIN b','Ninguna'],'Con apodos a y b.']
 ],
 groupby:[
@@ -312,8 +330,8 @@ groupby:[
 ['¿Que hace AVG?','Saca el promedio',['Suma','Cuenta','Ordena'],'AVG = promedio.'],
 ['¿Que hace MIN?','Saca el valor mas chico',['Saca el mas grande','Cuenta','Suma'],'MIN = minimo.'],
 ['¿Que hace MAX?','Saca el valor mas grande',['Saca el mas chico','Cuenta','Suma'],'MAX = maximo.'],
-['V o F: GROUP BY agrupa filas iguales.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: GROUP BY casi siempre va con COUNT, SUM o AVG.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: GROUP BY agrupa filas iguales.','Verdadero',['Falso],'Verdadero.'],
+['V o F: GROUP BY casi siempre va con COUNT, SUM o AVG.','Verdadero',['Falso],'Verdadero.'],
 ['¿Que hace GROUP BY guild?','Agrupa warriors por guild',['Ordena','Filtra','Junta'],'Agrupar por guild.'],
 ['¿Que hace SELECT guild, COUNT(*) FROM warriors GROUP BY guild?','Cuenta warriors por guild',['Ordena','Filtra','Borra'],'Contar por grupo.']
 ],
@@ -321,12 +339,12 @@ having:[
 ['¿Que hace HAVING?','Filtra grupos despues de GROUP BY',['Filtra filas antes','Ordena','Junta'],'HAVING filtra grupos.'],
 ['¿Diferencia entre WHERE y HAVING?','WHERE filtra filas, HAVING filtra grupos despues de GROUP BY',['Son iguales','WHERE filtra grupos','Ninguna'],'WHERE antes, HAVING despues.'],
 ['¿Donde va HAVING?','Despues de GROUP BY',['Antes de SELECT','Antes de FROM','Despues de ORDER BY'],'Orden: SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY'],
-['V o F: HAVING va despues de GROUP BY.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: WHERE filtra filas y HAVING filtra grupos.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: HAVING va despues de GROUP BY.','Verdadero',['Falso],'Verdadero.'],
+['V o F: WHERE filtra filas y HAVING filtra grupos.','Verdadero',['Falso],'Verdadero.'],
 ['¿Se puede usar HAVING sin GROUP BY?','Si, pero casi siempre va con GROUP BY',['No, nunca','Solo con JOIN','Solo con UNION'],'Raro sin GROUP BY.'],
 ['¿Que hace HAVING COUNT(*) > 2?','Trae solo grupos con mas de 2',['Trae todos','Borra','Ordena'],'Filtra grupos.'],
 ['¿Que hace HAVING SUM(score) > 500?','Trae solo players con mas de 500 en total',['Trae todos','Borra','Ordena'],'Filtra SUM.'],
-['V o F: HAVING filtra el resultado del COUNT o SUM.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: HAVING filtra el resultado del COUNT o SUM.','Verdadero',['Falso],'Verdadero.'],
 ['¿Cual va primero, WHERE o HAVING?','WHERE',['HAVING','Son iguales','Ninguno'],'WHERE antes.']
 ],
 orderby:[
@@ -335,7 +353,7 @@ orderby:[
 ['¿Que significa DESC?','De mayor a menor / descendente',['De menor a mayor','Sin orden','Borrar'],'DESC = descendente.'],
 ['V o F: ORDER BY va al final.','Verdadero',['Falso'],'Verdadero.'],
 ['V o F: DESC es de mayor a menor.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: ASC es de menor a mayor.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: ASC es de menor a mayor.','Verdadero',['Falso],'Verdadero.'],
 ['¿Si no pones ASC ni DESC, que pasa?','Es ASC por defecto',['Es DESC','Da error','No ordena'],'Por defecto es ASC.'],
 ['¿Que hace ORDER BY level DESC?','Ordena de mayor a menor por level',['De menor a mayor','No ordena','Borra'],'DESC.'],
 ['¿Que hace ORDER BY damage ASC?','Ordena de menor a mayor por damage',['De mayor a menor','No ordena','Borra'],'ASC.'],
@@ -372,9 +390,9 @@ for(var i=0;i<todos.length;i++){ if(nivelesHechos.indexOf(todos[i])!==-1) pool.p
 if(pool.length==0) pool=['intro','distinct','where'];;for(var i=0;i<examenTotal;i++){var nn2=pool[Math.floor(Math.random()*pool.length)];var idd=Math.floor(Math.random()*50);examenPreguntas.push({n:nn2,id:idd});}el('btnExamen').textContent='📝 EXAMEN EN CURSO';el('btnPista').disabled=true;el('btnPista').textContent='🚫 SIN PISTA EN EXAMEN';alert((examenEsPrestigio?'🔥 EXAMEN DE PRESTIGIO 🔥\n\n':'📝 EXAMEN 📝\n\n')+examenTotal+' preguntas - Necesitas '+examenNecesario+'/'+examenTotal+' para pasar.');siguienteExamen();}
 function siguienteExamen(){if(examenIdx>=examenTotal){terminarExamen();return;}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var cur=examenPreguntas[examenIdx];el('tema').textContent=(examenEsPrestigio?'🔥 EXAMEN DE PRESTIGIO ':'📝 EXAMEN ')+(examenIdx+1)+'/'+examenTotal+' - Score: '+examenScore;el('contador').textContent='EXAMEN - Pregunta '+(examenIdx+1)+' / '+examenTotal;el('barra').style.width=(examenIdx/examenTotal*100)+'%';var g=gen(cur.n,cur.id);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent='';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checarExamen(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Examen - Sin pista - Escribe tu SQL...';inp.autocomplete='off';inp.setAttribute('onpaste','return false');box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#ff2e88';btn.style.color='#fff';btn.textContent='▶ RESPONDER EXAMEN';btn.onclick=function(){checarExamen(el('inpResp').value)};box.appendChild(btn);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
 function checarExamen(val){if(respondido)return;var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();respondido=true;if(ok){examenScore++;el('msg').innerHTML='<span class="good">✅ CORRECTA - Llevas '+examenScore+'/'+(examenIdx+1)+' - Dale ENTER</span>';}else{el('msg').innerHTML='<span class="bad">❌ INCORRECTA - Correcta era: <br><code>'+respReal+'</code><br>Dale ENTER para seguir, LEELA y TIPEALA, no la copies</span>';}el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE PREGUNTA ➜ (ENTER)';examenIdx++;}
-function terminarExamen(){examenActivo=false;var paso=examenScore>=examenNecesario;el('tema').textContent='RESULTADO EXAMEN';el('pregunta').innerHTML=paso?'🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: '+examenScore+'/'+examenTotal:'😢 REPROBASTE<br>Score: '+examenScore+'/'+examenTotal;el('opciones').innerHTML='<div style="text-align:center;padding:14px;color:#fff">'+(paso?'¡Eres un monstruo!':'Repasalo y vuelve a intentarlo. No pierdes progreso.')+'</div>';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';el('btnExamen').textContent='📝 INICIAR EXAMEN';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('contador').textContent='Examen terminado';el('barra').style.width='100%';if(paso){examenesPasados++;xp+=examenEsPrestigio?200:100;if(examenEsPrestigio){alert('🏆 ¡PRESTIGIO DESBLOQUEADO! PRESTIGIO '+PRESTIGIOS[prestigioActual()]);}else{alert('🎉 ¡EXAMEN PASADO! Score: '+examenScore+'/'+examenTotal+' +100 XP');}}else{alert('😢 REPROBASTE. Score: '+examenScore+'/'+examenTotal+' Necesitabas '+examenNecesario+'.');}guardar();}
-function siguiente(){if(examenActivo){siguienteExamen();return;}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var niveles={intro:'NIVEL 0 - INTRODUCCION',distinct:'NIVEL 1 - DISTINCT',where:'NIVEL 2 - WHERE',combo:'NIVEL 3 - AND OR NOT',paren:'NIVEL 4 - PARENTESIS',in:'NIVEL 5 - IN / NOT IN',between:'NIVEL 6 - BETWEEN / NOT BETWEEN',like:'NIVEL 7 - LIKE / NOT LIKE',alias:'NIVEL 8 - AS ALIAS',math:'NIVEL 9 - OPERADORES',round:'NIVEL 10 - ROUND',fechas:'NIVEL 11 - FECHAS',joins:'NIVEL 12 - JOINS',union:'NIVEL 13 - UNION',autojoin:'NIVEL 14 - AUTOJOIN',groupby:'NIVEL 15 - GROUP BY',having:'NIVEL 16 - HAVING',orderby:'NIVEL 17 - ORDER BY'};var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+niveles[nn];}else el('tema').textContent=niveles[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checar(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Escribe tu SQL aqui - NO SE PUEDE PEGAR, TIPEA...';inp.autocomplete='off';inp.setAttribute('onpaste','return false');inp.setAttribute('ondrop','return false');box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#00e5ff';btn.style.color='#000';btn.textContent='▶ EJECUTAR QUERY';btn.onclick=function(){checar(el('inpResp').value)};box.appendChild(btn);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
-function checar(val){if(examenActivo){checarExamen(val);return;}if(respondido)return;var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);var card=document.querySelector('.card');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(ok){respondido=true;xp+=(modo=='type'?15:10);racha++;if(racha>=2){sonidoGamer('racha');}else{sonidoGamer('bien');}el('msg').innerHTML='<span class="good">✅ ¡COMPILÓ A LA PRIMERA! +'+(modo=='type'?15:10)+' XP - Dale ENTER</span>';el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE ➜ (ENTER)';card.classList.remove('shake');card.classList.add('pop');setTimeout(function(){card.classList.remove('pop')},400);}else{racha=0;sonidoGamer('mal');el('msg').innerHTML='<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Respuesta: <br><code>'+respReal+'</code><br>LEELA y VUELVE A TIPEARLA, no se puede copiar</span>';card.classList.add('shake');setTimeout(function(){card.classList.remove('shake')},400);if(modo=='type'){var inp=el('inpResp');if(inp){inp.value='';setTimeout(function(){inp.focus()},50);}}}guardar();}
+function terminarExamen(){examenActivo=false;var paso=examenScore>=examenNecesario;if(paso){sonidoGamer('mario');}else{sonidoGamer('wah');}el('tema').textContent='RESULTADO EXAMEN';el('pregunta').innerHTML=paso?'🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: '+examenScore+'/'+examenTotal:'😢 REPROBASTE<br>Score: '+examenScore+'/'+examenTotal;el('opciones').innerHTML='<div style="text-align:center;padding:14px;color:#fff">'+(paso?'¡Eres un monstruo!':'Repasalo y vuelve a intentarlo. No pierdes progreso.')+'</div>';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';el('btnExamen').textContent='📝 INICIAR EXAMEN';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('contador').textContent='Examen terminado';el('barra').style.width='100%';if(paso){examenesPasados++;xp+=examenEsPrestigio?200:100;if(examenEsPrestigio){alert('🏆 ¡PRESTIGIO DESBLOQUEADO! PRESTIGIO '+PRESTIGIOS[prestigioActual()]);}else{alert('🎉 ¡EXAMEN PASADO! Score: '+examenScore+'/'+examenTotal+' +100 XP');}}else{alert('😢 REPROBASTE. Score: '+examenScore+'/'+examenTotal+' Necesitabas '+examenNecesario+'.');}guardar();}
+function siguiente(){if(examenActivo){siguienteExamen();return;}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var niveles={intro:'NIVEL 0 - INTRODUCCION',distinct:'NIVEL 1 - DISTINCT',where:'NIVEL 2 - WHERE',combo:'NIVEL 3 - AND OR NOT',paren:'NIVEL 4 - PARENTESIS',in:'NIVEL 5 - IN / NOT IN',between:'NIVEL 6 - BETWEEN / NOT BETWEEN',like:'NIVEL 7 - LIKE / NOT LIKE',alias:'Nivel 8 - AS ALIAS',math:'Nivel 9 - OPERADORES',round:'Nivel 10 - ROUND',fechas:'Nivel 11 - FECHAS',joins:'Nivel 12 - JOINS',union:'Nivel 13 - UNION',autojoin:'Nivel 14 - AUTOJOIN',groupby:'Nivel 15 - GROUP BY',having:'Nivel 16 - HAVING',orderby:'Nivel 17 - ORDER BY'};var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+niveles[nn];}else el('tema').textContent=niveles[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checar(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Escribe tu SQL aqui - NO SE PUEDE PEGAR, TIPEA...';inp.autocomplete='off';inp.setAttribute('onpaste','return false');inp.setAttribute('ondrop','return false');box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#00e5ff';btn.style.color='#000';btn.textContent='▶ EJECUTAR QUERY';btn.onclick=function(){checar(el('inpResp').value)};box.appendChild(btn);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
+function checar(val){if(examenActivo){checarExamen(val);return;}if(respondido)return;var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);var card=document.querySelector('.card');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(ok){respondido=true;xp+=(modo=='type'?15:10);racha++;if(racha==30){sonidoGamer('fanfarria30');}else if(racha==20){sonidoGamer('racha20');}else if(racha>=2){sonidoGamer('racha');}else{sonidoGamer('bien');}el('msg').innerHTML='<span class="good">✅ ¡COMPILÓ A LA PRIMERA! +'+(modo=='type'?15:10)+' XP - Dale ENTER</span>';el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE ➜ (ENTER)';card.classList.remove('shake');card.classList.add('pop');setTimeout(function(){card.classList.remove('pop')},400);}else{racha=0;sonidoGamer('mal');el('msg').innerHTML='<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Respuesta: <br><code>'+respReal+'</code><br>LEELA y VUELVE A TIPEARLA, no se puede copiar</span>';card.classList.add('shake');setTimeout(function(){card.classList.remove('shake')},400);if(modo=='type'){var inp=el('inpResp');if(inp){inp.value='';setTimeout(function(){inp.focus()},50);}}}guardar();}
 function intentarSiguiente(){if(!respondido)return;if(examenActivo){siguienteExamen();return;}siguiente();}
 document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(!respondido&&modo==='type'){var inp=document.getElementById('inpResp');if(inp){e.preventDefault();checar(inp.value);}}else if(respondido){e.preventDefault();intentarSiguiente();}});
 function repetirEjercicio(){if(examenActivo){alert('🚫 En examen no puedes repetir.');return;}forzado=idActual;siguiente();}
