@@ -385,7 +385,21 @@ if(n=='having'){if(id%4==0)return TY('Saca <code>guild</code> con MAS de 2 warri
 if(n=='orderby'){if(id%4==0)return TY('Saca todo de <code>players</code> ordenado por <code>level</code> de MAYOR a MENOR. ORDER BY level DESC. Tipea:','SELECT * FROM players ORDER BY level DESC','DESC = mayor a menor.');if(id%4==1)return TY('Saca todo de <code>weapons</code> ordenado por <code>damage</code> de MENOR a MAYOR. ORDER BY damage ASC. Tipea:','SELECT * FROM weapons ORDER BY damage ASC','ASC = menor a mayor.');return TY('Saca todo de <code>warriors</code> ordenado por <code>power</code> DESC. Tipea:','SELECT * FROM warriors ORDER BY power DESC','ORDER BY siempre al final.');}
 return TY('SELECT','SELECT','');
 }
-function iniciarExamen(){if(examenActivo){siguienteExamen();return;}if(nivelesCompletados<3){alert('📝 Todavia no puedes hacer examen. Necesitas 3 niveles al 100%. Llevas '+nivelesCompletados+'/3.');return;}examenEsPrestigio=(nivelesCompletados%5==0);examenTotal=examenEsPrestigio?15:10;examenNecesario=examenEsPrestigio?11:7;examenActivo=true;examenIdx=0;examenScore=0;examenPreguntas=[];var todos=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
+function iniciarExamen(){if(examenActivo){siguienteExamen();return;}
+// CANDADO: cada examen cuesta 3 niveles nuevos
+var examenesQueDeberiasLlevar=Math.floor(nivelesCompletados/3);
+// Si es prestigio (cada 5 niveles) se permite 1 vez extra, si no, se bloquea si ya hiciste el de este bloque
+var esPrestigioAhora=(nivelesCompletados>0 && nivelesCompletados%5==0);
+var yaHicisteEsteBloque = esPrestigioAhora ? (examenesPasados > examenesQueDeberiasLlevar) : (examenesPasados >= examenesQueDeberiasLlevar);
+if(nivelesCompletados<3 || yaHicisteEsteBloque){
+  if(nivelesCompletados<3){
+    alert('📝 Todavia no puedes hacer examen. Necesitas 3 niveles al 100%. Llevas '+nivelesCompletados+'/3.');
+  }else{
+    alert('🔒 Ya hiciste el examen de este bloque.\n\nLlevas '+nivelesCompletados+' niveles y '+examenesPasados+' examenes.\n\nCompleta hasta '+((examenesPasados+1)*3)+' niveles para desbloquear el siguiente examen.');
+  }
+  return;
+}
+examenEsPrestigio=(nivelesCompletados%5==0);examenTotal=examenEsPrestigio?15:10;examenNecesario=examenEsPrestigio?11:7;examenActivo=true;examenIdx=0;examenScore=0;examenPreguntas=[];var todos=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
 var pool=[];
 for(var i=0;i<todos.length;i++){ if(nivelesHechos.indexOf(todos[i])!==-1) pool.push(todos[i]); }
 if(pool.length==0) pool=['intro','distinct','where'];;for(var i=0;i<examenTotal;i++){var nn2=pool[Math.floor(Math.random()*pool.length)];var idd=Math.floor(Math.random()*50);examenPreguntas.push({n:nn2,id:idd});}el('btnExamen').textContent='📝 EXAMEN EN CURSO';el('btnPista').disabled=true;el('btnPista').textContent='🚫 SIN PISTA EN EXAMEN';alert((examenEsPrestigio?'🔥 EXAMEN DE PRESTIGIO 🔥\n\n':'📝 EXAMEN 📝\n\n')+examenTotal+' preguntas - Necesitas '+examenNecesario+'/'+examenTotal+' para pasar.');siguienteExamen();}
