@@ -45,23 +45,19 @@ body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradie
 <div class="banco" id="contador">Ejercicio 1 / 50</div><button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div><button class="btnRep" onclick="sonidoGamer('bien')">🔊 PROBAR SONIDO</button>
 <select id="nivel" onchange="cambiarNivel()">
 <option value="intro">Nivel 0: Introduccion (50)</option><option value="distinct">Nivel 1: DISTINCT (50)</option><option value="where">Nivel 2: WHERE (50)</option><option value="combo">Nivel 3: AND OR NOT (50)</option><option value="paren">Nivel 4: Parentesis (50)</option><option value="in">Nivel 5: IN / NOT IN (50)</option><option value="between">Nivel 6: BETWEEN / NOT BETWEEN (50)</option><option value="like">Nivel 7: LIKE / NOT LIKE (50)</option><option value="alias">Nivel 8: AS - Alias (50)</option><option value="math">Nivel 9: Operadores (50)</option><option value="round">Nivel 10: ROUND (50)</option><option value="fechas">Nivel 11: Fechas (50)</option><option value="joins">Nivel 12: JOINs (50)</option><option value="union">Nivel 13: UNION (50)</option><option value="autojoin">Nivel 14: AUTOJOIN (50)</option><option value="groupby">Nivel 15: GROUP BY (50)</option><option value="having">Nivel 16: HAVING (50)</option><option value="orderby">Nivel 17: ORDER BY (50)</option><option value="maestro">👑 Maestro: 900 - TODOS</option></select>
-
 <div class="seo nocopy" oncopy="return false" oncut="return false" oncontextmenu="return false"><b>&gt;&gt; COMO JUGAR:</b><br>1er ENTER = EJECUTAR, 2do ENTER = SIGUIENTE. Cada nivel: las primeras 10 son TEORIA de ese nivel, luego practica tipeando. Intro: 25 teoria + 25 practica. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>&gt;&gt;<br><br><b>&gt;&gt; EXAMENES:</b><br>Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = EXAMEN DE PRESTIGIO 15 preguntas, 11/15 para ganar PRESTIGIO.<br><br><b>&gt;&gt; MUNDO GAMER:</b><br>players, warriors, champions, gods, heroes, assassins, weapons, matches, bosses y guilds.<br><br><b>&gt;&gt; NOT - NO LO OLVIDES:</b><br>NOT IN = que NO esté en la lista. NOT BETWEEN = que NO esté entre esos valores. NOT LIKE = que NO se parezca al texto.<br><br><b>&gt;&gt; GROUP BY, HAVING, ORDER BY:</b><br>GROUP BY = agrupar warriors por guild. HAVING = WHERE para grupos, va DESPUES de GROUP BY. ORDER BY = ordenar. ASC = menor a mayor, DESC = mayor a menor.<br><br><b>&gt;&gt; JOINS, UNION Y AUTOJOIN:</b><br>INNER JOIN = solo parejas. LEFT JOIN = todos los de la izquierda. UNION = pegar sin repetidos. UNION ALL = con repetidos. AUTOJOIN = misma tabla 2 veces con apodos a y b.<br><br><b>&gt;&gt; PRESTIGIOS:</b><br>1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO<br>5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE<br>9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>&gt;&gt; COMBOS:</b><br>2 = PRIMERA SANGRE | 3 = DOUBLE SELECT | 4 = TRIPLE QUERY | 5 = OVERKILL<br>6 = COMMIT LIMPIO | 8 = MERGE SIN CONFLICTOS | 10 = DEPLOY EXITOSO<br>15 = ROOT ACCESS | 20 = KERNEL PANIC | 30 = GOD MODE - ADMIN</div>
-
 <div class="nocopy" oncopy="return false" oncut="return false" oncontextmenu="return false" style="background:#0d0d22;border:2px solid #00e5ff;padding:18px;margin-top:14px;color:#ddd;font-size:13px;line-height:1.7">
 <h1 style="font-size:18px;color:#fff">SQL Journey - GROUP BY, HAVING, ORDER BY explicados fácil</h1>
 <h2 style="color:#00ff9d;font-size:15px">SOLO PARA LEER, NO PARA COPIAR 🚫📋</h2>
 <p><b>GROUP BY:</b> <code>SELECT guild, COUNT(*) FROM warriors GROUP BY guild</code><br><b>HAVING:</b> <code>SELECT guild, COUNT(*) FROM warriors GROUP BY guild HAVING COUNT(*) &gt; 2</code><br><b>ORDER BY:</b> <code>SELECT * FROM players ORDER BY level DESC</code><br><b>JOIN:</b> <code>SELECT players.nickname, matches.score FROM players INNER JOIN matches ON players.id = matches.player_id</code><br><b>AUTOJOIN:</b> <code>SELECT a.nickname AS assassin, b.nickname AS mentor FROM assassins a JOIN assassins b ON a.mentor_id = b.id</code><br><b>UNION:</b> <code>SELECT nickname FROM gods UNION SELECT nickname FROM champions</code><br><b>NOT IN:</b> <code>SELECT * FROM players WHERE level NOT IN (18, 20, 25)</code><br><b>NOT BETWEEN:</b> <code>SELECT * FROM players WHERE level NOT BETWEEN 10 AND 20</code><br><b>NOT LIKE:</b> <code>SELECT * FROM players WHERE nickname NOT LIKE 'N%'</code></p>
 <p><b>Orden completo:</b><br><code>SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY</code></p>
 </div>
-
 <div class="nocopy" oncopy="return false" oncut="return false" oncontextmenu="return false" style="background:#0d0d22;border:2px solid #ff2e88;padding:18px;margin-top:14px;color:#ddd;font-size:13px;line-height:1.8">
 <h2 style="color:#fff;font-size:16px">¿Te pidieron saber sql?</h2>
 <p>Esta app la hizo un estudiante que le pidieron SQL al salir de la Carrera. Por eso aquí tipeas hasta que te salga solo, pero con ejemplos de juegos, no de oficina.</p>
 <p><b>Si tú también estás sufriendo con SQL, esta app es para ti.</b> Dale ENTER y empieza tu Journey.</p>
 <p style="color:#00ff9d;font-weight:800">&gt; </p>
 </div>
-
 <div class="footer"><b>Hecho por Christian Lagunes</b><br><br><span style="font-size:11px;color:#888">© 2026 Christian Lagunes. Todos los derechos reservados.</span><br><span style="font-size:10px;color:#666"></span></div>
 <script>
 document.addEventListener('copy',function(e){var t=e.target;if(t&&t.closest&&(t.closest('.nocopy')||t.closest('#msg')||t.closest('#pregunta'))){e.preventDefault();e.clipboardData.setData('text/plain','🚫 EN SQL JOURNEY NO SE COPIA, SE TIPEA.');}});
@@ -69,12 +65,11 @@ document.addEventListener('cut',function(e){var t=e.target;if(t&&t.closest&&(t.c
 document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('.nocopy')){e.preventDefault();}});
 document.addEventListener('selectstart',function(e){var t=e.target;if(t&&t.closest&&t.closest('.nocopy')){if(t.tagName!=='INPUT'&&t.tagName!=='TEXTAREA')e.preventDefault();}});
 function el(i){return document.getElementById(i)}
-var xp=0,=0;try{xp=parseInt(localStorage.getItem('xp_sqljourney'))||0;=parseInt(localStorage.getItem('_sqljourney'))||0;}catch(e){}
+var xp=0,racha=0;try{xp=parseInt(localStorage.getItem('xp_sqljourney'))||0;racha=parseInt(localStorage.getItem('racha_sqljourney'))||0;}catch(e){}
 var PRESTIGIOS=['SIN PRESTIGIO','1 - HELLO WORLD','2 - PRIMER COMMIT','3 - SELECT SUPREMO','4 - WHERE LEGENDARIO','5 - INDEX INDESTRUCTIBLE','6 - PRIMARY KEY','7 - FOREIGN KEY MASTER','8 - INNER JOIN ELITE','9 - DBA','10 - ROOT ACCESS ETERNO','11 - KERNEL OVERLORD','12 - DIOS DEL SQL'];
 var nivelesCompletados=0,examenesPasados=0;try{nivelesCompletados=parseInt(localStorage.getItem('nivelesCompletados_sqljourney'))||0;examenesPasados=parseInt(localStorage.getItem('examenesPasados_sqljourney'))||0;}catch(e){}
 var NOMBRES_NIVELES={intro:'Nivel 0: Introduccion (50)',distinct:'Nivel 1: DISTINCT (50)',where:'Nivel 2: WHERE (50)',combo:'Nivel 3: AND OR NOT (50)',paren:'Nivel 4: Parentesis (50)',in:'Nivel 5: IN / NOT IN (50)',between:'Nivel 6: BETWEEN / NOT BETWEEN (50)',like:'Nivel 7: LIKE / NOT LIKE (50)',alias:'Nivel 8: AS - Alias (50)',math:'Nivel 9: Operadores (50)',round:'Nivel 10: ROUND (50)',fechas:'Nivel 11: Fechas (50)',joins:'Nivel 12: JOINs (50)',union:'Nivel 13: UNION (50)',autojoin:'Nivel 14: AUTOJOIN (50)',groupby:'Nivel 15: GROUP BY (50)',having:'Nivel 16: HAVING (50)',orderby:'Nivel 17: ORDER BY (50)',maestro:'👑 Maestro: 900 - TODOS'};
 var nivelesHechos=[];try{nivelesHechos=JSON.parse(localStorage.getItem('levelsDone_sqljourney'))||[];}catch(e){nivelesHechos=[];}
-// FIX: Solo cuentan niveles DIFERENTES. Si repetiste intro 2 veces, sigue siendo 1 nivel.
 if(nivelesHechos.length!==nivelesCompletados){nivelesCompletados=nivelesHechos.length;try{localStorage.setItem('nivelesCompletados_sqljourney',nivelesCompletados);}catch(e){}}
 var audioCtx=null;
 function sonidoGamer(tipo){
@@ -87,7 +82,7 @@ function sonidoGamer(tipo){
     var t=ctx.currentTime;
     if(tipo==='bien'){ o.frequency.setValueAtTime(523,t); o.frequency.setValueAtTime(784,t+0.08); }
     else if(tipo==='mal'){ o.frequency.setValueAtTime(200,t); o.frequency.setValueAtTime(120,t+0.12); }
-    else if(tipo===''){ o.frequency.setValueAtTime(523,t); o.frequency.setValueAtTime(659,t+0.1); o.frequency.setValueAtTime(784,t+0.2); o.frequency.setValueAtTime(1046,t+0.3); }
+    else if(tipo==='racha'){ o.frequency.setValueAtTime(523,t); o.frequency.setValueAtTime(659,t+0.1); o.frequency.setValueAtTime(784,t+0.2); o.frequency.setValueAtTime(1046,t+0.3); }
     o.type='square'; g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
     o.start(t); o.stop(t+0.35);
   }catch(e){ console.log('sin sonido',e); }
@@ -114,7 +109,6 @@ function numCol(T){if(T.t=='weapons')return 'damage';if(T.t=='matches')return 's
 function txtCol(T){if(T.t=='weapons'||T.t=='bosses')return 'name';if(T.t=='quests')return 'title';return 'nickname';}
 function MC(q,correct,others,h){return {q:q,modo:'mc',opts:mez([correct].concat(others)),resp:correct,h:h};}
 function TY(q,r,h){return {q:q,modo:'type',resp:r,h:h};}
-// TEORIA REDISTRIBUIDA: [pregunta, correcta, [incorrectas], pista] - 5 base por nivel, luego se generan 5 V/F
 var TEORIA_NIVEL={
 intro:[
 ['¿Que es SQL?','Lenguaje para manejar bases de datos',['Un videojuego','Un tipo de Excel','Un navegador'],'SQL = Structured Query Language.'],
@@ -340,8 +334,8 @@ orderby:[
 ['¿Que significa ASC?','De menor a mayor / ascendente',['De mayor a menor','Sin orden','Borrar'],'ASC = ascendente.'],
 ['¿Que significa DESC?','De mayor a menor / descendente',['De menor a mayor','Sin orden','Borrar'],'DESC = descendente.'],
 ['V o F: ORDER BY va al final.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: DESC es de mayor a menor.','Verdadero',['Falso'],'Verdadero.'],
-['V o F: ASC es de menor a mayor.','Verdadero',['Falso'],'Verdadero.'],
+['V o F: DESC es de mayor a menor.','Verdadero',['Falso],'Verdadero.'],
+['V o F: ASC es de menor a mayor.','Verdadero',['Falso],'Verdadero.'],
 ['¿Si no pones ASC ni DESC, que pasa?','Es ASC por defecto',['Es DESC','Da error','No ordena'],'Por defecto es ASC.'],
 ['¿Que hace ORDER BY level DESC?','Ordena de mayor a menor por level',['De menor a mayor','No ordena','Borra'],'DESC.'],
 ['¿Que hace ORDER BY damage ASC?','Ordena de menor a mayor por damage',['De mayor a menor','No ordena','Borra'],'ASC.'],
