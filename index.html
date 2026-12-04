@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprender SQL Desde Cero Gratis - Practica SELECT, WHERE, DISTINCT, AND OR | SQLVentura</title>
+<meta name="description" content="Aprende SQL desde cero gratis con práctica infinita. 250 ejercicios para tipear SELECT, DISTINCT, WHERE, AND, OR, NOT, paréntesis y booleanos. Como Duolingo pero para SQL. Repite cuantas veces quieras.">
+<meta name="keywords" content="aprender sql desde cero, practicar sql, ejercicios sql, que es sql, que es una base de datos, select from where, distinct sql, and or not sql, curso sql gratis, practica sql online">
+<meta name="author" content="Christian Lagunes">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://TU-USUARIO.github.io/sqlventura/">
+<meta property="og:title" content="SQLVentura - Aprende SQL jugando, gratis">
+<meta property="og:description" content="250 ejercicios de SQL para tipear. SELECT, WHERE, DISTINCT, AND OR. Repite infinito como Duolingo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://TU-USUARIO.github.io/sqlventura/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SQLVentura","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"},"description":"Aprende SQL desde cero con 250 ejercicios de práctica para tipear SELECT, WHERE, DISTINCT, AND, OR, NOT."}</script>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05050f;color:#00ff9d;font-family:'JetBrains Mono',monospace;padding:12px;max-width:600px;margin:auto;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none;z-index:99}
+.logo{text-align:center;font-family:'Press Start 2P',cursive;font-size:22px;line-height:1.4;color:#00ff9d;text-shadow:0 0 10px #00ff9d,0 0 20px #00ff9d;margin:10px 0 4px}.logo span{color:#ff2e88;text-shadow:0 0 10px #ff2e88,0 0 20px #ff2e88}
+.slogan{text-align:center;color:#00e5ff;font-size:11px;letter-spacing:2px;margin-bottom:12px;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.3}}
+.top{display:flex;justify-content:space-between;background:#0d0d22;border:2px solid #00ff9d;box-shadow:0 0 15px #00ff9d66;padding:12px}.rango{text-align:center;font-weight:900;color:#ff2e88;min-height:24px;margin-top:10px;text-shadow:0 0 8px #ff2e88;font-size:13px}
+.card{background:#0d0d22;border:3px solid #00e5ff;box-shadow:0 0 20px #00e5ff66;margin-top:14px;padding:20px;position:relative}.card:before{content:"INSERT COIN";position:absolute;top:-10px;left:12px;background:#05050f;padding:0 8px;font-size:10px;color:#ffe600;letter-spacing:2px}
+.tag{display:inline-block;background:#ff2e88;color:#fff;padding:6px 10px;font-size:11px;font-weight:800}h2{font-size:16px;line-height:1.7;color:#fff;margin:14px 0}h2 code{background:#000;color:#00ff9d;padding:2px 6px}
+.formula{background:#000;border:1px dashed #ffe600;padding:12px;font-size:13px;color:#ffe600;line-height:1.6}.btnPista{width:100%;padding:12px;background:#000;color:#ffe600;border:2px dashed #ffe600;font-family:inherit;font-weight:800;cursor:pointer}
+.opt{width:100%;padding:13px;margin:8px 0;background:#000;color:#fff;border:2px solid #2a2a4a;font-family:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer}.opt:hover{border-color:#00ff9d;color:#00ff9d}
+.inputResp{width:100%;padding:14px;background:#000;border:2px solid #00ff9d;color:#00ff9d;font-family:inherit;font-size:15px;font-weight:700;outline:none}
+.btn{width:100%;padding:15px;background:#00ff9d;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:12px;cursor:pointer;margin-top:10px;box-shadow:0 4px 0 #00a86b}.btn:disabled{background:#333;color:#666;box-shadow:none}
+.btnRep{width:100%;padding:12px;background:#ff2e88;color:#fff;border:none;font-family:inherit;font-weight:900;margin-top:8px;cursor:pointer;box-shadow:0 4px 0 #a1004a}.btnReset{width:100%;padding:9px;background:transparent;color:#888;border:1px dashed #555;margin-top:10px;font-family:inherit;cursor:pointer}
+#msg{font-weight:800;text-align:center;min-height:26px;font-size:14px}.good{color:#00ff9d}.bad{color:#ff2e88}select{width:100%;padding:12px;background:#000;color:#00ff9d;border:2px solid #00ff9d;font-family:inherit;font-weight:700;margin:12px 0}
+.banco{font-size:11px;color:#888;text-align:center;margin-top:8px}.bar{height:10px;background:#222;border:1px solid #00ff9d;margin-top:8px}.bar div{height:100%;background:linear-gradient(90deg,#00ff9d,#00e5ff);width:0%}
+.seo{background:#0d0d22;border:2px solid #ff2e88;padding:14px;font-size:12px;line-height:1.7;color:#ddd;margin-top:14px}.footer{text-align:center;color:#666;font-size:11px;margin-top:14px}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.shake{animation:shake .3s}@keyframes pop{50%{transform:scale(1.1)}}.pop{animation:pop .3s}
+</style></head><body>
+<div class="logo">SQL<span>VENTURA</span><br>🕹️ ARCADE 🕹️</div><p class="slogan">&gt; TIPEA SQL O GAME OVER_</p>
+<div class="top"><div>❤️ ∞</div><div>🔥 <span id="streak">0</span></div><div>⭐ <span id="xp">0</span> XP</div></div>
+<div class="rango" id="rango"></div>
+<div class="card"><span class="tag" id="tema">NIVEL 0</span><h2 id="pregunta">LOADING...</h2>
+<button class="btnPista" id="btnPista" onclick="mostrarPista()">💡 VER PISTA</button>
+<div id="ayudaBox" style="display:none"><div class="formula" id="ayuda"></div></div>
+<div id="opciones"></div><div id="msg"></div>
+<button class="btn" id="btnSiguiente" onclick="intentarSiguiente()" disabled>SIGUIENTE ➜ 🔒</button>
+<button class="btnRep" onclick="repetirEjercicio()">🔁 REPETIR ESTE EJERCICIO</button>
+<div class="banco">Banco: 250 ejercicios - 50 por nivel - Repite infinito como Duolingo</div><div class="bar"><div id="barra"></div></div>
+<div class="banco" id="contador">Ejercicio 1 / 50</div>
+<button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
+<select id="nivel" onchange="cambiarNivel()">
+<option value="intro">Nivel 0: Introduccion - ¿Que es SQL? ¿Que es BD? (50)</option>
+<option value="distinct">Nivel 1: Valores Unicos - DISTINCT (50)</option>
+<option value="where">Nivel 2: Condiciones - WHERE (50)</option>
+<option value="combo">Nivel 3: AND OR NOT (50)</option>
+<option value="paren">Nivel 4: Parentesis y Booleanos (50)</option>
+<option value="maestro">👑 Maestro: 250 - TODOS - Infinito</option></select>
+<div class="seo"><b>&gt;&gt; COMO JUGAR:</b><br>1. Lee el reto.<br>2. Tipea el SQL. Te acepto mayusculas/minusculas y sin ;<br>3. Si fallas, dale REPETIR y hazlo 10 veces. Sin limite.<br><br><b>&gt;&gt; COMBOS:</b> Racha 5 = BESTIA, 10 = IMPARABLE, 20 = DESTRUCTOR, 30 = DIOS DEL SQL</div>
+<div style="background:#0d0d22;border:2px solid #00e5ff;padding:18px;margin-top:14px;color:#ddd;font-size:13px;line-height:1.7">
+<h1 style="font-size:18px;color:#fff">Aprender SQL desde cero - Gratis y con práctica infinita</h1>
+<p>¿Qué es SQL? SQL es el lenguaje para manejar bases de datos. Con <b>SQLVentura</b> aprendes practicando, no solo leyendo. Aquí puedes <b>practicar SQL</b> con ejercicios de <b>SELECT, DISTINCT, WHERE, AND, OR, NOT, paréntesis y booleanos</b>.</p>
+<h2 style="font-size:15px;color:#00ff9d">¿Qué es una base de datos?</h2>
+<p>Una base de datos es un conjunto organizado de datos guardados en tablas. Cada tabla tiene filas y columnas. Con SQL puedes consultar esos datos.</p>
+<h2 style="font-size:15px;color:#00ff9d">Ejercicios de SQL para principiantes</h2>
+<p>Si buscas <b>ejercicios de SQL</b>, <b>curso de SQL gratis</b> o <b>cómo usar SELECT FROM WHERE</b>, esta app es para ti. Puedes repetir cada ejercicio cuantas veces quieras, como Duolingo, hasta que te salga solo.</p>
+<p><b>Niveles:</b> Introducción, Valores únicos DISTINCT, Condiciones WHERE, Múltiples condiciones AND OR NOT, Paréntesis y Booleanos.</p>
+</div>
+<div class="footer"><b>Hecho por Christian Lagunes</b><br>SQLVentura v3 ARCADE + SEO - 250 ejercicios</div>
+<script>
+function el(i){return document.getElementById(i)}
+var xp=0,racha=0;try{xp=parseInt(localStorage.getItem('xp_sql2'))||0;racha=parseInt(localStorage.getItem('racha_sql2'))||0;}catch(e){}
+function rangoR(r){if(r>=30)return '👑 DIOS DEL SQL - 30';if(r>=20)return '🔪 DESTRUCTOR - 20';if(r>=15)return '⭐ LEYENDA - 15';if(r>=10)return '🔥 IMPARABLE - 10';if(r>=5)return '🦁 BESTIA - 5';return '>> PLAYER 1 - EMPIEZA_';}
+function guardar(){try{localStorage.setItem('xp_sql2',xp);localStorage.setItem('racha_sql2',racha);}catch(e){}el('xp').textContent=xp;el('streak').textContent=racha;el('rango').textContent=rangoR(racha);}
+function mez(a){return a.sort(function(){return Math.random()-0.5});}
+function mostrarPista(){el('ayudaBox').style.display='block';el('btnPista').textContent='💡 PISTA ACTIVADA';el('btnPista').disabled=true;}
+var nivelActual='intro',idActual=-1,forzado=null,respondido=false,resp='',respReal='',modo='type';
+function getMazo(n){try{var m=JSON.parse(localStorage.getItem('mazoSQL2_'+n));if(m&&m.length)return m;}catch(e){}var a=[];for(var i=0;i<50;i++)a.push(i);return mez(a);}
+function sacarId(n){if(forzado!==null){var f=forzado;forzado=null;var mm=getMazo(n);var ix=mm.indexOf(f);if(ix!==-1)mm.splice(ix,1);try{localStorage.setItem('mazoSQL2_'+n,JSON.stringify(mm));}catch(e){}el('contador').textContent='Ejercicio REPETIDO - Modo practica infinita';return f;}var m=getMazo(n);var id=m.shift();if(!m.length){m=[];for(var i=0;i<50;i++)m.push(i);m=mez(m);}try{localStorage.setItem('mazoSQL2_'+n,JSON.stringify(m));}catch(e){}el('contador').textContent='Ejercicio '+(50-m.length)+' / 50 - Quedan '+m.length;el('barra').style.width=((50-m.length)/50*100)+'%';return id;}
+function norm(s){return s.toLowerCase().replace(/;/g,'').replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s*\(\s*/g,' ( ').replace(/\s*\)\s*/g,' ) ').replace(/\s+/g,' ').trim();}
+function pk(a,i){return a[i%a.length];}
+var TABLAS=[{t:'users',c:['id','name','age','email']},{t:'products',c:['id','name','price','stock']},{t:'orders',c:['id','user_id','total','status']},{t:'students',c:['id','name','grade','age']},{t:'employees',c:['id','name','salary','department']}];
+var TEORIA=[
+{q:'¿Que es SQL?',o:['Lenguaje para manejar bases de datos','Un videojuego','Un tipo de Excel','Un navegador'],a:0,h:'SQL = Structured Query Language. Para consultar y manejar BD.'},
+{q:'¿Que es una base de datos?',o:['Un conjunto organizado de datos','Una carpeta de fotos','Una pagina web','Un virus'],a:0,h:'Es donde se guardan datos organizados en tablas.'},
+{q:'¿Que es una tabla en una BD?',o:['Conjunto de filas y columnas con datos','Un mueble','Un archivo de Word','Un boton'],a:0,h:'Tabla = filas (registros) + columnas (campos).'},
+{q:'¿Que es una fila?',o:['Un registro / un dato completo','Una columna','Una base de datos','Un comando'],a:0,h:'Fila = un registro. Ej: un usuario completo.'},
+{q:'¿Que es una columna?',o:['Un campo / atributo','Una fila','Una tabla','Un servidor'],a:0,h:'Columna = un campo. Ej: name, age.'},
+{q:'¿Que hace SELECT?',o:['Muestra / consulta datos','Borra datos','Crea una tabla','Apaga la BD'],a:0,h:'SELECT es para consultar.'},
+{q:'¿Que hace FROM?',o:['Indica de que tabla sacar datos','Filtra datos','Ordena datos','Crea columna'],a:0,h:'SELECT ... FROM tabla.'},
+{q:'¿Que es un valor unico?',o:['Un valor que no se repite','Un valor caro','Un valor secreto','Un valor borrado'],a:0,h:'DISTINCT quita duplicados.'},
+{q:'¿Que hace DISTINCT?',o:['Muestra solo valores unicos','Muestra todo','Borra duplicados para siempre','Ordena'],a:0,h:'SELECT DISTINCT columna FROM tabla.'},
+{q:'¿Que hace WHERE?',o:['Filtra filas con una condicion','Ordena filas','Crea tabla','Une tablas'],a:0,h:'WHERE va despues de FROM.'},
+{q:'¿AND significa?',o:['Y - las dos condiciones deben cumplirse','O - una de las dos','No - niega','Ninguna'],a:0,h:'AND = Y. OR = O. NOT = NO.'},
+{q:'¿OR significa?',o:['O - con que una se cumpla basta','Y - las dos','No - niega','Ninguna'],a:0,h:'OR es mas permisivo que AND.'},
+{q:'¿Que hacen los parentesis en SQL?',o:['Agrupan y dan prioridad a condiciones','Decorar','Borrar','Crear tabla'],a:0,h:'Igual que en matematicas, primero lo del parentesis.'},
+{q:'¿Que es un booleano?',o:['Verdadero o Falso','Un numero grande','Un texto','Una tabla'],a:0,h:'Booleano = TRUE / FALSE.'},
+{q:'¿Que significa SELECT * ?',o:['Selecciona TODAS las columnas','Selecciona nada','Selecciona solo id','Borra todo'],a:0,h:'* = todo.'}
+];
+function gen(n,id){
+ var T=pk(TABLAS,id),col=pk(T.c,id),v=10+(id*7)%60,v2=100+(id*13)%900;
+ if(n=='intro'){if(id<15){var th=TEORIA[id];return {q:th.q,modo:'mc',opts:mez(th.o.slice()),resp:th.o[th.a],h:th.h};}return {q:'Saca <code>'+col+'</code> de la tabla <code>'+T.t+'</code>. Tipea el comando:',modo:'type',resp:'SELECT '+col+' FROM '+T.t,h:'SELECT columna FROM tabla'};}
+ if(n=='distinct'){return {q:'Saca los valores UNICOS de <code>'+col+'</code> en <code>'+T.t+'</code>, sin repetidos. Tipea:',modo:'type',resp:'SELECT DISTINCT '+col+' FROM '+T.t,h:'SELECT DISTINCT columna FROM tabla'};}
+ if(n=='where'){var ops=['>','<','=','>=','<=','!='],op=pk(ops,id);var cond=(T.t=='users'||T.t=='students')?'age '+op+' '+v:(T.t=='products')?'price '+op+' '+v2:'total '+op+' '+v2;if(id%4==0)return {q:'¿Cual es la palabra clave para filtrar filas?',modo:'mc',opts:mez(['WHERE','SELECT','FROM','DISTINCT']),resp:'WHERE',h:'WHERE filtra.'};return {q:'Saca todo de <code>'+T.t+'</code> donde <code>'+cond+'</code>. Tipea:',modo:'type',resp:'SELECT * FROM '+T.t+' WHERE '+cond,h:'SELECT * FROM tabla WHERE condicion'};}
+ if(n=='combo'){var c1='age > '+v,c2=(T.t=='products')?'price < '+v2:'age < '+(v+20);var comb=id%3==0?c1+' AND '+c2:id%3==1?c1+' OR '+c2:'NOT ('+c1+')';if(id%5==0)return {q:'Si tienes <code>WHERE age > 18 AND age < 30</code>, ¿que pasa?',modo:'mc',opts:mez(['Solo filas que cumplan LAS DOS','Filas que cumplan UNA','Ninguna fila','Todas las filas']),resp:'Solo filas que cumplan LAS DOS',h:'AND exige las dos.'};return {q:'Saca todo de <code>'+T.t+'</code> donde <code>'+comb+'</code>. Tipea:',modo:'type',resp:'SELECT * FROM '+T.t+' WHERE '+comb,h:'Combina con AND / OR / NOT'};}
+ if(n=='paren'){var a='age > '+v,b='age < '+(v+15),c="name = 'Ana'";var expr=id%3==0?'('+a+' AND '+b+') OR '+c:id%3==1?a+' AND ('+b+' OR '+c+')':'('+a+' OR '+b+') AND '+c;if(id%5==0)return {q:'¿Que se resuelve primero en <code>(A AND B) OR C</code>?',modo:'mc',opts:mez(['Lo del parentesis','Lo de afuera','Todo al mismo tiempo','Nada']),resp:'Lo del parentesis',h:'Parentesis = prioridad.'};return {q:'Saca todo de <code>'+T.t+'</code> donde <code>'+expr+'</code>. Tipea con parentesis:',modo:'type',resp:'SELECT * FROM '+T.t+' WHERE '+expr,h:'Copia los parentesis tal cual.'};}
+ return {q:'SELECT',modo:'type',resp:'SELECT',h:''};
+}
+function siguiente(){respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var niveles={intro:'NIVEL 0 - INTRODUCCION',distinct:'NIVEL 1 - DISTINCT',where:'NIVEL 2 - WHERE',combo:'NIVEL 3 - AND OR NOT',paren:'NIVEL 4 - PARENTESIS'};var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=['intro','distinct','where','combo','paren'];nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+niveles[nn];}else el('tema').textContent=niveles[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checar(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Escribe tu SQL aqui...';inp.autocomplete='off';box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#00e5ff';btn.style.color='#000';btn.textContent='▶ EJECUTAR QUERY';btn.onclick=function(){checar(el('inpResp').value)};box.appendChild(btn);var h=document.createElement('div');h.textContent='Te acepto mayusculas / minusculas y sin ;';h.style.cssText='font-size:11px;color:#888;text-align:center;margin-top:6px';box.appendChild(h);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
+function checar(val){if(respondido)return;var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);var card=document.querySelector('.card');if(ok){respondido=true;xp+=(modo=='type'?15:10);racha++;el('msg').innerHTML='<span class="good">✅ CORRECTO! +'+(modo=='type'?15:10)+' XP - NICE!</span>';el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE ➜';card.classList.remove('shake');card.classList.add('pop');setTimeout(function(){card.classList.remove('pop')},400);}else{racha=0;el('msg').innerHTML='<span class="bad">❌ GAME OVER - Respuesta: <br><code>'+respReal+'</code></span>';card.classList.add('shake');setTimeout(function(){card.classList.remove('shake')},400);if(modo=='type'){var inp=el('inpResp');if(inp){inp.value='';inp.focus();}}}guardar();}
+function intentarSiguiente(){if(!respondido)return;siguiente();}
+function repetirEjercicio(){forzado=idActual;siguiente();}
+function cambiarNivel(){nivelActual=el('nivel').value;siguiente();}
+function resetear(){try{localStorage.removeItem('mazoSQL2_'+nivelActual);}catch(e){}siguiente();}
+guardar();siguiente();
+</script></body></html>
