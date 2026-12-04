@@ -76,17 +76,21 @@ var NOMBRES_NIVELES={intro:'Nivel 0: Introduccion (50)',distinct:'Nivel 1: DISTI
 var nivelesHechos=[];try{nivelesHechos=JSON.parse(localStorage.getItem('levelsDone_sqljourney'))||[];}catch(e){nivelesHechos=[];}
 // FIX: Solo cuentan niveles DIFERENTES. Si repetiste intro 2 veces, sigue siendo 1 nivel.
 if(nivelesHechos.length!==nivelesCompletados){nivelesCompletados=nivelesHechos.length;try{localStorage.setItem('nivelesCompletados_sqljourney',nivelesCompletados);}catch(e){}}
+var audioCtx=null;
 function sonidoGamer(tipo){
   try{
-    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }
+    if(audioCtx.state==='suspended'){ audioCtx.resume(); }
+    var ctx=audioCtx;
     var o=ctx.createOscillator(), g=ctx.createGain();
     o.connect(g); g.connect(ctx.destination);
-    if(tipo==='bien'){ o.frequency.setValueAtTime(523,ctx.currentTime); o.frequency.setValueAtTime(784,ctx.currentTime+0.08); o.frequency.setValueAtTime(1046,ctx.currentTime+0.16); }
-    else if(tipo==='mal'){ o.frequency.setValueAtTime(200,ctx.currentTime); o.frequency.setValueAtTime(120,ctx.currentTime+0.12); }
-    else { o.frequency.setValueAtTime(880,ctx.currentTime); o.frequency.setValueAtTime(1320,ctx.currentTime+0.1); }
-    o.type='square'; g.gain.setValueAtTime(0.08,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.3);
-    o.start(); o.stop(ctx.currentTime+0.3);
-  }catch(e){}
+    var t=ctx.currentTime;
+    if(tipo==='bien'){ o.frequency.setValueAtTime(523,t); o.frequency.setValueAtTime(784,t+0.08); }
+    else if(tipo==='mal'){ o.frequency.setValueAtTime(200,t); o.frequency.setValueAtTime(120,t+0.12); }
+    else if(tipo==='racha'){ o.frequency.setValueAtTime(523,t); o.frequency.setValueAtTime(659,t+0.1); o.frequency.setValueAtTime(784,t+0.2); o.frequency.setValueAtTime(1046,t+0.3); }
+    o.type='square'; g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
+    o.start(t); o.stop(t+0.35);
+  }catch(e){ console.log('sin sonido',e); }
 }
 function guardarNivelesHechos(){try{localStorage.setItem('levelsDone_sqljourney',JSON.stringify(nivelesHechos));}catch(e){}}
 function marcarNivelHecho(n){if(n=='maestro')return;if(nivelesHechos.indexOf(n)===-1){nivelesHechos.push(n);guardarNivelesHechos();}actualizarDesplegable();}
@@ -379,5 +383,5 @@ document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(!re
 function repetirEjercicio(){if(examenActivo){alert('🚫 En examen no puedes repetir.');return;}forzado=idActual;siguiente();}
 function cambiarNivel(){if(examenActivo){alert('🚫 Termina el examen primero.');return;}nivelActual=el('nivel').value;siguiente();}
 function resetear(){try{localStorage.removeItem('mazoSQLJourney_'+nivelActual);}catch(e){}siguiente();}
-guardar();siguiente();
+guardar();siguiente();<button onclick="sonidoGamer('bien')">🔊 PROBAR SONIDO</button>
 </script></body></html>
