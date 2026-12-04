@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aprender SQL Desde Cero Gratis - SQL Journey - JOIN, UNION, AUTOJOIN</title>
-<meta name="description" content="SQL Journey - Aprende SQL desde cero gratis. ">
-<meta name="keywords" content="aprender sql desde cero, practicar sql, ejercicios sql, sql journey, join sql, inner join, left join, union sql, union all, autojoin, self join sql, examen sql">
+<title>Aprender SQL Desde Cero Gratis - SQL Journey - GROUP BY, HAVING, ORDER BY, JOIN, UNION</title>
+<meta name="description" content="SQL Journey - Aprende SQL desde cero gratis. 900 ejercicios para tipear SELECT, WHERE, IN, BETWEEN, LIKE, AS, ROUND, fechas, JOIN, UNION, AUTOJOIN, GROUP BY, HAVING, ORDER BY. Examen cada 3 niveles y prestigios estilo Call of Duty.">
+<meta name="keywords" content="aprender sql desde cero, practicar sql, ejercicios sql, sql journey, join sql, union sql, autojoin, group by sql, having sql, order by sql, examen sql">
 <meta name="author" content="Christian Lagunes"><meta name="robots" content="index, follow">
 <meta name="copyright" content="© 2026 Christian Lagunes - SQL Journey">
-<link rel="canonical" href="https://TU-USUARIO.github.io/sqljourney/">
-<meta property="og:title" content="SQL Journey - Aprende SQL jugando, gratis - JOIN, UNION, AUTOJOIN">
-<meta property="og:description" content="750 ejercicios de SQL. JOIN, UNION, AUTOJOIN. Examen cada 3 niveles. .">
-<meta property="og:type" content="website"><meta property="og:url" content="https://TU-USUARIO.github.io/sqljourney/">
+<link rel="canonical" href="https://sasuke2313.github.io/SQL-JOURNEY/">
+<meta property="og:title" content="SQL Journey - Aprende SQL jugando, gratis - 900 ejercicios">
+<meta property="og:description" content="900 ejercicios de SQL. GROUP BY, HAVING, ORDER BY, JOIN, UNION, AUTOJOIN. Examen cada 3 niveles.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sasuke2313.github.io/SQL-JOURNEY/">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#05050f;color:#00ff9d;font-family:'JetBrains Mono',monospace;padding:12px;max-width:600px;margin:auto;overflow-x:hidden}
@@ -44,7 +44,7 @@ body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradie
 <button class="btn" id="btnSiguiente" onclick="intentarSiguiente()" disabled>SIGUIENTE ➜ 🔒</button>
 <button class="btnExamen" id="btnExamen" onclick="iniciarExamen()">📝 INICIAR EXAMEN</button>
 <button class="btnRep" onclick="repetirEjercicio()">🔁 REPETIR ESTE EJERCICIO</button>
-<div class="banco">Banco: 750 ejercicios - 50 por nivel - Repite infinito</div><div class="bar"><div id="barra"></div></div>
+<div class="banco">Banco: 900 ejercicios - 50 por nivel - Repite infinito</div><div class="bar"><div id="barra"></div></div>
 <div class="banco" id="contador">Ejercicio 1 / 50</div>
 <button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
 <select id="nivel" onchange="cambiarNivel()">
@@ -60,25 +60,27 @@ body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradie
 <option value="math">Nivel 9: Operadores + - * / % (50)</option>
 <option value="round">Nivel 10: ROUND (50)</option>
 <option value="fechas">Nivel 11: Fechas - JULIANDAY (50)</option>
-<option value="joins">Nivel 12: JOINs - INNER / LEFT JOIN (50)</option>
+<option value="joins">Nivel 12: JOINs (50)</option>
 <option value="union">Nivel 13: UNION / UNION ALL (50)</option>
 <option value="autojoin">Nivel 14: AUTOJOIN - Self-Join (50)</option>
-<option value="maestro">👑 Maestro: 750 - TODOS - Infinito</option></select>
-<div class="seo"><b>&gt;&gt; COMO JUGAR:</b><br>1er ENTER = EJECUTAR, 2do ENTER = SIGUIENTE. Sin mouse.<br><br><b>&gt;&gt; EXAMENES - SQL JOURNEY:</b><br>Cada 3 niveles = EXAMEN de 10 preguntas, sin pista. 7/10 para pasar.<br>Cada 5 niveles = EXAMEN DE PRESTIGIO de 15 preguntas. 11/15 para ganar PRESTIGIO.<br><br><b>&gt;&gt; JOINS, UNION Y AUTOJOIN:</b><br>INNER JOIN = solo los que tienen pareja en las 2 tablas. LEFT JOIN = todos los de la izquierda aunque no tengan pareja. UNION = pegar 2 resultados sin repetidos. UNION ALL = pegar 2 resultados CON repetidos. AUTOJOIN = una tabla se junta consigo misma, ej: empleados y sus jefes en la misma tabla employees.<br><br><b>&gt;&gt; PRESTIGIOS:</b><br>1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO<br>5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE<br>9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>&gt;&gt; COMBOS:</b><br>2 = PRIMERA SANGRE | 3 = DOUBLE SELECT | 4 = TRIPLE QUERY | 5 = OVERKILL<br>6 = COMMIT LIMPIO | 8 = MERGE SIN CONFLICTOS | 10 = DEPLOY EXITOSO<br>15 = ROOT ACCESS | 20 = KERNEL PANIC | 30 = GOD MODE - ADMIN</div>
+<option value="groupby">Nivel 15: GROUP BY (50)</option>
+<option value="having">Nivel 16: HAVING (50)</option>
+<option value="orderby">Nivel 17: ORDER BY (50)</option>
+<option value="maestro">👑 Maestro: 900 - TODOS - Infinito</option></select>
+<div class="seo"><b>&gt;&gt; COMO JUGAR:</b><br>1er ENTER = EJECUTAR, 2do ENTER = SIGUIENTE. Sin mouse.<br><br><b>&gt;&gt; EXAMENES:</b><br>Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = EXAMEN DE PRESTIGIO 15 preguntas, 11/15 para ganar PRESTIGIO.<br><br><b>&gt;&gt; GROUP BY, HAVING, ORDER BY:</b><br>GROUP BY = agrupar filas iguales para contar o sumar. HAVING = WHERE pero para grupos, va DESPUES de GROUP BY. ORDER BY = ordenar. ASC = menor a mayor, DESC = mayor a menor.<br><br><b>&gt;&gt; JOINS, UNION Y AUTOJOIN:</b><br>INNER JOIN = solo parejas. LEFT JOIN = todos los de la izquierda. UNION = pegar sin repetidos. UNION ALL = pegar con repetidos. AUTOJOIN = misma tabla 2 veces con apodos a y b.<br><br><b>&gt;&gt; PRESTIGIOS:</b><br>1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO<br>5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE<br>9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>&gt;&gt; COMBOS:</b><br>2 = PRIMERA SANGRE | 3 = DOUBLE SELECT | 4 = TRIPLE QUERY | 5 = OVERKILL<br>6 = COMMIT LIMPIO | 8 = MERGE SIN CONFLICTOS | 10 = DEPLOY EXITOSO<br>15 = ROOT ACCESS | 20 = KERNEL PANIC | 30 = GOD MODE - ADMIN</div>
 <div style="background:#0d0d22;border:2px solid #00e5ff;padding:18px;margin-top:14px;color:#ddd;font-size:13px;line-height:1.7">
-<h1 style="font-size:18px;color:#fff">SQL Journey - JOIN, UNION y AUTOJOIN explicados fácil</h1>
-<p>¿Qué es JOIN en SQL? Juntar 2 tablas por una columna en común. ¿Qué es UNION? Pegar 2 resultados uno abajo del otro. ¿Qué es AUTOJOIN? Una tabla que se junta consigo misma, como empleados y jefes.</p>
-<p>En <b>SQL Journey</b> practicas <b>INNER JOIN, LEFT JOIN, UNION, UNION ALL y SELF-JOIN</b> tipeando, con examen cada 3 niveles.</p>
-<h2 style="color:#00ff9d;font-size:15px">Chuleta de JOINs</h2>
-<p><b>INNER JOIN:</b> <code>SELECT users.name, orders.total FROM users INNER JOIN orders ON users.id = orders.user_id</code><br><b>LEFT JOIN:</b> <code>SELECT users.name, orders.total FROM users LEFT JOIN orders ON users.id = orders.user_id</code><br><b>UNION:</b> <code>SELECT name FROM users UNION SELECT name FROM students</code><br><b>AUTOJOIN:</b> <code>SELECT a.name AS empleado, b.name AS jefe FROM employees a JOIN employees b ON a.manager_id = b.id</code></p>
+<h1 style="font-size:18px;color:#fff">SQL Journey - GROUP BY, HAVING, ORDER BY explicados fácil</h1>
+<p>¿Qué es GROUP BY? Agrupar. ¿Qué es HAVING? Filtrar grupos. ¿Qué es ORDER BY? Ordenar. En <b>SQL Journey</b> practicas todo tipeando.</p>
+<h2 style="color:#00ff9d;font-size:15px">Chuleta</h2>
+<p><b>GROUP BY:</b> <code>SELECT department, COUNT(*) FROM employees GROUP BY department</code><br><b>HAVING:</b> <code>SELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 2</code><br><b>ORDER BY:</b> <code>SELECT * FROM users ORDER BY age DESC</code><br><b>JOIN:</b> <code>SELECT users.name, orders.total FROM users INNER JOIN orders ON users.id = orders.user_id</code><br><b>AUTOJOIN:</b> <code>SELECT a.name AS empleado, b.name AS jefe FROM employees a JOIN employees b ON a.manager_id = b.id</code></p>
 </div>
 <div style="background:#0d0d22;border:2px solid #ff2e88;padding:18px;margin-top:14px;color:#ddd;font-size:13px;line-height:1.8">
 <h2 style="color:#fff;font-size:16px">Yo también reprobé SQL la primera vez</h2>
 <p>Esta app la hizo un estudiante que se trabó con SELECT, WHERE y DISTINCT, y luego se atoró en JOINs como tú en Coddy. Por eso aquí tipeas hasta que te salga solo.</p>
-<p><b>Si tú también estás sufriendo con JOINs, UNION y AUTOJOIN, esta app es para ti.</b> Dale ENTER y empieza tu Journey.</p>
+<p><b>Si tú también estás sufriendo con SQL, esta app es para ti.</b> Dale ENTER y empieza tu Journey.</p>
 <p style="color:#00ff9d;font-weight:800">&gt; TU SUFRIMIENTO LE VA A SERVIR A OTROS_</p>
 </div>
-<div class="footer"><b>Hecho por Christian Lagunes</b><br>SQL Journey v4.3 - 750 ejercicios + Examenes + 12 Prestigios<br><span style="font-size:11px;color:#888">© 2026 Christian Lagunes. Todos los derechos reservados.</span><br><span style="font-size:10px;color:#666">Términos de racha inspirados en videojuegos de disparos. SQL Journey no está afiliado a Halo, Microsoft ni 343 Industries. Prestigios inspirados en Call of Duty, no afiliado a Activision.</span></div>
+<div class="footer"><b>Hecho por Christian Lagunes</b><br>SQL Journey v4.4 - 900 ejercicios + Examenes + 12 Prestigios<br><span style="font-size:11px;color:#888">© 2026 Christian Lagunes. Todos los derechos reservados.</span><br><span style="font-size:10px;color:#666">SQL Journey no está afiliado a Halo, Microsoft ni 343 Industries. Prestigios inspirados en Call of Duty, no afiliado a Activision.</span></div>
 <script>
 function el(i){return document.getElementById(i)}
 var xp=0,racha=0;try{xp=parseInt(localStorage.getItem('xp_sqljourney'))||parseInt(localStorage.getItem('xp_sql2'))||0;racha=parseInt(localStorage.getItem('racha_sqljourney'))||parseInt(localStorage.getItem('racha_sql2'))||0;}catch(e){}
@@ -136,7 +138,6 @@ function gen(n,id){
    if(id%6==4)return {q:'¿Cuantos dias hay entre <code>2024-01-01</code> y <code>2024-12-04</code>? Usa <code>julianday()</code> para restar. Tipea:',modo:'type',resp:"SELECT julianday('2024-12-04') - julianday('2024-01-01')",h:'julianday(fecha2) - julianday(fecha1) = dias entre las 2.'};
    return {q:'Convierte la fecha <code>2024-12-04</code> a dia juliano con <code>julianday()</code>. Tipea:',modo:'type',resp:"SELECT julianday('2024-12-04')",h:"SELECT julianday('aaaa-mm-dd')"};
  }
- // --- NUEVOS: JOINS, UNION, AUTOJOIN ---
  if(n=='joins'){
    if(id%6==0)return {q:'¿Que hace INNER JOIN?',modo:'mc',opts:mez(['Junta 2 tablas y solo trae los que tienen pareja en las 2','Trae todos aunque no tengan pareja','Pega resultados uno abajo del otro','Borra tablas']),resp:'Junta 2 tablas y solo trae los que tienen pareja en las 2',h:'INNER = solo parejas. LEFT = todos los de la izquierda.'};
    if(id%6==1)return {q:'¿Que hace LEFT JOIN?',modo:'mc',opts:mez(['Trae TODOS los de la izquierda, aunque no tengan pareja','Solo los que tienen pareja','Pega resultados','Borra']),resp:'Trae TODOS los de la izquierda, aunque no tengan pareja',h:'LEFT JOIN = izquierda completa + pareja si hay.'};
@@ -158,6 +159,27 @@ function gen(n,id){
    if(id%4==2)return {q:'¿Por que en AUTOJOIN se usan apodos a y b?',modo:'mc',opts:mez(['Porque es la misma tabla y si no, SQL se confunde','Porque se ve bonito','Porque es obligatorio en todo SQL','Porque borra datos']),resp:'Porque es la misma tabla y si no, SQL se confunde',h:'Sin apodos, SQL no sabe cual es cual.'};
    return {q:'¿Que tabla se usa en un SELF-JOIN?',modo:'mc',opts:mez(['La misma tabla 2 veces con apodos diferentes','2 tablas diferentes','Ninguna tabla','Una tabla borrada']),resp:'La misma tabla 2 veces con apodos diferentes',h:'SELF = uno mismo.'};
  }
+ if(n=='groupby'){
+   if(id%5==0)return {q:'¿Que hace GROUP BY?',modo:'mc',opts:mez(['Agrupa filas iguales para contar o sumar','Ordena resultados','Filtra filas','Junta tablas']),resp:'Agrupa filas iguales para contar o sumar',h:'GROUP BY = agrupar. Ej: cuantos hay por departamento.'};
+   if(id%4==0)return {q:'Cuenta cuantos empleados hay por cada <code>department</code> en <code>employees</code>. Tipea con GROUP BY:',modo:'type',resp:'SELECT department, COUNT(*) FROM employees GROUP BY department',h:'SELECT columna, COUNT(*) FROM tabla GROUP BY columna'};
+   if(id%4==1)return {q:'Saca el promedio de <code>salary</code> por cada <code>department</code> en <code>employees</code>. Tipea:',modo:'type',resp:'SELECT department, AVG(salary) FROM employees GROUP BY department',h:'AVG = promedio. SUM = suma. COUNT = contar.'};
+   if(id%4==2)return {q:'Suma el <code>total</code> de <code>orders</code> por cada <code>user_id</code>. Tipea:',modo:'type',resp:'SELECT user_id, SUM(total) FROM orders GROUP BY user_id',h:'SUM(total) por cada user_id.'};
+   return {q:'¿Con que funcion se usa casi siempre GROUP BY?',modo:'mc',opts:mez(['Con COUNT, SUM o AVG','Con WHERE solo','Con LIKE','Con UNION']),resp:'Con COUNT, SUM o AVG',h:'GROUP BY sin COUNT/SUM/AVG no sirve de mucho.'};
+ }
+ if(n=='having'){
+   if(id%5==0)return {q:'¿Cual es la diferencia entre WHERE y HAVING?',modo:'mc',opts:mez(['WHERE filtra filas, HAVING filtra grupos despues de GROUP BY','Son iguales','WHERE filtra grupos, HAVING filtra filas','Ninguna']),resp:'WHERE filtra filas, HAVING filtra grupos despues de GROUP BY',h:'WHERE va ANTES de GROUP BY. HAVING va DESPUES.'};
+   if(id%4==0)return {q:'Saca los <code>department</code> que tengan MAS de 2 empleados. Agrupa por department y filtra con HAVING COUNT(*) > 2. Tipea:',modo:'type',resp:'SELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 2',h:'SELECT ... GROUP BY ... HAVING COUNT(*) > 2'};
+   if(id%4==1)return {q:'Saca los <code>user_id</code> que hayan gastado MAS de 500 en total. Tipea con GROUP BY y HAVING SUM(total) > 500:',modo:'type',resp:'SELECT user_id, SUM(total) FROM orders GROUP BY user_id HAVING SUM(total) > 500',h:'HAVING filtra el resultado del SUM.'};
+   if(id%4==2)return {q:'¿Donde va HAVING en la query?',modo:'mc',opts:mez(['Despues de GROUP BY','Antes de SELECT','Antes de FROM','Despues de ORDER BY']),resp:'Despues de GROUP BY',h:'Orden: SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY'};
+   return {q:'¿Se puede usar HAVING sin GROUP BY?',modo:'mc',opts:mez(['Si, pero casi siempre va con GROUP BY','No, nunca','Solo con JOIN','Solo con UNION']),resp:'Si, pero casi siempre va con GROUP BY',h:'HAVING sin GROUP BY es raro, casi siempre va junto.'};
+ }
+ if(n=='orderby'){
+   if(id%5==0)return {q:'¿Que hace ORDER BY?',modo:'mc',opts:mez(['Ordena los resultados','Filtra filas','Agrupa filas','Junta tablas']),resp:'Ordena los resultados',h:'ORDER BY va al final de todo.'};
+   if(id%4==0)return {q:'Saca todo de <code>users</code> ordenado por <code>age</code> de MAYOR a MENOR. Usa ORDER BY age DESC. Tipea:',modo:'type',resp:'SELECT * FROM users ORDER BY age DESC',h:'DESC = descendente, mayor a menor. ASC = ascendente.'};
+   if(id%4==1)return {q:'Saca todo de <code>products</code> ordenado por <code>price</code> de MENOR a MAYOR. Usa ORDER BY price ASC. Tipea:',modo:'type',resp:'SELECT * FROM products ORDER BY price ASC',h:'ASC = de menor a mayor. Si no pones nada, es ASC por defecto.'};
+   if(id%4==2)return {q:'Saca todo de <code>employees</code> ordenado por <code>salary</code> DESC. Tipea:',modo:'type',resp:'SELECT * FROM employees ORDER BY salary DESC',h:'ORDER BY siempre va al final.'};
+   return {q:'¿Que significa DESC en ORDER BY?',modo:'mc',opts:mez(['De mayor a menor / descendente','De menor a mayor','Sin orden','Borrar']),resp:'De mayor a menor / descendente',h:'DESC = descendente. ASC = ascendente.'};
+ }
  return {q:'SELECT',modo:'type',resp:'SELECT',h:''};
 }
 function iniciarExamen(){
@@ -167,7 +189,7 @@ function iniciarExamen(){
  examenTotal=examenEsPrestigio?15:10;
  examenNecesario=examenEsPrestigio?11:7;
  examenActivo=true;examenIdx=0;examenScore=0;examenPreguntas=[];
- var pool=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin'];
+ var pool=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
  for(var i=0;i<examenTotal;i++){var nn=pool[Math.floor(Math.random()*pool.length)];var idd=Math.floor(Math.random()*50);examenPreguntas.push({n:nn,id:idd});}
  el('btnExamen').textContent='📝 EXAMEN EN CURSO - SIGUIENTE';
  el('btnPista').disabled=true;el('btnPista').textContent='🚫 SIN PISTA EN EXAMEN';
@@ -220,7 +242,7 @@ function terminarExamen(){
  }
  guardar();
 }
-function siguiente(){if(examenActivo){siguienteExamen();return;}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var niveles={intro:'NIVEL 0 - INTRODUCCION',distinct:'NIVEL 1 - DISTINCT',where:'NIVEL 2 - WHERE',combo:'NIVEL 3 - AND OR NOT',paren:'NIVEL 4 - PARENTESIS',in:'NIVEL 5 - IN',between:'NIVEL 6 - BETWEEN',like:'NIVEL 7 - LIKE',alias:'NIVEL 8 - AS ALIAS',math:'NIVEL 9 - OPERADORES',round:'NIVEL 10 - ROUND',fechas:'NIVEL 11 - FECHAS',joins:'NIVEL 12 - JOINS',union:'NIVEL 13 - UNION',autojoin:'NIVEL 14 - AUTOJOIN'};var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin'];nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+niveles[nn];}else el('tema').textContent=niveles[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checar(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Escribe tu SQL aqui...';inp.autocomplete='off';box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#00e5ff';btn.style.color='#000';btn.textContent='▶ EJECUTAR QUERY';btn.onclick=function(){checar(el('inpResp').value)};box.appendChild(btn);var h=document.createElement('div');h.textContent='1er ENTER = EJECUTAR | 2do ENTER = SIGUIENTE';h.style.cssText='font-size:11px;color:#888;text-align:center;margin-top:6px';box.appendChild(h);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
+function siguiente(){if(examenActivo){siguienteExamen();return;}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var niveles={intro:'NIVEL 0 - INTRODUCCION',distinct:'NIVEL 1 - DISTINCT',where:'NIVEL 2 - WHERE',combo:'NIVEL 3 - AND OR NOT',paren:'NIVEL 4 - PARENTESIS',in:'NIVEL 5 - IN',between:'NIVEL 6 - BETWEEN',like:'NIVEL 7 - LIKE',alias:'NIVEL 8 - AS ALIAS',math:'NIVEL 9 - OPERADORES',round:'NIVEL 10 - ROUND',fechas:'NIVEL 11 - FECHAS',joins:'NIVEL 12 - JOINS',union:'NIVEL 13 - UNION',autojoin:'NIVEL 14 - AUTOJOIN',groupby:'NIVEL 15 - GROUP BY',having:'NIVEL 16 - HAVING',orderby:'NIVEL 17 - ORDER BY'};var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+niveles[nn];}else el('tema').textContent=niveles[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checar(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Escribe tu SQL aqui...';inp.autocomplete='off';box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#00e5ff';btn.style.color='#000';btn.textContent='▶ EJECUTAR QUERY';btn.onclick=function(){checar(el('inpResp').value)};box.appendChild(btn);var h=document.createElement('div');h.textContent='1er ENTER = EJECUTAR | 2do ENTER = SIGUIENTE';h.style.cssText='font-size:11px;color:#888;text-align:center;margin-top:6px';box.appendChild(h);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
 function checar(val){if(examenActivo){checarExamen(val);return;}if(respondido)return;var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);var card=document.querySelector('.card');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(ok){respondido=true;xp+=(modo=='type'?15:10);racha++;el('msg').innerHTML='<span class="good">✅ ¡COMPILÓ A LA PRIMERA! +'+(modo=='type'?15:10)+' XP - Eres un monstruo, sigue así. Dale ENTER para siguiente</span>';el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE ➜ (ENTER)';card.classList.remove('shake');card.classList.add('pop');setTimeout(function(){card.classList.remove('pop')},400);}else{racha=0;el('msg').innerHTML='<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Pero así aprendemos todos. Respuesta: <br><code>'+respReal+'</code><br>Vuelve a intentarlo, no te rindas</span>';card.classList.add('shake');setTimeout(function(){card.classList.remove('shake')},400);if(modo=='type'){var inp=el('inpResp');if(inp){inp.value='';setTimeout(function(){inp.focus()},50);}}}guardar();}
 function intentarSiguiente(){if(!respondido)return;if(examenActivo){siguienteExamen();return;}siguiente();}
 document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(!respondido&&modo==='type'){var inp=document.getElementById('inpResp');if(inp){e.preventDefault();checar(inp.value);}}else if(respondido){e.preventDefault();intentarSiguiente();}});
