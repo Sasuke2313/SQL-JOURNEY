@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aprender SQL Desde Cero Gratis - IN, BETWEEN, LIKE, AS, ROUND, Fechas, Prestigios | SQLVentura</title>
-<meta name="description" content="Aprende SQL desde cero gratis. 600 ejercicios para tipear SELECT, DISTINCT, WHERE, AND, OR, IN, BETWEEN, LIKE, AS, operadores, ROUND, fechas, julianday y prestigios estilo Call of Duty.">
-<meta name="keywords" content="aprender sql desde cero, practicar sql, ejercicios sql, in sql, between sql, like sql, as sql alias, round sql, fechas sql, julianday, prestigios sql">
+<title>Aprender SQL Desde Cero Gratis - SQL Journey - JOIN, UNION, AUTOJOIN</title>
+<meta name="description" content="SQL Journey - Aprende SQL desde cero gratis. ">
+<meta name="keywords" content="aprender sql desde cero, practicar sql, ejercicios sql, sql journey, join sql, inner join, left join, union sql, union all, autojoin, self join sql, examen sql">
 <meta name="author" content="Christian Lagunes"><meta name="robots" content="index, follow">
-<meta name="copyright" content="© 2026 Christian Lagunes - SQLVentura">
-<link rel="canonical" href="https://TU-USUARIO.github.io/sqlventura/">
-<meta property="og:title" content="SQLVentura - Aprende SQL jugando, gratis - 600 ejercicios + Prestigios">
-<meta property="og:description" content="600 ejercicios de SQL para tipear. IN, BETWEEN, LIKE, AS, ROUND, Fechas, Julianday. Sube de prestigio como en COD.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://TU-USUARIO.github.io/sqlventura/">
+<meta name="copyright" content="© 2026 Christian Lagunes - SQL Journey">
+<link rel="canonical" href="https://TU-USUARIO.github.io/sqljourney/">
+<meta property="og:title" content="SQL Journey - Aprende SQL jugando, gratis - JOIN, UNION, AUTOJOIN">
+<meta property="og:description" content="750 ejercicios de SQL. JOIN, UNION, AUTOJOIN. Examen cada 3 niveles. .">
+<meta property="og:type" content="website"><meta property="og:url" content="https://TU-USUARIO.github.io/sqljourney/">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#05050f;color:#00ff9d;font-family:'JetBrains Mono',monospace;padding:12px;max-width:600px;margin:auto;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none;z-index:99}
-.logo{text-align:center;font-family:'Press Start 2P',cursive;font-size:22px;line-height:1.4;color:#00ff9d;text-shadow:0 0 10px #00ff9d,0 0 20px #00ff9d;margin:10px 0 4px}.logo span{color:#ff2e88;text-shadow:0 0 10px #ff2e88,0 0 20px #ff2e88}
+.logo{text-align:center;font-family:'Press Start 2P',cursive;font-size:20px;line-height:1.4;color:#00ff9d;text-shadow:0 0 10px #00ff9d,0 0 20px #00ff9d;margin:10px 0 4px}.logo span{color:#ff2e88;text-shadow:0 0 10px #ff2e88,0 0 20px #ff2e88}
 .slogan{text-align:center;color:#00e5ff;font-size:11px;letter-spacing:1px;line-height:1.7;margin-bottom:12px;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.3}}
 .top{display:flex;justify-content:space-between;background:#0d0d22;border:2px solid #00ff9d;box-shadow:0 0 15px #00ff9d66;padding:12px}.rango{text-align:center;font-weight:900;color:#ff2e88;min-height:24px;margin-top:10px;text-shadow:0 0 8px #ff2e88;font-size:13px}
 .prestigio{text-align:center;background:#1a0a00;border:2px solid #ffe600;color:#ffe600;font-weight:900;padding:10px;margin-top:10px;font-size:12px;line-height:1.6;box-shadow:0 0 15px #ffe60066}
+.examenBox{text-align:center;background:#2a0033;border:2px solid #ff2e88;color:#fff;font-weight:900;padding:12px;margin-top:10px;font-size:12px;line-height:1.7;display:none}
 .card{background:#0d0d22;border:3px solid #00e5ff;box-shadow:0 0 20px #00e5ff66;margin-top:14px;padding:20px;position:relative}.card:before{content:"INSERT COIN";position:absolute;top:-10px;left:12px;background:#05050f;padding:0 8px;font-size:10px;color:#ffe600;letter-spacing:2px}
 .tag{display:inline-block;background:#ff2e88;color:#fff;padding:6px 10px;font-size:11px;font-weight:800}h2{font-size:16px;line-height:1.7;color:#fff;margin:14px 0}h2 code{background:#000;color:#00ff9d;padding:2px 6px}
 .formula{background:#000;border:1px dashed #ffe600;padding:12px;font-size:13px;color:#ffe600;line-height:1.6}.btnPista{width:100%;padding:12px;background:#000;color:#ffe600;border:2px dashed #ffe600;font-family:inherit;font-weight:800;cursor:pointer}
 .opt{width:100%;padding:13px;margin:8px 0;background:#000;color:#fff;border:2px solid #2a2a4a;font-family:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer}.opt:hover{border-color:#00ff9d;color:#00ff9d}
 .inputResp{width:100%;padding:14px;background:#000;border:2px solid #00ff9d;color:#00ff9d;font-family:inherit;font-size:15px;font-weight:700;outline:none}
 .btn{width:100%;padding:15px;background:#00ff9d;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:12px;cursor:pointer;margin-top:10px;box-shadow:0 4px 0 #00a86b}.btn:disabled{background:#333;color:#666;box-shadow:none}
+.btnExamen{width:100%;padding:14px;background:#ff2e88;color:#fff;border:none;font-family:'Press Start 2P',cursive;font-size:11px;cursor:pointer;margin-top:10px;box-shadow:0 4px 0 #a1004a}
 .btnRep{width:100%;padding:12px;background:#ff2e88;color:#fff;border:none;font-family:inherit;font-weight:900;margin-top:8px;cursor:pointer;box-shadow:0 4px 0 #a1004a}.btnReset{width:100%;padding:9px;background:transparent;color:#888;border:1px dashed #555;margin-top:10px;font-family:inherit;cursor:pointer}
 #msg{font-weight:800;text-align:center;min-height:26px;font-size:14px}.good{color:#00ff9d}.bad{color:#ff2e88}select{width:100%;padding:12px;background:#000;color:#00ff9d;border:2px solid #00ff9d;font-family:inherit;font-weight:700;margin:12px 0}
 .banco{font-size:11px;color:#888;text-align:center;margin-top:8px}.bar{height:10px;background:#222;border:1px solid #00ff9d;margin-top:8px}.bar div{height:100%;background:linear-gradient(90deg,#00ff9d,#00e5ff);width:0%}
@@ -30,17 +32,19 @@ body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradie
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.shake{animation:shake .3s}@keyframes pop{50%{transform:scale(1.1)}}.pop{animation:pop .3s}
 @keyframes prestigeGlow{50%{box-shadow:0 0 30px #ffe600}} .prestigeUp{animation:prestigeGlow .8s 3}
 </style></head><body>
-<div class="logo">SQL<span>VENTURA</span><br>🕹️ ARCADE 🕹️</div><p class="slogan">¿SQL TE HIZO LLORAR? AQUÍ LO DOMAS.<br>&gt; TIPEA O GAME OVER_</p>
+<div class="logo">SQL<br><span>JOURNEY</span><br>🕹️ ARCADE 🕹️</div><p class="slogan">¿SQL TE HIZO LLORAR? AQUÍ LO DOMAS.<br>&gt; TIPEA O GAME OVER_</p>
 <div class="top"><div>❤️ ∞</div><div>🔥 <span id="streak">0</span></div><div>⭐ <span id="xp">0</span> XP</div></div>
 <div class="rango" id="rango"></div>
-<div class="prestigio" id="prestigioBox">⭐ SIN PRESTIGIO - COMPLETA 5 NIVELES AL 100% PARA TU 1ER PRESTIGIO</div>
+<div class="prestigio" id="prestigioBox">⭐ SIN PRESTIGIO</div>
+<div class="examenBox" id="examenBox"></div>
 <div class="card"><span class="tag" id="tema">NIVEL 0</span><h2 id="pregunta">LOADING...</h2>
 <button class="btnPista" id="btnPista" onclick="mostrarPista()">💡 VER PISTA</button>
 <div id="ayudaBox" style="display:none"><div class="formula" id="ayuda"></div></div>
 <div id="opciones"></div><div id="msg"></div>
 <button class="btn" id="btnSiguiente" onclick="intentarSiguiente()" disabled>SIGUIENTE ➜ 🔒</button>
+<button class="btnExamen" id="btnExamen" onclick="iniciarExamen()">📝 INICIAR EXAMEN</button>
 <button class="btnRep" onclick="repetirEjercicio()">🔁 REPETIR ESTE EJERCICIO</button>
-<div class="banco">Banco: 600 ejercicios - 50 por nivel - Repite infinito</div><div class="bar"><div id="barra"></div></div>
+<div class="banco">Banco: 750 ejercicios - 50 por nivel - Repite infinito</div><div class="bar"><div id="barra"></div></div>
 <div class="banco" id="contador">Ejercicio 1 / 50</div>
 <button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
 <select id="nivel" onchange="cambiarNivel()">
@@ -49,45 +53,48 @@ body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradie
 <option value="where">Nivel 2: WHERE (50)</option>
 <option value="combo">Nivel 3: AND OR NOT (50)</option>
 <option value="paren">Nivel 4: Parentesis (50)</option>
-<option value="in">Nivel 5: IN - Lista de valores (50)</option>
-<option value="between">Nivel 6: BETWEEN - Entre dos valores (50)</option>
-<option value="like">Nivel 7: LIKE - Buscar texto (50)</option>
-<option value="alias">Nivel 8: AS - Alias / Apodos (50)</option>
+<option value="in">Nivel 5: IN (50)</option>
+<option value="between">Nivel 6: BETWEEN (50)</option>
+<option value="like">Nivel 7: LIKE (50)</option>
+<option value="alias">Nivel 8: AS - Alias (50)</option>
 <option value="math">Nivel 9: Operadores + - * / % (50)</option>
-<option value="round">Nivel 10: ROUND - Redondear (50)</option>
-<option value="fechas">Nivel 11: Fechas - YEAR, MONTH, BETWEEN, JULIANDAY (50)</option>
-<option value="maestro">👑 Maestro: 600 - TODOS - Infinito</option></select>
-<div class="seo"><b>&gt;&gt; COMO JUGAR:</b><br>1er ENTER = EJECUTAR, 2do ENTER = SIGUIENTE. Sin mouse.<br><br><b>&gt;&gt; PRESTIGIOS - ESTILO CALL OF DUTY:</b><br>Completa un nivel al 100% (50/50) = 1 nivel completado. Cada 5 niveles completados = 1 PRESTIGIO. Hay 12 prestigios.<br>1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO<br>5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE<br>9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>&gt;&gt; COMBOS - KILLSTREAK DE CODIGO:</b><br>2 = PRIMERA SANGRE | 3 = DOUBLE SELECT | 4 = TRIPLE QUERY | 5 = OVERKILL<br>6 = COMMIT LIMPIO | 8 = MERGE SIN CONFLICTOS | 10 = DEPLOY EXITOSO<br>15 = ROOT ACCESS | 20 = KERNEL PANIC | 30 = GOD MODE - ADMIN<br><br><b>&gt;&gt; QUE APRENDES:</b><br>IN, BETWEEN, LIKE, AS, % = módulo, ROUND, Fechas = YEAR(), MONTH(), BETWEEN '2024-01-01' AND '2024-12-31', JULIANDAY() para restar fechas en SQLite.</div>
+<option value="round">Nivel 10: ROUND (50)</option>
+<option value="fechas">Nivel 11: Fechas - JULIANDAY (50)</option>
+<option value="joins">Nivel 12: JOINs - INNER / LEFT JOIN (50)</option>
+<option value="union">Nivel 13: UNION / UNION ALL (50)</option>
+<option value="autojoin">Nivel 14: AUTOJOIN - Self-Join (50)</option>
+<option value="maestro">👑 Maestro: 750 - TODOS - Infinito</option></select>
+<div class="seo"><b>&gt;&gt; COMO JUGAR:</b><br>1er ENTER = EJECUTAR, 2do ENTER = SIGUIENTE. Sin mouse.<br><br><b>&gt;&gt; EXAMENES - SQL JOURNEY:</b><br>Cada 3 niveles = EXAMEN de 10 preguntas, sin pista. 7/10 para pasar.<br>Cada 5 niveles = EXAMEN DE PRESTIGIO de 15 preguntas. 11/15 para ganar PRESTIGIO.<br><br><b>&gt;&gt; JOINS, UNION Y AUTOJOIN:</b><br>INNER JOIN = solo los que tienen pareja en las 2 tablas. LEFT JOIN = todos los de la izquierda aunque no tengan pareja. UNION = pegar 2 resultados sin repetidos. UNION ALL = pegar 2 resultados CON repetidos. AUTOJOIN = una tabla se junta consigo misma, ej: empleados y sus jefes en la misma tabla employees.<br><br><b>&gt;&gt; PRESTIGIOS:</b><br>1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO<br>5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE<br>9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>&gt;&gt; COMBOS:</b><br>2 = PRIMERA SANGRE | 3 = DOUBLE SELECT | 4 = TRIPLE QUERY | 5 = OVERKILL<br>6 = COMMIT LIMPIO | 8 = MERGE SIN CONFLICTOS | 10 = DEPLOY EXITOSO<br>15 = ROOT ACCESS | 20 = KERNEL PANIC | 30 = GOD MODE - ADMIN</div>
 <div style="background:#0d0d22;border:2px solid #00e5ff;padding:18px;margin-top:14px;color:#ddd;font-size:13px;line-height:1.7">
-<h1 style="font-size:18px;color:#fff">Aprender SQL desde cero - IN, BETWEEN, LIKE, AS, ROUND, Fechas y Prestigios</h1>
-<p>¿Qué es IN en SQL? Buscar en una lista. ¿Qué es BETWEEN? Buscar entre dos valores. ¿Qué es LIKE? Buscar texto. ¿Qué es AS? Poner apodo. Aquí practicas todo tipeando, con prestigios como en Call of Duty.</p>
-<p>También practicas <b>operadores (+ - * / %)</b>, <b>ROUND</b>, <b>fechas con YEAR, MONTH, BETWEEN y JULIANDAY()</b>.</p>
+<h1 style="font-size:18px;color:#fff">SQL Journey - JOIN, UNION y AUTOJOIN explicados fácil</h1>
+<p>¿Qué es JOIN en SQL? Juntar 2 tablas por una columna en común. ¿Qué es UNION? Pegar 2 resultados uno abajo del otro. ¿Qué es AUTOJOIN? Una tabla que se junta consigo misma, como empleados y jefes.</p>
+<p>En <b>SQL Journey</b> practicas <b>INNER JOIN, LEFT JOIN, UNION, UNION ALL y SELF-JOIN</b> tipeando, con examen cada 3 niveles.</p>
+<h2 style="color:#00ff9d;font-size:15px">Chuleta de JOINs</h2>
+<p><b>INNER JOIN:</b> <code>SELECT users.name, orders.total FROM users INNER JOIN orders ON users.id = orders.user_id</code><br><b>LEFT JOIN:</b> <code>SELECT users.name, orders.total FROM users LEFT JOIN orders ON users.id = orders.user_id</code><br><b>UNION:</b> <code>SELECT name FROM users UNION SELECT name FROM students</code><br><b>AUTOJOIN:</b> <code>SELECT a.name AS empleado, b.name AS jefe FROM employees a JOIN employees b ON a.manager_id = b.id</code></p>
 </div>
 <div style="background:#0d0d22;border:2px solid #ff2e88;padding:18px;margin-top:14px;color:#ddd;font-size:13px;line-height:1.8">
 <h2 style="color:#fff;font-size:16px">Yo también reprobé SQL la primera vez</h2>
-<p>Esta app la hizo un estudiante que se trabó con SELECT, WHERE y DISTINCT. Por eso aquí tipeas hasta que te salga solo. Si fallas, repites. Si te sale, sigues.</p>
-<p><b>Si tú también estás sufriendo con SQL, esta app es para ti.</b> Dale ENTER y empieza.</p>
+<p>Esta app la hizo un estudiante que se trabó con SELECT, WHERE y DISTINCT, y luego se atoró en JOINs como tú en Coddy. Por eso aquí tipeas hasta que te salga solo.</p>
+<p><b>Si tú también estás sufriendo con JOINs, UNION y AUTOJOIN, esta app es para ti.</b> Dale ENTER y empieza tu Journey.</p>
 <p style="color:#00ff9d;font-weight:800">&gt; TU SUFRIMIENTO LE VA A SERVIR A OTROS_</p>
 </div>
-<div class="footer"><b>Hecho por Christian Lagunes</b><br>SQLVentura v4.1 - 600 ejercicios + 12 Prestigios<br><span style="font-size:11px;color:#888">© 2026 Christian Lagunes. Todos los derechos reservados.</span><br><span style="font-size:10px;color:#666">Términos de racha inspirados en videojuegos de disparos. SQLVentura no está afiliado a Halo, Microsoft ni 343 Industries. Prestigios inspirados en Call of Duty, no afiliado a Activision.</span></div>
+<div class="footer"><b>Hecho por Christian Lagunes</b><br>SQL Journey v4.3 - 750 ejercicios + Examenes + 12 Prestigios<br><span style="font-size:11px;color:#888">© 2026 Christian Lagunes. Todos los derechos reservados.</span><br><span style="font-size:10px;color:#666">Términos de racha inspirados en videojuegos de disparos. SQL Journey no está afiliado a Halo, Microsoft ni 343 Industries. Prestigios inspirados en Call of Duty, no afiliado a Activision.</span></div>
 <script>
 function el(i){return document.getElementById(i)}
-var xp=0,racha=0;try{xp=parseInt(localStorage.getItem('xp_sql2'))||0;racha=parseInt(localStorage.getItem('racha_sql2'))||0;}catch(e){}
-// --- PRESTIGIOS ---
+var xp=0,racha=0;try{xp=parseInt(localStorage.getItem('xp_sqljourney'))||parseInt(localStorage.getItem('xp_sql2'))||0;racha=parseInt(localStorage.getItem('racha_sqljourney'))||parseInt(localStorage.getItem('racha_sql2'))||0;}catch(e){}
 var PRESTIGIOS=['SIN PRESTIGIO','1 - HELLO WORLD','2 - PRIMER COMMIT','3 - SELECT SUPREMO','4 - WHERE LEGENDARIO','5 - INDEX INDESTRUCTIBLE','6 - PRIMARY KEY','7 - FOREIGN KEY MASTER','8 - INNER JOIN ELITE','9 - DBA - DATABASE ADMIN','10 - ROOT ACCESS ETERNO','11 - KERNEL OVERLORD','12 - DIOS DEL SQL - GOLDEN'];
-var nivelesCompletados=0;try{nivelesCompletados=parseInt(localStorage.getItem('nivelesCompletados_sql'))||0;}catch(e){}
-function prestigioActual(){return Math.min(12,Math.floor(nivelesCompletados/5));}
-function mostrarPrestigio(animar){var p=prestigioActual();var falta=5-(nivelesCompletados%5);if(p>=12){el('prestigioBox').innerHTML='🏆 PRESTIGIO MAXIMO 12/12 - DIOS DEL SQL - GOLDEN - ERES LEYENDA';}else if(p==0){el('prestigioBox').innerHTML='⭐ SIN PRESTIGIO - Llevas '+nivelesCompletados+' niveles al 100% - Te faltan '+falta+' para tu 1er PRESTIGIO: HELLO WORLD';}else{el('prestigioBox').innerHTML='🏆 PRESTIGIO '+PRESTIGIOS[p]+' - Llevas '+nivelesCompletados+' niveles al 100% - Te faltan '+falta+' para el siguiente';}if(animar){var b=el('prestigioBox');b.classList.remove('prestigeUp');void b.offsetWidth;b.classList.add('prestigeUp');}}
+var nivelesCompletados=0,examenesPasados=0;try{nivelesCompletados=parseInt(localStorage.getItem('nivelesCompletados_sqljourney'))||parseInt(localStorage.getItem('nivelesCompletados_sql'))||0;examenesPasados=parseInt(localStorage.getItem('examenesPasados_sqljourney'))||0;}catch(e){}
+function prestigioActual(){return Math.min(12,Math.floor(examenesPasados/1));}
+function mostrarPrestigio(animar){var p=prestigioActual();var falta=5-(nivelesCompletados%5);if(p>=12){el('prestigioBox').innerHTML='🏆 PRESTIGIO MAXIMO 12/12 - DIOS DEL SQL - GOLDEN - ERES LEYENDA';}else if(p==0){el('prestigioBox').innerHTML='⭐ SIN PRESTIGIO - Llevas '+nivelesCompletados+' niveles al 100% - Examenes pasados: '+examenesPasados+' - Te faltan '+falta+' niveles para EXAMEN DE PRESTIGIO';}else{el('prestigioBox').innerHTML='🏆 PRESTIGIO '+PRESTIGIOS[p]+' - Niveles: '+nivelesCompletados+' - Examenes pasados: '+examenesPasados;}if(animar){var b=el('prestigioBox');b.classList.remove('prestigeUp');void b.offsetWidth;b.classList.add('prestigeUp');}}
+function mostrarExamenBox(){var eb=el('examenBox');var proxExamen=3-(nivelesCompletados%3);if(nivelesCompletados%5==0&&nivelesCompletados>0){eb.style.display='block';eb.innerHTML='🔥 ¡EXAMEN DE PRESTIGIO DESBLOQUEADO! 🔥<br>15 preguntas - Necesitas 11/15 para ganar PRESTIGIO '+(prestigioActual()+1)+' - Dale al boton de abajo';}else if(nivelesCompletados>0&&nivelesCompletados%3==0){eb.style.display='block';eb.innerHTML='📝 ¡EXAMEN DESBLOQUEADO! 📝<br>10 preguntas - Sin pista - Necesitas 7/10 - Te faltan '+(5-(nivelesCompletados%5))+' niveles para el EXAMEN DE PRESTIGIO';}else if(nivelesCompletados==0){eb.style.display='block';eb.innerHTML='📝 Completa 3 niveles al 100% para desbloquear tu primer EXAMEN. Llevas '+nivelesCompletados+'/3';}else{eb.style.display='block';eb.innerHTML='📝 Llevas '+nivelesCompletados+' niveles al 100% - Te faltan '+proxExamen+' para tu siguiente EXAMEN. Examenes pasados: '+examenesPasados;}}
 function rangoR(r){if(r>=30)return '👑 GOD MODE - ADMIN - 30 QUERYS SEGUIDAS';if(r>=25)return '💥 EXTERMINATION - STACK OVERFLOW - 25';if(r>=20)return '☠️ PERFECTION - KERNEL PANIC - 20';if(r>=15)return '🔥 INVINCIBLE - ROOT ACCESS - 15';if(r>=10)return '🚀 UNSTOPPABLE - DEPLOY EXITOSO - 10';if(r>=8)return '😈 RAMPAGE - MERGE SIN CONFLICTOS - 8';if(r>=7)return '⚡ KILLING SPREE - PUSH PERFECTO - 7';if(r>=6)return '💣 KILLTACULAR - COMMIT LIMPIO - 6';if(r>=5)return '🔥 OVERKILL - 5 QUERYS SEGUIDAS';if(r>=4)return '🎯 TRIPLE QUERY - TRIPLE KILL - 4';if(r>=3)return '✌️ DOUBLE SELECT - DOUBLE KILL - 3';if(r>=2)return '👊 PRIMERA SANGRE - FIRST QUERY - 2';return '>> PLAYER 1 - EMPIEZA_';}
-function guardar(){try{localStorage.setItem('xp_sql2',xp);localStorage.setItem('racha_sql2',racha);localStorage.setItem('nivelesCompletados_sql',nivelesCompletados);}catch(e){}el('xp').textContent=xp;el('streak').textContent=racha;el('rango').textContent=rangoR(racha);mostrarPrestigio(false);}
+function guardar(){try{localStorage.setItem('xp_sqljourney',xp);localStorage.setItem('racha_sqljourney',racha);localStorage.setItem('nivelesCompletados_sqljourney',nivelesCompletados);localStorage.setItem('examenesPasados_sqljourney',examenesPasados);}catch(e){}el('xp').textContent=xp;el('streak').textContent=racha;el('rango').textContent=rangoR(racha);mostrarPrestigio(false);mostrarExamenBox();}
 function mez(a){return a.sort(function(){return Math.random()-0.5});}
-function mostrarPista(){el('ayudaBox').style.display='block';el('btnPista').textContent='💡 PISTA ACTIVADA';el('btnPista').disabled=true;}
+function mostrarPista(){if(examenActivo){el('msg').innerHTML='<span class="bad">🚫 EN EXAMEN NO HAY PISTA, GUERRERO. TU SOLO.</span>';return;}el('ayudaBox').style.display='block';el('btnPista').textContent='💡 PISTA ACTIVADA';el('btnPista').disabled=true;}
 var nivelActual='intro',idActual=-1,forzado=null,respondido=false,resp='',respReal='',modo='type';
-function getMazo(n){try{var m=JSON.parse(localStorage.getItem('mazoSQL2_'+n));if(m&&m.length)return m;}catch(e){}var a=[];for(var i=0;i<50;i++)a.push(i);return mez(a);}
-function sacarId(n){if(forzado!==null){var f=forzado;forzado=null;var mm=getMazo(n);var ix=mm.indexOf(f);if(ix!==-1)mm.splice(ix,1);try{localStorage.setItem('mazoSQL2_'+n,JSON.stringify(mm));}catch(e){}el('contador').textContent='Ejercicio REPETIDO - Modo practica infinita';return f;}var m=getMazo(n);var id=m.shift();if(!m.length){ // NIVEL COMPLETADO AL 100%
-  if(n!=='maestro'){var antes=prestigioActual();nivelesCompletados++;var ahora=prestigioActual();try{localStorage.setItem('nivelesCompletados_sql',nivelesCompletados);}catch(e){}m=[];for(var i=0;i<50;i++)m.push(i);m=mez(m);try{localStorage.setItem('mazoSQL2_'+n,JSON.stringify(m));}catch(e){}setTimeout(function(){if(ahora>antes){alert('🏆 ¡PRESTIGIO DESBLOQUEADO!\\n\\nPRESTIGIO '+PRESTIGIOS[ahora]+'\\n\\nLlevas '+nivelesCompletados+' niveles al 100%');mostrarPrestigio(true);}else{alert('🎉 ¡NIVEL COMPLETADO AL 100%!\\n\\nLlevas '+nivelesCompletados+' niveles completados.\\nTe faltan '+(5-(nivelesCompletados%5))+' para tu siguiente PRESTIGIO.');}guardar();},300);
-  }else{m=[];for(var i=0;i<50;i++)m.push(i);m=mez(m);}
-}try{localStorage.setItem('mazoSQL2_'+n,JSON.stringify(m));}catch(e){}el('contador').textContent='Ejercicio '+(50-m.length)+' / 50 - Quedan '+m.length;el('barra').style.width=((50-m.length)/50*100)+'%';return id;}
+var examenActivo=false,examenPreguntas=[],examenIdx=0,examenScore=0,examenTotal=10,examenEsPrestigio=false,examenNecesario=7;
+function getMazo(n){try{var m=JSON.parse(localStorage.getItem('mazoSQLJourney_'+n))||JSON.parse(localStorage.getItem('mazoSQL2_'+n));if(m&&m.length)return m;}catch(e){}var a=[];for(var i=0;i<50;i++)a.push(i);return mez(a);}
+function sacarId(n){if(forzado!==null){var f=forzado;forzado=null;var mm=getMazo(n);var ix=mm.indexOf(f);if(ix!==-1)mm.splice(ix,1);try{localStorage.setItem('mazoSQLJourney_'+n,JSON.stringify(mm));}catch(e){}el('contador').textContent='Ejercicio REPETIDO - Modo practica infinita';return f;}var m=getMazo(n);var id=m.shift();if(!m.length){if(n!=='maestro'){nivelesCompletados++;try{localStorage.setItem('nivelesCompletados_sqljourney',nivelesCompletados);}catch(e){}m=[];for(var i=0;i<50;i++)m.push(i);m=mez(m);try{localStorage.setItem('mazoSQLJourney_'+n,JSON.stringify(m));}catch(e){}setTimeout(function(){if(nivelesCompletados%5==0){alert('🎉 ¡NIVEL COMPLETADO AL 100%!\\n\\nLlevas '+nivelesCompletados+' niveles.\\n🔥 ¡SE DESBLOQUEÓ EXAMEN DE PRESTIGIO! Dale a INICIAR EXAMEN.');}else if(nivelesCompletados%3==0){alert('🎉 ¡NIVEL COMPLETADO AL 100%!\\n\\nLlevas '+nivelesCompletados+' niveles.\\n📝 ¡SE DESBLOQUEÓ EXAMEN! Dale a INICIAR EXAMEN.');}else{alert('🎉 ¡NIVEL COMPLETADO AL 100%!\\n\\nLlevas '+nivelesCompletados+' niveles. Te faltan '+(3-(nivelesCompletados%3))+' para tu siguiente EXAMEN.');}guardar();},300);}else{m=[];for(var i=0;i<50;i++)m.push(i);m=mez(m);}}try{localStorage.setItem('mazoSQLJourney_'+n,JSON.stringify(m));}catch(e){}el('contador').textContent='Ejercicio '+(50-m.length)+' / 50 - Quedan '+m.length;el('barra').style.width=((50-m.length)/50*100)+'%';return id;}
 function norm(s){return s.toLowerCase().replace(/;/g,'').replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s*\(\s*/g,' ( ').replace(/\s*\)\s*/g,' ) ').replace(/\s+/g,' ').trim();}
 function pk(a,i){return a[i%a.length];}
 var TABLAS=[{t:'users',c:['id','name','age','email']},{t:'products',c:['id','name','price','stock']},{t:'orders',c:['id','user_id','total','status']},{t:'students',c:['id','name','grade','age']},{t:'employees',c:['id','name','salary','department']}];
@@ -129,14 +136,96 @@ function gen(n,id){
    if(id%6==4)return {q:'¿Cuantos dias hay entre <code>2024-01-01</code> y <code>2024-12-04</code>? Usa <code>julianday()</code> para restar. Tipea:',modo:'type',resp:"SELECT julianday('2024-12-04') - julianday('2024-01-01')",h:'julianday(fecha2) - julianday(fecha1) = dias entre las 2.'};
    return {q:'Convierte la fecha <code>2024-12-04</code> a dia juliano con <code>julianday()</code>. Tipea:',modo:'type',resp:"SELECT julianday('2024-12-04')",h:"SELECT julianday('aaaa-mm-dd')"};
  }
+ // --- NUEVOS: JOINS, UNION, AUTOJOIN ---
+ if(n=='joins'){
+   if(id%6==0)return {q:'¿Que hace INNER JOIN?',modo:'mc',opts:mez(['Junta 2 tablas y solo trae los que tienen pareja en las 2','Trae todos aunque no tengan pareja','Pega resultados uno abajo del otro','Borra tablas']),resp:'Junta 2 tablas y solo trae los que tienen pareja en las 2',h:'INNER = solo parejas. LEFT = todos los de la izquierda.'};
+   if(id%6==1)return {q:'¿Que hace LEFT JOIN?',modo:'mc',opts:mez(['Trae TODOS los de la izquierda, aunque no tengan pareja','Solo los que tienen pareja','Pega resultados','Borra']),resp:'Trae TODOS los de la izquierda, aunque no tengan pareja',h:'LEFT JOIN = izquierda completa + pareja si hay.'};
+   if(id%3==0)return {q:'Junta <code>users</code> con <code>orders</code> para ver el nombre y el total. Solo los que SI compraron. Usa INNER JOIN por <code>users.id = orders.user_id</code>. Tipea:',modo:'type',resp:'SELECT users.name, orders.total FROM users INNER JOIN orders ON users.id = orders.user_id',h:'SELECT ... FROM tabla1 INNER JOIN tabla2 ON tabla1.id = tabla2.fk'};
+   if(id%3==1)return {q:'Junta <code>users</code> con <code>orders</code> para ver TODOS los usuarios, aunque NO hayan comprado. Usa LEFT JOIN. Tipea:',modo:'type',resp:'SELECT users.name, orders.total FROM users LEFT JOIN orders ON users.id = orders.user_id',h:'LEFT JOIN = todos los de la izquierda.'};
+   return {q:'Junta <code>students</code> con <code>orders</code> por <code>students.id = orders.user_id</code>. Tipea con INNER JOIN:',modo:'type',resp:'SELECT students.name, orders.total FROM students INNER JOIN orders ON students.id = orders.user_id',h:'Cambia el nombre de la tabla, la estructura es igual.'};
+ }
+ if(n=='union'){
+   if(id%5==0)return {q:'¿Cual es la diferencia entre UNION y UNION ALL?',modo:'mc',opts:mez(['UNION quita repetidos, UNION ALL si los deja','Son iguales','UNION suma, UNION ALL resta','Ninguna']),resp:'UNION quita repetidos, UNION ALL si los deja',h:'UNION = sin duplicados. UNION ALL = con duplicados, mas rapido.'};
+   if(id%4==0)return {q:'Pega los nombres de <code>users</code> y <code>students</code> en una sola lista SIN repetidos. Usa UNION. Tipea:',modo:'type',resp:'SELECT name FROM users UNION SELECT name FROM students',h:'SELECT ... UNION SELECT ... - Las columnas deben ser iguales en numero.'};
+   if(id%4==1)return {q:'Pega los nombres de <code>users</code> y <code>students</code> CON repetidos. Usa UNION ALL. Tipea:',modo:'type',resp:'SELECT name FROM users UNION ALL SELECT name FROM students',h:'UNION ALL deja repetidos.'};
+   if(id%4==2)return {q:'Pega los <code>name</code> de <code>employees</code> y <code>users</code> sin repetidos. Tipea:',modo:'type',resp:'SELECT name FROM employees UNION SELECT name FROM users',h:'Misma estructura, cambia tablas.'};
+   return {q:'¿Que hace UNION?',modo:'mc',opts:mez(['Pega 2 resultados uno abajo del otro, sin repetidos','Junta 2 tablas por una columna','Filtra filas','Borra']),resp:'Pega 2 resultados uno abajo del otro, sin repetidos',h:'UNION = pegar vertical. JOIN = pegar horizontal.'};
+ }
+ if(n=='autojoin'){
+   if(id%5==0)return {q:'¿Que es AUTOJOIN / SELF-JOIN?',modo:'mc',opts:mez(['Una tabla se junta consigo misma','Juntar 2 tablas diferentes','Pegar resultados','Borrar tabla']),resp:'Una tabla se junta consigo misma',h:'SELF-JOIN = misma tabla, 2 apodos: a y b.'};
+   if(id%4==0)return {q:'En <code>employees</code> están empleados y sus jefes. Saca el nombre del empleado y el nombre de su jefe. Usa <code>employees a</code> y <code>employees b</code> con <code>a.manager_id = b.id</code>. Tipea:',modo:'type',resp:'SELECT a.name AS empleado, b.name AS jefe FROM employees a JOIN employees b ON a.manager_id = b.id',h:'SELECT a.name, b.name FROM employees a JOIN employees b ON a.manager_id = b.id'};
+   if(id%4==1)return {q:'Saca empleado y jefe de <code>employees</code>. Tipea con apodos a y b:',modo:'type',resp:'SELECT a.name AS empleado, b.name AS jefe FROM employees a JOIN employees b ON a.manager_id = b.id',h:'a = empleado, b = jefe. Sin apodos no se puede.'};
+   if(id%4==2)return {q:'¿Por que en AUTOJOIN se usan apodos a y b?',modo:'mc',opts:mez(['Porque es la misma tabla y si no, SQL se confunde','Porque se ve bonito','Porque es obligatorio en todo SQL','Porque borra datos']),resp:'Porque es la misma tabla y si no, SQL se confunde',h:'Sin apodos, SQL no sabe cual es cual.'};
+   return {q:'¿Que tabla se usa en un SELF-JOIN?',modo:'mc',opts:mez(['La misma tabla 2 veces con apodos diferentes','2 tablas diferentes','Ninguna tabla','Una tabla borrada']),resp:'La misma tabla 2 veces con apodos diferentes',h:'SELF = uno mismo.'};
+ }
  return {q:'SELECT',modo:'type',resp:'SELECT',h:''};
 }
-function siguiente(){respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var niveles={intro:'NIVEL 0 - INTRODUCCION',distinct:'NIVEL 1 - DISTINCT',where:'NIVEL 2 - WHERE',combo:'NIVEL 3 - AND OR NOT',paren:'NIVEL 4 - PARENTESIS',in:'NIVEL 5 - IN',between:'NIVEL 6 - BETWEEN',like:'NIVEL 7 - LIKE',alias:'NIVEL 8 - AS ALIAS',math:'NIVEL 9 - OPERADORES',round:'NIVEL 10 - ROUND',fechas:'NIVEL 11 - FECHAS'};var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas'];nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+niveles[nn];}else el('tema').textContent=niveles[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checar(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Escribe tu SQL aqui...';inp.autocomplete='off';box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#00e5ff';btn.style.color='#000';btn.textContent='▶ EJECUTAR QUERY';btn.onclick=function(){checar(el('inpResp').value)};box.appendChild(btn);var h=document.createElement('div');h.textContent='1er ENTER = EJECUTAR | 2do ENTER = SIGUIENTE';h.style.cssText='font-size:11px;color:#888;text-align:center;margin-top:6px';box.appendChild(h);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
-function checar(val){if(respondido)return;var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);var card=document.querySelector('.card');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(ok){respondido=true;xp+=(modo=='type'?15:10);racha++;el('msg').innerHTML='<span class="good">✅ ¡COMPILÓ A LA PRIMERA! +'+(modo=='type'?15:10)+' XP - Eres un monstruo, sigue así. Dale ENTER para siguiente</span>';el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE ➜ (ENTER)';card.classList.remove('shake');card.classList.add('pop');setTimeout(function(){card.classList.remove('pop')},400);}else{racha=0;el('msg').innerHTML='<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Pero así aprendemos todos. Respuesta: <br><code>'+respReal+'</code><br>Vuelve a intentarlo, no te rindas</span>';card.classList.add('shake');setTimeout(function(){card.classList.remove('shake')},400);if(modo=='type'){var inp=el('inpResp');if(inp){inp.value='';setTimeout(function(){inp.focus()},50);}}}guardar();}
-function intentarSiguiente(){if(!respondido)return;siguiente();}
+function iniciarExamen(){
+ if(examenActivo){siguienteExamen();return;}
+ if(nivelesCompletados<3){alert('📝 Todavia no puedes hacer examen, güey.\\n\\nNecesitas completar 3 niveles al 100%. Llevas '+nivelesCompletados+'/3.\\nSigue farmeando y regresas.');return;}
+ examenEsPrestigio=(nivelesCompletados%5==0);
+ examenTotal=examenEsPrestigio?15:10;
+ examenNecesario=examenEsPrestigio?11:7;
+ examenActivo=true;examenIdx=0;examenScore=0;examenPreguntas=[];
+ var pool=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin'];
+ for(var i=0;i<examenTotal;i++){var nn=pool[Math.floor(Math.random()*pool.length)];var idd=Math.floor(Math.random()*50);examenPreguntas.push({n:nn,id:idd});}
+ el('btnExamen').textContent='📝 EXAMEN EN CURSO - SIGUIENTE';
+ el('btnPista').disabled=true;el('btnPista').textContent='🚫 SIN PISTA EN EXAMEN';
+ alert((examenEsPrestigio?'🔥 EXAMEN DE PRESTIGIO 🔥\\n\\n':'📝 EXAMEN 📝\\n\\n')+examenTotal+' preguntas - Sin pista - Necesitas '+examenNecesario+'/'+examenTotal+' para pasar.\\n¡Suerte, guerrero!');
+ siguienteExamen();
+}
+function siguienteExamen(){
+ if(examenIdx>=examenTotal){terminarExamen();return;}
+ respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';
+ el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';
+ var cur=examenPreguntas[examenIdx];
+ el('tema').textContent=(examenEsPrestigio?'🔥 EXAMEN DE PRESTIGIO ':'📝 EXAMEN ')+(examenIdx+1)+'/'+examenTotal+' - Score: '+examenScore;
+ el('contador').textContent='EXAMEN - Pregunta '+(examenIdx+1)+' / '+examenTotal+' - Aciertos: '+examenScore;
+ el('barra').style.width=(examenIdx/examenTotal*100)+'%';
+ var g=gen(cur.n,cur.id);resp=g.resp;respReal=g.resp;modo=g.modo;
+ el('pregunta').innerHTML=g.q;el('ayuda').textContent='';
+ var box=el('opciones');box.innerHTML='';
+ if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checarExamen(o)};box.appendChild(b);});}
+ else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Examen - Sin pista - Escribe tu SQL...';inp.autocomplete='off';box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#ff2e88';btn.style.color='#fff';btn.textContent='▶ RESPONDER EXAMEN';btn.onclick=function(){checarExamen(el('inpResp').value)};box.appendChild(btn);var h=document.createElement('div');h.textContent='1er ENTER = RESPONDER | 2do ENTER = SIGUIENTE';h.style.cssText='font-size:11px;color:#888;text-align:center;margin-top:6px';box.appendChild(h);setTimeout(function(){try{inp.focus()}catch(e){}},100);}
+}
+function checarExamen(val){
+ if(respondido)return;
+ var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);
+ var card=document.querySelector('.card');
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ respondido=true;
+ if(ok){examenScore++;el('msg').innerHTML='<span class="good">✅ CORRECTA - Llevas '+examenScore+'/'+(examenIdx+1)+' - Dale ENTER para seguir</span>';}
+ else{el('msg').innerHTML='<span class="bad">❌ INCORRECTA - Correcta era: <br><code>'+respReal+'</code><br>Dale ENTER para seguir, no te rindas</span>';}
+ el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE PREGUNTA ➜ (ENTER)';
+ examenIdx++;
+}
+function terminarExamen(){
+ examenActivo=false;
+ var paso=examenScore>=examenNecesario;
+ el('tema').textContent='RESULTADO EXAMEN';
+ el('pregunta').innerHTML=paso?'🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: '+examenScore+'/'+examenTotal:'😢 REPROBASTE, PERO NO PASA NADA<br>Score: '+examenScore+'/'+examenTotal;
+ el('opciones').innerHTML='<div style="text-align:center;padding:14px;line-height:1.8;color:#fff">'+(paso?'<b>¡Eres un monstruo!</b><br>Ya puedes seguir farmeando.':'<b>Repasalo y vuelve a intentarlo.</b><br>No pierdes progreso, solo repites el examen.')+'</div>';
+ el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';
+ el('btnExamen').textContent='📝 INICIAR EXAMEN';
+ el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';
+ el('contador').textContent='Examen terminado';
+ el('barra').style.width='100%';
+ if(paso){
+   examenesPasados++;
+   xp+=examenEsPrestigio?200:100;
+   if(examenEsPrestigio){alert('🏆 ¡PRESTIGIO DESBLOQUEADO!\\n\\nPRESTIGIO '+PRESTIGIOS[prestigioActual()]+'\\n\\n¡Eres leyenda, güey!');mostrarPrestigio(true);}
+   else{alert('🎉 ¡EXAMEN PASADO!\\n\\nScore: '+examenScore+'/'+examenTotal+'\\n+100 XP');}
+ }else{
+   alert('😢 REPROBASTE EL EXAMEN\\n\\nScore: '+examenScore+'/'+examenTotal+'\\nNecesitabas '+examenNecesario+'.\\nNo pierdes nada, repasa y vuelve a intentarlo.');
+ }
+ guardar();
+}
+function siguiente(){if(examenActivo){siguienteExamen();return;}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var niveles={intro:'NIVEL 0 - INTRODUCCION',distinct:'NIVEL 1 - DISTINCT',where:'NIVEL 2 - WHERE',combo:'NIVEL 3 - AND OR NOT',paren:'NIVEL 4 - PARENTESIS',in:'NIVEL 5 - IN',between:'NIVEL 6 - BETWEEN',like:'NIVEL 7 - LIKE',alias:'NIVEL 8 - AS ALIAS',math:'NIVEL 9 - OPERADORES',round:'NIVEL 10 - ROUND',fechas:'NIVEL 11 - FECHAS',joins:'NIVEL 12 - JOINS',union:'NIVEL 13 - UNION',autojoin:'NIVEL 14 - AUTOJOIN'};var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin'];nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+niveles[nn];}else el('tema').textContent=niveles[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';var box=el('opciones');box.innerHTML='';if(modo=='mc'){g.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){checar(o)};box.appendChild(b);});}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder='Escribe tu SQL aqui...';inp.autocomplete='off';box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background='#00e5ff';btn.style.color='#000';btn.textContent='▶ EJECUTAR QUERY';btn.onclick=function(){checar(el('inpResp').value)};box.appendChild(btn);var h=document.createElement('div');h.textContent='1er ENTER = EJECUTAR | 2do ENTER = SIGUIENTE';h.style.cssText='font-size:11px;color:#888;text-align:center;margin-top:6px';box.appendChild(h);setTimeout(function(){try{inp.focus()}catch(e){}},100);}}
+function checar(val){if(examenActivo){checarExamen(val);return;}if(respondido)return;var ok=false;if(modo=='type')ok=norm(val||'')===norm(respReal);else ok=(val===respReal);var card=document.querySelector('.card');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(ok){respondido=true;xp+=(modo=='type'?15:10);racha++;el('msg').innerHTML='<span class="good">✅ ¡COMPILÓ A LA PRIMERA! +'+(modo=='type'?15:10)+' XP - Eres un monstruo, sigue así. Dale ENTER para siguiente</span>';el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE ➜ (ENTER)';card.classList.remove('shake');card.classList.add('pop');setTimeout(function(){card.classList.remove('pop')},400);}else{racha=0;el('msg').innerHTML='<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Pero así aprendemos todos. Respuesta: <br><code>'+respReal+'</code><br>Vuelve a intentarlo, no te rindas</span>';card.classList.add('shake');setTimeout(function(){card.classList.remove('shake')},400);if(modo=='type'){var inp=el('inpResp');if(inp){inp.value='';setTimeout(function(){inp.focus()},50);}}}guardar();}
+function intentarSiguiente(){if(!respondido)return;if(examenActivo){siguienteExamen();return;}siguiente();}
 document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(!respondido&&modo==='type'){var inp=document.getElementById('inpResp');if(inp){e.preventDefault();checar(inp.value);}}else if(respondido){e.preventDefault();intentarSiguiente();}});
-function repetirEjercicio(){forzado=idActual;siguiente();}
-function cambiarNivel(){nivelActual=el('nivel').value;siguiente();}
-function resetear(){try{localStorage.removeItem('mazoSQL2_'+nivelActual);}catch(e){}siguiente();}
+function repetirEjercicio(){if(examenActivo){alert('🚫 En examen no puedes repetir, guerrero.');return;}forzado=idActual;siguiente();}
+function cambiarNivel(){if(examenActivo){alert('🚫 Termina el examen primero.');return;}nivelActual=el('nivel').value;siguiente();}
+function resetear(){try{localStorage.removeItem('mazoSQLJourney_'+nivelActual);}catch(e){}siguiente();}
 guardar();siguiente();
 </script></body></html>
