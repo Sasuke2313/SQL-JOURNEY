@@ -12,7 +12,7 @@
 body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none;z-index:99}
 .logo{text-align:center;font-family:'Press Start 2P',cursive;font-size:20px;line-height:1.4;text-shadow:0 0 10px #00ff9d;margin:10px 0 4px}.logo span{color:#ff2e88;text-shadow:0 0 10px #ff2e88}
 .slogan{text-align:center;color:#00e5ff;font-size:11px;line-height:1.7;margin-bottom:12px}
-.top{display:flex;justify-content:space-between;background:#0d0d22;border:2px solid #00ff9d;padding:12px}.rango{text-align:center;font-weight:900;color:#ff2e88;min-height:24px;margin-top:10px;font-size:13px}
+.top{display:flex;justify-content:space-between;background:#0d0d22;border:2px solid #00ff9d;padding:12px}.rango{text-align:center;font-weight:900;color:#ffe600;min-height:42px;margin-top:10px;font-size:20px;background:#1a0a00;border:2px solid #ff2e88;padding:10px;text-shadow:0 0 12px #ff2e88,0 0 20px #ffe600;animation:pop .4s}
 .prestigio{text-align:center;background:#1a0a00;border:2px solid #ffe600;color:#ffe600;font-weight:900;padding:10px;margin-top:10px;font-size:12px;line-height:1.6}
 .examenBox{text-align:center;background:#2a0033;border:2px solid #ff2e88;color:#fff;font-weight:900;padding:12px;margin-top:10px;font-size:12px;line-height:1.7;display:none}
 .card{background:#0d0d22;border:3px solid #00e5ff;margin-top:14px;padding:20px;position:relative}.card:before{content:"INSERT COIN";position:absolute;top:-10px;left:12px;background:#05050f;padding:0 8px;font-size:10px;color:#ffe600}
@@ -76,6 +76,18 @@ var NOMBRES_NIVELES={intro:'Nivel 0: Introduccion (50)',distinct:'Nivel 1: DISTI
 var nivelesHechos=[];try{nivelesHechos=JSON.parse(localStorage.getItem('levelsDone_sqljourney'))||[];}catch(e){nivelesHechos=[];}
 // FIX: Solo cuentan niveles DIFERENTES. Si repetiste intro 2 veces, sigue siendo 1 nivel.
 if(nivelesHechos.length!==nivelesCompletados){nivelesCompletados=nivelesHechos.length;try{localStorage.setItem('nivelesCompletados_sqljourney',nivelesCompletados);}catch(e){}}
+function sonidoGamer(tipo){
+  try{
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    if(tipo==='bien'){ o.frequency.setValueAtTime(523,ctx.currentTime); o.frequency.setValueAtTime(784,ctx.currentTime+0.08); o.frequency.setValueAtTime(1046,ctx.currentTime+0.16); }
+    else if(tipo==='mal'){ o.frequency.setValueAtTime(200,ctx.currentTime); o.frequency.setValueAtTime(120,ctx.currentTime+0.12); }
+    else { o.frequency.setValueAtTime(880,ctx.currentTime); o.frequency.setValueAtTime(1320,ctx.currentTime+0.1); }
+    o.type='square'; g.gain.setValueAtTime(0.08,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.3);
+    o.start(); o.stop(ctx.currentTime+0.3);
+  }catch(e){}
+}
 function guardarNivelesHechos(){try{localStorage.setItem('levelsDone_sqljourney',JSON.stringify(nivelesHechos));}catch(e){}}
 function marcarNivelHecho(n){if(n=='maestro')return;if(nivelesHechos.indexOf(n)===-1){nivelesHechos.push(n);guardarNivelesHechos();}actualizarDesplegable();}
 function actualizarDesplegable(){var sel=el('nivel');if(!sel)return;for(var i=0;i<sel.options.length;i++){var opt=sel.options[i];var v=opt.value;var base=NOMBRES_NIVELES[v]||opt.text;var hecho=nivelesHechos.indexOf(v)!==-1;opt.text=(hecho?'✅ ':'')+base;}}
