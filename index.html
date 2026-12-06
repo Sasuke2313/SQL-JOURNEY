@@ -13,7 +13,7 @@
 
 <div class="top"><div>❤️ ∞</div><div>🔥 <span id="streak">0</span></div><div>⭐ <span id="xp">0</span> XP</div><div>⌨️ <span id="wpm">0</span> WPM</div></div>
 
-<!-- NUEVO: TEMAS -->
+<!-- TEMAS -->
 <div style="display:flex;gap:8px;margin-top:10px">
   <select id="selectorTema" onchange="cambiarTema(this.value)" style="flex:1">
     <option value="base">🎮 TEMA: BASE - Arcade Neón</option>
@@ -32,7 +32,7 @@
 <div class="misionBox" id="misionBox"></div>
 <div class="diariaBox" id="diariaBox"></div>
 
-<!-- NUEVO: PROTEGER RACHA -->
+<!-- PROTEGER RACHA -->
 <div id="protegerBox" style="display:none;text-align:center;background:#3a0033;border:2px solid #ff2e88;padding:12px;margin-top:10px">
   <b>😱 FALLASTE CON RACHA <span id="rachaPerdida">0</span></b><br>
   <button class="btn" style="background:#ffe600" onclick="protegerRacha()">🛡️ PROTEGER RACHA - 150 XP</button>
@@ -51,7 +51,7 @@
 <span>bosses</span> (id, name, hp, dungeon)<br>
 <span>quests</span> (id, title, reward, difficulty)</div>
 
-<div class="card"><span class="tag" id="tema">NIVEL 1</span><h2 class="nocopy" id="pregunta">LOADING JSON...</h2>
+<div class="card"><span class="tag" id="tema">NIVEL 1</span><h2 class="nocopy" id="pregunta">CARGANDO JUEGO...</h2>
 <button class="btnPista" id="btnPista" onclick="mostrarPista()">💡 VER PISTA</button>
 <div id="ayudaBox" style="display:none"><div class="formula nocopy" id="ayuda"></div></div>
 <div id="opciones"></div><div id="msg"></div>
