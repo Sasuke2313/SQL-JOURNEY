@@ -1,8 +1,6 @@
-// ===== TEMAS + PROTEGER RACHA - CORREGIDO =====
+// ===== TEMAS + REDENCIÓN - CORREGIDO =====
 let temaActual = localStorage.getItem('tema_sqljourney') || 'base';
 let temasComprados = JSON.parse(localStorage.getItem('temas_sqljourney') || '["base"]');
-let rachaAntesDeFallar = 0;
-let yaProtegioEstaRacha = false;
 let temaPendiente = null;
 
 // PRECIOS COMPLETOS DESDE ARRIBA - antes solo tenias 3 y los demas salian undefined
@@ -38,27 +36,46 @@ function comprarTema(){
   aplicarTema(); guardar();
   alert('🎉 Tema ' + sel + ' desbloqueado y aplicado!');
 }
-function mostrarProteger(r){
-  rachaAntesDeFallar = r;
-  yaProtegioEstaRacha = false;
-  document.getElementById('rachaPerdida').textContent = r;
-  document.getElementById('protegerBox').style.display = 'block';
+
+// ===== REDENCIÓN - REEMPLAZA A PROTEGER RACHA =====
+// Fallas -> 1 pregunta jefe. Si la pasas te quedas con la mitad, si no a 0. Solo 1 vez por racha.
+var redencion = { activa:false, usada:false, antes:0, pregunta:null };
+
+function normalizarSQL(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').replace(/;\s*$/,'').trim(); }
+
+function mostrarRedencion(r){
+  // Si ya la usaste en esta racha, no hay segunda oportunidad
+  if(redencion.usada){ racha = 0; redencion.usada = false; guardar(); return; }
+  redencion.antes = r; redencion.activa = true;
+  // Pregunta jefe de tus ultimos 5 niveles
+  var hechos = getHechos().slice(-5);
+  var nivel = hechos[Math.floor(Math.random()*hechos.length)];
+  var arr = PASOS_POR_NIVEL[nivel] || PASOS_POR_NIVEL['intro'];
+  redencion.pregunta = arr[Math.floor(Math.random()*arr.length)];
+  el('redencionPregunta').textContent = '🔥 REDENCIÓN - ' + redencion.pregunta.q;
+  el('redencionInput').value = '';
+  el('redencionBox').style.display = 'block';
+  el('redencionInput').focus();
 }
-function protegerRacha(){
-  if(xp < 150) return alert('😢 Te faltan XP. Tienes ' + xp + ', necesitas 150');
-  if(yaProtegioEstaRacha) return alert('Ya usaste tu protección en esta racha.');
-  xp -= 150;
-  racha = rachaAntesDeFallar;
-  yaProtegioEstaRacha = true;
-  document.getElementById('protegerBox').style.display = 'none';
+
+function responderRedencion(){
+  var ok = normalizarSQL(el('redencionInput').value) === normalizarSQL(redencion.pregunta.r);
+  el('redencionBox').style.display = 'none';
+  redencion.activa = false; redencion.usada = true;
+  if(ok){
+    racha = Math.floor(redencion.antes / 2);
+    alert('🔥 REDENCIÓN LOGRADA! Te quedas en ' + racha + ' de ' + redencion.antes);
+  } else {
+    racha = 0; redencion.usada = false; // se resetea porque la racha murio
+    alert('💀 REDENCIÓN FALLIDA. Racha a 0.');
+  }
   guardar();
-  alert('🛡️ RACHA PROTEGIDA! Sigues en ' + racha);
 }
-function cerrarProteger(){
-  document.getElementById('protegerBox').style.display = 'none';
-  racha = 0;
-  yaProtegioEstaRacha = false;
-  guardar();
+
+function cerrarRedencion(){
+  el('redencionBox').style.display = 'none';
+  redencion.activa = false; redencion.usada = false;
+  racha = 0; guardar();
 }
 
 // ===== TU CODIGO ORIGINAL =====
