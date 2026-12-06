@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SQL Journey - Aprende SQL jugando</title><meta name="description" content="SQL Journey - Aprende SQL jugando. 900 ejercicios gamer.">
+<title>SQL Journey - Aprende SQL jugando</title><meta name="description" content="SQL Journey - Aprende SQL jugando.">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;background:#05050f;color:#00ff9d;font-family:'JetBrains Mono',monospace;padding:12px;max-width:600px;margin:auto;overflow-x:hidden}
 .logo{text-align:center;font-family:'Press Start 2P',cursive;font-size:20px;line-height:1.4;text-shadow:0 0 10px #00ff9d;margin:10px 0 4px}.logo span{color:#ff2e88}
@@ -29,13 +29,8 @@
 <div id="opciones"></div><div id="msg"></div>
 <button class="btn" id="btnSiguiente" onclick="intentarSiguiente()" disabled>SIGUIENTE ➜ 🔒</button>
 <button class="btnExamen" id="btnExamen" onclick="iniciarExamen()">📝 INICIAR EXAMEN</button>
-<button class="btnRep" onclick="repetirEjercicio()">🔁 REPETIR ESTE EJERCICIO</button>
-<div class="banco">Banco: 900 ejercicios - Cada nivel: 10 de teoria + practica - Intro: 25 teoria + 25 practica</div><div class="bar"><div id="barra"></div></div>
+<div class="banco">Banco: 900 ejercicios</div><div class="bar"><div id="barra"></div></div>
 <div class="banco" id="contador">Ejercicio 1 / 50</div><button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
-<button class="btnRep" onclick="sonidoGamer('ring20')">🧪 PROBAR 15 - RING DASH</button>
-<button class="btnRep" onclick="sonidoGamer('power15')">🧪 PROBAR 20 - POWER UP ANIME</button>
-<button class="btnRep" onclick="sonidoGamer('boss25')">🧪 PROBAR 25 - BOSS DERROTADO</button>
-<button class="btnRep" onclick="sonidoGamer('fanfarria30')">🧪 PROBAR 30 - FANFARRIA VICTORIA</button>
 <select id="nivel" onchange="cambiarNivel()">
 <option value="intro">Nivel 0: Introduccion (50)</option><option value="distinct">Nivel 1: DISTINCT (50)</option><option value="where">Nivel 2: WHERE (50)</option><option value="combo">Nivel 3: AND OR NOT (50)</option><option value="paren">Nivel 4: Parentesis (50)</option><option value="in">Nivel 5: IN / NOT IN (50)</option><option value="between">Nivel 6: BETWEEN / NOT BETWEEN (50)</option><option value="like">Nivel 7: LIKE / NOT LIKE (50)</option><option value="alias">Nivel 8: AS - Alias (50)</option><option value="math">Nivel 9: Operadores (50)</option><option value="round">Nivel 10: ROUND (50)</option><option value="fechas">Nivel 11: Fechas (50)</option><option value="joins">Nivel 12: JOINs (50)</option><option value="union">Nivel 13: UNION (50)</option><option value="autojoin">Nivel 14: AUTOJOIN (50)</option><option value="groupby">Nivel 15: GROUP BY (50)</option><option value="having">Nivel 16: HAVING (50)</option><option value="orderby">Nivel 17: ORDER BY (50)</option><option value="maestro">👑 Maestro: 900 - TODOS</option></select>
 <div class="seo nocopy"><b>&gt;&gt; COMO JUGAR:</b><br>PC: ENTER o CLICK. CEL: TAP. 1er ENTER = EJECUTAR, 2do = SIGUIENTE. Cada nivel: primeras 10 TEORIA, luego practica tipeando. Intro: 25+25. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>EXAMENES:</b> Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = PRESTIGIO 15 preguntas, 11/15.<br><br><b>MUNDO:</b> players, warriors, champions, gods, heroes, assassins, weapons, matches, bosses, guilds.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL</div>
