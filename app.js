@@ -1,4 +1,4 @@
-// ===== TEMAS + PROTEGER RACHA - NUEVO =====
+// ===== TEMAS + PROTEGER RACHA - CORREGIDO =====
 let temaActual = localStorage.getItem('tema_sqljourney') || 'base';
 let temasComprados = JSON.parse(localStorage.getItem('temas_sqljourney') || '["base"]');
 let rachaAntesDeFallar = 0;
@@ -10,7 +10,6 @@ function cambiarTema(nuevo){
   if(!temasComprados.includes(nuevo)){
     temaPendiente = nuevo;
     alert('🔒 Ese tema cuesta '+PRECIOS_TEMA[nuevo]+' XP. Dale al botón 🛒 para comprarlo.');
-    // NO lo regresamos a BASE, lo dejamos seleccionado para que lo puedas comprar
     return;
   }
   temaPendiente = null;
@@ -32,7 +31,7 @@ function comprarTema(){
   aplicarTema(); guardar();
   alert('🎉 Tema '+sel+' desbloqueado y aplicado!');
 }
-function comprarTema(){ let sel=document.getElementById('selectorTema').value; if(temasComprados.includes(sel)) return alert('✅ Ya tienes ese tema.'); let precio=PRECIOS_TEMA[sel]; if(xp<precio) return alert('😢 Te faltan XP. Tienes '+xp+' y cuesta '+precio); xp-=precio; temasComprados.push(sel); localStorage.setItem('temas_sqljourney',JSON.stringify(temasComprados)); temaActual=sel; localStorage.setItem('tema_sqljourney',temaActual); aplicarTema(); guardar(); alert('🎉 Tema '+sel+' desbloqueado!'); }
+// YA NO HAY SEGUNDO comprarTema - ESTE ERA EL QUE TE LO TAPABA
 function mostrarProteger(r){ rachaAntesDeFallar=r; document.getElementById('rachaPerdida').textContent=r; document.getElementById('protegerBox').style.display='block'; }
 function protegerRacha(){ if(xp<150) return alert('😢 Te faltan XP. Tienes '+xp+', necesitas 150'); if(yaProtegioEstaRacha) return alert('Ya usaste tu protección en esta racha.'); xp-=150; racha=rachaAntesDeFallar; yaProtegioEstaRacha=true; document.getElementById('protegerBox').style.display='none'; guardar(); alert('🛡️ RACHA PROTEGIDA! Sigues en '+racha); }
 function cerrarProteger(){ document.getElementById('protegerBox').style.display='none'; racha=0; yaProtegioEstaRacha=false; guardar(); }
@@ -53,8 +52,8 @@ var stats={comandosCompletos:0,examenesPrestigio:0,mejorRacha:0,combo5:0,combo10
 var tiempoInicio=null,wpmActual=0;
 function empezarWPM(){if(!tiempoInicio) tiempoInicio=Date.now();}
 function calcularWPM(texto){if(!tiempoInicio) return 0;var min=(Date.now()-tiempoInicio)/60000;if(min<=0) return 0;return Math.round((texto.length/5)/min);}
-function abrirStats(){el('s-comandos').textContent=stats.comandosCompletos;el('s-examenes').textContent=examenesPasados;el('s-prestigioEx').textContent=stats.examenesPrestigio;el('s-misiones').textContent=misionesHechas.length+'/13';el('s-diaria').textContent=stats.diariaHechas||0;el('s-prestigio').textContent=prestigioActual();el('s-mejorRacha').textContent=stats.mejorRacha;el('s-wpm').textContent=stats.mejorWPM;el('s-c5').textContent=stats.combo5;el('s-c10').textContent=stats.combo10;el('s-c15').textContent=stats.combo15;el('s-c20').textContent=stats.combo20;el('s-c25').textContent=stats.combo25;el('s-c30').textContent=stats.combo30;el('statsModal').style.display='flex';}
-function cerrarStats(){el('statsModal').style.display='none';}
+function abrirStats(){if(!el('statsModal')) return alert('📊 Stats: XP '+xp+' | Racha '+racha+' | Niveles '+nivelesCompletados+' | Examenes '+examenesPasados);el('s-comandos').textContent=stats.comandosCompletos;el('s-examenes').textContent=examenesPasados;el('s-prestigioEx').textContent=stats.examenesPrestigio;el('s-misiones').textContent=misionesHechas.length+'/13';el('s-diaria').textContent=stats.diariaHechas||0;el('s-prestigio').textContent=prestigioActual();el('s-mejorRacha').textContent=stats.mejorRacha;el('s-wpm').textContent=stats.mejorWPM;el('s-c5').textContent=stats.combo5;el('s-c10').textContent=stats.combo10;el('s-c15').textContent=stats.combo15;el('s-c20').textContent=stats.combo20;el('s-c25').textContent=stats.combo25;el('s-c30').textContent=stats.combo30;el('statsModal').style.display='flex';}
+function cerrarStats(){if(el('statsModal')) el('statsModal').style.display='none';}
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
 let auth=null,db=null,usuarioActual=null,cargandoNube=false;
 function iniciarFirebase(){try{if(typeof firebase==='undefined')return;firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{if(u){usuarioActual=u;el('btnLogin').textContent='✅ '+(u.displayName?u.displayName.split(' ')[0]:'YO');cargarDesdeNube()}else{usuarioActual=null;el('btnLogin').textContent='🔑 ENTRAR CON GOOGLE'}})}catch(e){}}
@@ -69,10 +68,10 @@ function guardarNivelesHechos(){lsSet('levelsDone_sqljourney',JSON.stringify(niv
 function marcarNivelHecho(n){if(n=='maestro')return;if(!nivelesHechos.includes(n)){nivelesHechos.push(n);guardarNivelesHechos()}actualizarDesplegable()}
 function actualizarDesplegable(){var s=el('nivel');if(!s)return;for(var i=0;i<s.options.length;i++){var o=s.options[i];o.text=(nivelesHechos.includes(o.value)?'✅ ':'')+(NOMBRES[o.value]||o.text)}}
 function prestigioActual(){return Math.min(12,examenesPasados)}
-function mostrarPrestigio(){var p=prestigioActual();el('prestigioBox').innerHTML=p>=12?'🏆 PRESTIGIO MAXIMO 12/12 - DIOS DEL SQL':p==0?'⭐ SIN PRESTIGIO - Llevas '+nivelesCompletados+' niveles - Examenes: '+examenesPasados:'🏆 PRESTIGIO '+PRESTIGIOS[p]+' - Niveles: '+nivelesCompletados}
-function mostrarExamenBox(){var eb=el('examenBox');eb.style.display='block';var deber=Math.floor(nivelesCompletados/3);var esPrest=(nivelesCompletados>0&&nivelesCompletados%5==0);var yaHecho=esPrest?(examenesPasados>deber):(examenesPasados>=deber&&nivelesCompletados>0);if(nivelesCompletados>0&&yaHecho){eb.innerHTML='✅ EXAMEN COMPLETADO - Ya pasaste este bloque.<br>📝 Siguiente examen: Completa hasta '+((examenesPasados+1)*3)+' niveles. Examenes: '+examenesPasados;return}eb.innerHTML=nivelesCompletados>0&&nivelesCompletados%5==0?'🔥 EXAMEN DE PRESTIGIO DESBLOQUEADO - PROYECTO DINAMICO 15 pasos, necesitas 11/15':nivelesCompletados>0&&nivelesCompletados%3==0?'📝 EXAMEN DESBLOQUEADO - 10 preguntas, necesitas 7/10':'📝 Llevas '+nivelesCompletados+' niveles - Completa 3 para tu primer EXAMEN. Examenes: '+examenesPasados}
+function mostrarPrestigio(){var e=el('prestigioBox');if(!e)return;var p=prestigioActual();e.innerHTML=p>=12?'🏆 PRESTIGIO MAXIMO 12/12 - DIOS DEL SQL':p==0?'⭐ SIN PRESTIGIO - Llevas '+nivelesCompletados+' niveles - Examenes: '+examenesPasados:'🏆 PRESTIGIO '+PRESTIGIOS[p]+' - Niveles: '+nivelesCompletados}
+function mostrarExamenBox(){var eb=el('examenBox');if(!eb)return;eb.style.display='block';var deber=Math.floor(nivelesCompletados/3);var esPrest=(nivelesCompletados>0&&nivelesCompletados%5==0);var yaHecho=esPrest?(examenesPasados>deber):(examenesPasados>=deber&&nivelesCompletados>0);if(nivelesCompletados>0&&yaHecho){eb.innerHTML='✅ EXAMEN COMPLETADO - Ya pasaste este bloque.<br>📝 Siguiente examen: Completa hasta '+((examenesPasados+1)*3)+' niveles. Examenes: '+examenesPasados;return}eb.innerHTML=nivelesCompletados>0&&nivelesCompletados%5==0?'🔥 EXAMEN DE PRESTIGIO DESBLOQUEADO - PROYECTO DINAMICO 15 pasos, necesitas 11/15':nivelesCompletados>0&&nivelesCompletados%3==0?'📝 EXAMEN DESBLOQUEADO - 10 preguntas, necesitas 7/10':'📝 Llevas '+nivelesCompletados+' niveles - Completa 3 para tu primer EXAMEN. Examenes: '+examenesPasados}
 function rangoR(r){return r>=30?'👑 GOD MODE - 30':r>=20?'☠️ KERNEL PANIC - 20':r>=15?'🔥 ROOT ACCESS - 15':r>=10?'🚀 DEPLOY EXITOSO - 10':r>=8?'😈 MERGE SIN CONFLICTOS - 8':r>=5?'🔥 OVERKILL - 5':r>=4?'🎯 TRIPLE QUERY - 4':r>=3?'✌️ DOUBLE SELECT - 3':r>=2?'👊 PRIMERA SANGRE - 2':'>> PLAYER 1 - EMPIEZA_'}
-function guardar(){lsSet('xp_sqljourney',xp);lsSet('racha_sqljourney',racha);lsSet('nivelesCompletados_sqljourney',nivelesCompletados);lsSet('examenesPasados_sqljourney',examenesPasados);lsSet('misionesDone_sqljourney',JSON.stringify(misionesHechas));el('xp').textContent=xp;el('streak').textContent=racha;el('rango').textContent=rangoR(racha);el('numRacha').textContent=racha;el('wpm').textContent=wpmActual;mostrarPrestigio();mostrarExamenBox();mostrarMisionBox();mostrarDiariaBox();actualizarDesplegable();guardarEnNube()}
+function guardar(){lsSet('xp_sqljourney',xp);lsSet('racha_sqljourney',racha);lsSet('nivelesCompletados_sqljourney',nivelesCompletados);lsSet('examenesPasados_sqljourney',examenesPasados);lsSet('misionesDone_sqljourney',JSON.stringify(misionesHechas));if(el('xp')) el('xp').textContent=xp;if(el('streak')) el('streak').textContent=racha;if(el('rango')) el('rango').textContent=rangoR(racha);if(el('numRacha')) el('numRacha').textContent=racha;if(el('wpm')) el('wpm').textContent=wpmActual;mostrarPrestigio();mostrarExamenBox();if(typeof mostrarMisionBox==='function') mostrarMisionBox();if(typeof mostrarDiariaBox==='function') mostrarDiariaBox();actualizarDesplegable();guardarEnNube()}
 function mez(a){return a.sort(()=>Math.random()-0.5)}
 function mostrarPista(){if(examenActivo||misionActiva||diariaActiva){el('msg').innerHTML='<span class="bad">🚫 EN EXAMEN / MISION / DIARIA NO HAY PISTA.</span>';return}el('ayudaBox').style.display='block';el('btnPista').textContent='💡 PISTA ACTIVADA';el('btnPista').disabled=true}
 var nivelActual='intro',idActual=-1,forzado=null,respondido=false,resp='',respReal='',modo='type';
