@@ -136,4 +136,4 @@ function cambiarNivel(){if(examenActivo||misionActiva||diariaActiva)return alert
 function resetear(){try{localStorage.removeItem('mazoSQLJourney_'+nivelActual)}catch(e){}siguiente()}
 aplicarTema();
 guardar();siguiente();iniciarFirebase();
-
+Object.assign(PRECIOS_TEMA, { base:0, matrix:200, gameboy:300, fontanero:400, erizo:500, castillo:600, comepuntos:700, invasor:800, burbuja:900, bloques:1000, leyenda:1100, cazador:1200 });
