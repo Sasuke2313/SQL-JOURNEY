@@ -93,8 +93,35 @@
 <option value="orderby">Nivel 18: ORDER BY (50)</option>
 <option value="maestro">👑 Maestro: 900 - TODOS</option></select>
 
-<div class="seo nocopy"><b>>> COMO JUGAR:</b><br>PC: ENTER o CLICK. CEL: TAP. 1er ENTER = EJECUTAR, 2do = SIGUIENTE. Cada nivel: primeras 10 TEORIA, luego practica tipeando. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>EXAMENES:</b> Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = PRESTIGIO DINAMICO - Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18). Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. Si vas en Nivel 7 con 6 hechos, te arma 6 + 1 repaso. 1 por día, historia diferente cada día.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🛡️ PROTEGER RACHA:</b> Si fallas, puedes pagar 150 XP para no perder tu racha. 1 vez por racha.<br><b>🎨 TEMAS:</b> Matrix 200 XP, Game Boy 300 XP. Se compran una vez y quedan tuyos para siempre.</div>
+<div class="seo nocopy"><b>>> COMO JUGAR:</b><br>PC: ENTER o CLICK. CEL: TAP. 1er ENTER = EJECUTAR, 2do = SIGUIENTE. Cada nivel: primeras 10 TEORIA, luego practica tipeando. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>EXAMENES:</b> Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = PRESTIGIO DINAMICO - Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18). Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. Si vas en Nivel 7 con 6 hechos, te arma 6 + 1 repaso. 1 por día, historia diferente cada día.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🛡️ PROTEGER RACHA:</b> Si fallas, puedes pagar 150 XP para no perder tu racha. 1 vez por racha.<br><b>🎨 TEMAS:</b> 12 temas, de 200 XP a 1200 XP. Matrix 200, Game Boy V2 300, Fontanero 400, Erizo 500, Castillo 600, Come Puntos 700, Invasor 800, Burbuja 900, Bloques 1000, Leyenda Verde 1100, Cazador Demonios 1200. Se compran una vez y quedan tuyos para siempre.</div>
 <div class="footer"><b>Hecho por Christian Lagunes</b><br>© 2026 Christian Lagunes.</div>
+
+<!-- MODAL ESTADISTICAS - ESTE ERA EL QUE FALTABA -->
+<div id="statsModal" class="modalStats" onclick="if(event.target===this) cerrarStats()">
+  <div class="modalBox">
+    <b style="font-size:15px">📊 TUS ESTADÍSTICAS</b><br><br>
+    ⭐ Comandos completos: <span id="s-comandos">0</span><br>
+    📝 Exámenes: <span id="s-examenes">0</span><br>
+    👑 Exámenes prestigio: <span id="s-prestigioEx">0</span><br>
+    🎯 Misiones: <span id="s-misiones">0/13</span><br>
+    📅 Diaria hechas: <span id="s-diaria">0</span><br>
+    💎 Prestigio: <span id="s-prestigio">0</span><br>
+    🔥 Mejor racha: <span id="s-mejorRacha">0</span><br>
+    ⚡ Mejor WPM: <span id="s-wpm">0</span><br>
+    <hr style="border:1px dashed #555">
+    <b>🔥 COMBOS DE RACHA</b><br>
+    Racha 5: <span id="s-c5">0</span><br>
+    Racha 10: <span id="s-c10">0</span><br>
+    Racha 15: <span id="s-c15">0</span><br>
+    Racha 20: <span id="s-c20">0</span><br>
+    Racha 25: <span id="s-c25">0</span><br>
+    Racha 30: <span id="s-c30">0</span><br><br>
+    <button class="btn" onclick="cerrarStats()">CERRAR</button>
+  </div>
+</div>
+
+<div id="burbujaRacha" onclick="abrirStats()">🔥<small>RACHA</small></div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
