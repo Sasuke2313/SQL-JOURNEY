@@ -1,0 +1,38 @@
+*{box-sizing:border-box}body{margin:0;background:#05050f;color:#00ff9d;font-family:'JetBrains Mono',monospace;padding:12px;max-width:600px;margin:auto;overflow-x:hidden}
+.logo{text-align:center;font-family:'Press Start 2P',cursive;font-size:20px;line-height:1.4;text-shadow:0 0 10px #00ff9d;margin:10px 0 4px}.logo span{color:#ff2e88}
+.slogan{text-align:center;color:#00e5ff;font-size:11px;line-height:1.7;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;background:#0d0d22;border:2px solid #00ff9d;padding:12px}.rango{text-align:center;font-weight:900;color:#ffe600;min-height:42px;margin-top:10px;font-size:20px;background:#1a0a00;border:2px solid #ff2e88;padding:10px}
+.prestigio{text-align:center;background:#1a0a00;border:2px solid #ffe600;color:#ffe600;font-weight:900;padding:10px;margin-top:10px;font-size:12px;line-height:1.6}
+.examenBox{text-align:center;background:#2a0033;border:2px solid #ff2e88;color:#fff;font-weight:900;padding:12px;margin-top:10px;font-size:12px;line-height:1.7;display:none}
+.misionBox{text-align:center;background:#003322;border:2px solid #00ff9d;color:#fff;font-weight:900;padding:12px;margin-top:10px;font-size:12px;line-height:1.7;display:none}
+.diariaBox{text-align:center;background:#2a1a00;border:2px solid #ffe600;color:#fff;font-weight:900;padding:12px;margin-top:10px;font-size:12px;line-height:1.7;display:none}
+.esquema{display:none;background:#000;border:2px dashed #00e5ff;padding:12px;font-size:11px;line-height:1.8;color:#ddd;margin-top:10px}
+.esquema b{color:#00e5ff}.esquema span{color:#ffe600}
+.card{background:#0d0d22;border:3px solid #00e5ff;margin-top:14px;padding:20px}.tag{display:inline-block;background:#ff2e88;color:#fff;padding:6px 10px;font-size:11px;font-weight:800}h2{font-size:16px;line-height:1.7;color:#fff;margin:14px 0}h2 code{background:#000;color:#00ff9d;padding:2px 6px}
+.formula{background:#000;border:1px dashed #ffe600;padding:12px;font-size:13px;color:#ffe600;line-height:1.6}.btnPista{width:100%;padding:12px;background:#000;color:#ffe600;border:2px dashed #ffe600;font-family:inherit;font-weight:800;cursor:pointer}
+.opt{width:100%;padding:13px;margin:8px 0;background:#000;color:#fff;border:2px solid #2a2a4a;font-family:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.inputResp{width:100%;padding:14px;background:#000;border:2px solid #00ff9d;color:#00ff9d;font-family:inherit;font-size:15px;font-weight:700;outline:none}
+.btn{width:100%;padding:15px;background:#00ff9d;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:12px;cursor:pointer;margin-top:10px}.btn:disabled{background:#333;color:#666}
+.btnExamen{width:100%;padding:14px;background:#ff2e88;color:#fff;border:none;font-family:'Press Start 2P',cursive;font-size:11px;cursor:pointer;margin-top:10px}
+.btnMision{width:100%;padding:14px;background:#00e5ff;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:11px;cursor:pointer;margin-top:10px}
+.btnDiaria{width:100%;padding:14px;background:#ffe600;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:11px;cursor:pointer;margin-top:10px}
+.btnRep{width:100%;padding:12px;background:#ff2e88;color:#fff;border:none;font-family:inherit;font-weight:900;margin-top:8px;cursor:pointer}.btnReset{width:100%;padding:9px;background:transparent;color:#888;border:1px dashed #555;margin-top:10px;font-family:inherit;cursor:pointer}
+#msg{font-weight:800;text-align:center;min-height:26px;font-size:14px}.good{color:#00ff9d}.bad{color:#ff2e88}select{width:100%;padding:12px;background:#000;color:#00ff9d;border:2px solid #00ff9d;font-family:inherit;font-weight:700;margin:12px 0}
+.banco{font-size:11px;color:#888;text-align:center;margin-top:8px}.bar{height:10px;background:#222;border:1px solid #00ff9d;margin-top:8px}.bar div{height:100%;background:linear-gradient(90deg,#00ff9d,#00e5ff);width:0%}
+.seo{background:#0d0d22;border:2px solid #ff2e88;padding:14px;font-size:12px;line-height:1.7;color:#ddd;margin-top:14px}.footer{text-align:center;color:#666;font-size:11px;margin-top:14px}
+.nocopy{-webkit-user-select:none;user-select:none}#burbujaRacha{position:fixed;right:12px;bottom:12px;z-index:999;width:44px;height:44px;border-radius:50%;background:#ff2e88;border:2px solid #ffe600;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10px;box-shadow:0 0 12px #ff2e88;cursor:pointer}#burbujaRacha small{display:block;font-size:7px;color:#ffe600}
+.statsBtn{width:100%;padding:13px;background:#ffe600;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:11px;cursor:pointer;margin-top:10px}
+.modalStats{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:none;align-items:center;justify-content:center;padding:12px}
+.modalBox{background:#0d0d22;border:3px solid #ffe600;padding:18px;width:100%;max-width:420px;color:#fff;font-size:13px;line-height:2}
+.modalBox b{color:#ffe600}.modalBox span{color:#00ff9d;float:right}
+
+/* ===== TEMAS NUEVOS ===== */
+body[data-tema="matrix"]{background:#000;color:#00ff41}
+body[data-tema="matrix"] .top, body[data-tema="matrix"] .card, body[data-tema="matrix"] .seo{background:#001100;border-color:#00ff41}
+body[data-tema="matrix"] .logo{text-shadow:0 0 10px #00ff41}
+body[data-tema="matrix"] .btn{background:#00ff41}
+
+body[data-tema="gameboy"]{background:#9bbc0f;color:#0f380f}
+body[data-tema="gameboy"] .top, body[data-tema="gameboy"] .card, body[data-tema="gameboy"] .seo{background:#8bac0f;border-color:#0f380f}
+body[data-tema="gameboy"] .logo{color:#0f380f;text-shadow:none}
+body[data-tema="gameboy"] .btn{background:#0f380f;color:#9bbc0f}
