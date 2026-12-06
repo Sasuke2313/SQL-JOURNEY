@@ -26,13 +26,107 @@
 .modalBox{background:#0d0d22;border:3px solid #ffe600;padding:18px;width:100%;max-width:420px;color:#fff;font-size:13px;line-height:2}
 .modalBox b{color:#ffe600}.modalBox span{color:#00ff9d;float:right}
 
-/* ===== TEMAS NUEVOS ===== */
+/* ===== TEMAS ===== */
+/* 1 - MATRIX */
 body[data-tema="matrix"]{background:#000;color:#00ff41}
 body[data-tema="matrix"] .top, body[data-tema="matrix"] .card, body[data-tema="matrix"] .seo{background:#001100;border-color:#00ff41}
 body[data-tema="matrix"] .logo{text-shadow:0 0 10px #00ff41}
 body[data-tema="matrix"] .btn{background:#00ff41}
+body[data-tema="matrix"] select{border-color:#00ff41;color:#00ff41}
 
-body[data-tema="gameboy"]{background:#9bbc0f;color:#0f380f}
-body[data-tema="gameboy"] .top, body[data-tema="gameboy"] .card, body[data-tema="gameboy"] .seo{background:#8bac0f;border-color:#0f380f}
-body[data-tema="gameboy"] .logo{color:#0f380f;text-shadow:none}
-body[data-tema="gameboy"] .btn{background:#0f380f;color:#9bbc0f}
+/* 2 - GAME BOY V2 ARREGLADO - ya no verde moco, verde oliva suave */
+body[data-tema="gameboy"]{background:#d8e0b0;color:#1a2a0a}
+body[data-tema="gameboy"] .top, body[data-tema="gameboy"] .card, body[data-tema="gameboy"] .seo{background:#c9d89a;border-color:#306230;color:#1a2a0a}
+body[data-tema="gameboy"] .logo{color:#1a2a0a;text-shadow:none}
+body[data-tema="gameboy"] .logo span{color:#306230}
+body[data-tema="gameboy"] .slogan{color:#306230}
+body[data-tema="gameboy"] h2{color:#1a2a0a}
+body[data-tema="gameboy"] .btn{background:#306230;color:#e8f0c8}
+body[data-tema="gameboy"] .opt{background:#e8f0c8;color:#1a2a0a;border-color:#306230}
+body[data-tema="gameboy"] .inputResp{background:#e8f0c8;color:#1a2a0a;border-color:#306230}
+body[data-tema="gameboy"] select{background:#e8f0c8;color:#1a2a0a;border-color:#306230}
+body[data-tema="gameboy"] .formula{background:#e8f0c8;color:#306230;border-color:#306230}
+
+/* 3 - FONTANERO ROJO - plataforma 8-bits */
+body[data-tema="fontanero"]{background:#3b1a00;color:#fff}
+body[data-tema="fontanero"] .top, body[data-tema="fontanero"] .card, body[data-tema="fontanero"] .seo{background:#5c2a00;border-color:#e52521;color:#fff}
+body[data-tema="fontanero"] .logo{color:#e52521;text-shadow:0 0 10px #ffe600}
+body[data-tema="fontanero"] .logo span{color:#2a7fff}
+body[data-tema="fontanero"] .slogan{color:#ffe600}
+body[data-tema="fontanero"] .btn{background:#e52521;color:#fff}
+body[data-tema="fontanero"] .btnExamen{background:#2a7fff}
+body[data-tema="fontanero"] select{border-color:#e52521;color:#ffe600}
+
+/* 4 - ERIZO VELOZ - azul + dorado */
+body[data-tema="erizo"]{background:#000a2e;color:#fff}
+body[data-tema="erizo"] .top, body[data-tema="erizo"] .card, body[data-tema="erizo"] .seo{background:#0020a0;border-color:#00d4ff;color:#fff}
+body[data-tema="erizo"] .logo{color:#00d4ff;text-shadow:0 0 12px #00d4ff}
+body[data-tema="erizo"] .logo span{color:#ffd700}
+body[data-tema="erizo"] .btn{background:#ffd700;color:#000}
+body[data-tema="erizo"] .btnMision{background:#ff3b3b;color:#fff}
+body[data-tema="erizo"] select{border-color:#00d4ff;color:#ffd700}
+
+/* 5 - CASTILLO VAMPIRO - gotico */
+body[data-tema="castillo"]{background:#0a0014;color:#e8d5ff}
+body[data-tema="castillo"] .top, body[data-tema="castillo"] .card, body[data-tema="castillo"] .seo{background:#1a0033;border-color:#8b00ff;color:#e8d5ff}
+body[data-tema="castillo"] .logo{color:#ff2e2e;text-shadow:0 0 12px #8b00ff}
+body[data-tema="castillo"] .logo span{color:#ffd700}
+body[data-tema="castillo"] .btn{background:#8b00ff;color:#fff}
+body[data-tema="castillo"] .btnExamen{background:#ff2e2e}
+body[data-tema="castillo"] select{border-color:#8b00ff;color:#ffd700}
+
+/* 6 - COME PUNTOS - laberinto neon */
+body[data-tema="comepuntos"]{background:#000;color:#ffe600}
+body[data-tema="comepuntos"] .top, body[data-tema="comepuntos"] .card, body[data-tema="comepuntos"] .seo{background:#000033;border-color:#2121ff;color:#fff}
+body[data-tema="comepuntos"] .logo{color:#ffe600;text-shadow:0 0 10px #ffe600}
+body[data-tema="comepuntos"] .logo span{color:#00e5ff}
+body[data-tema="comepuntos"] .btn{background:#ffe600;color:#000}
+body[data-tema="comepuntos"] select{border-color:#2121ff;color:#ffe600}
+
+/* 7 - INVASOR ESPACIAL - arcade 78 */
+body[data-tema="invasor"]{background:#000;color:#00ff9d}
+body[data-tema="invasor"] .top, body[data-tema="invasor"] .card, body[data-tema="invasor"] .seo{background:#0a0a0a;border-color:#ff00ff;color:#fff}
+body[data-tema="invasor"] .logo{color:#00ff9d;text-shadow:0 0 10px #ff00ff}
+body[data-tema="invasor"] .logo span{color:#ff00ff}
+body[data-tema="invasor"] .btn{background:#ff00ff;color:#fff}
+body[data-tema="invasor"] select{border-color:#ff00ff;color:#00ff9d}
+
+/* 8 - BURBUJA ROSA - cute */
+body[data-tema="burbuja"]{background:#ffeef8;color:#5a0033}
+body[data-tema="burbuja"] .top, body[data-tema="burbuja"] .card, body[data-tema="burbuja"] .seo{background:#fff;border-color:#ff7eb6;color:#5a0033}
+body[data-tema="burbuja"] .logo{color:#ff2e88;text-shadow:none}
+body[data-tema="burbuja"] .logo span{color:#00bfff}
+body[data-tema="burbuja"] .slogan{color:#00bfff}
+body[data-tema="burbuja"] h2{color:#5a0033}
+body[data-tema="burbuja"] .btn{background:#ff7eb6;color:#fff}
+body[data-tema="burbuja"] .opt{background:#fff;color:#5a0033;border-color:#ff7eb6}
+body[data-tema="burbuja"] .inputResp{background:#fff;color:#5a0033;border-color:#ff7eb6}
+body[data-tema="burbuja"] select{background:#fff;color:#5a0033;border-color:#ff7eb6}
+
+/* 9 - BLOQUES RUSOS - hielo */
+body[data-tema="bloques"]{background:#001a2e;color:#e0f7ff}
+body[data-tema="bloques"] .top, body[data-tema="bloques"] .card, body[data-tema="bloques"] .seo{background:#002a4a;border-color:#00e5ff;color:#e0f7ff}
+body[data-tema="bloques"] .logo{color:#00e5ff;text-shadow:0 0 10px #00e5ff}
+body[data-tema="bloques"] .logo span{color:#ffe600}
+body[data-tema="bloques"] .btn{background:#00e5ff;color:#000}
+body[data-tema="bloques"] select{border-color:#00e5ff;color:#e0f7ff}
+
+/* 10 - LEYENDA VERDE PREMIUM 1100 XP - bosque + dorado */
+body[data-tema="leyenda"]{background:#0a1a00;color:#e8ffd5}
+body[data-tema="leyenda"] .top, body[data-tema="leyenda"] .card, body[data-tema="leyenda"] .seo{background:#122d00;border-color:#ffd700;color:#e8ffd5}
+body[data-tema="leyenda"] .logo{color:#7ddb00;text-shadow:0 0 14px #ffd700}
+body[data-tema="leyenda"] .logo span{color:#ffd700}
+body[data-tema="leyenda"] .slogan{color:#ffd700}
+body[data-tema="leyenda"] .btn{background:linear-gradient(90deg,#7ddb00,#ffd700);color:#000}
+body[data-tema="leyenda"] .btnExamen{background:#ffd700;color:#000}
+body[data-tema="leyenda"] select{border-color:#ffd700;color:#7ddb00}
+
+/* 11 - CAZADOR DEMONIOS PREMIUM 1200 XP - infierno */
+body[data-tema="cazador"]{background:#0d0000;color:#ffd5d5}
+body[data-tema="cazador"] .top, body[data-tema="cazador"] .card, body[data-tema="cazador"] .seo{background:#1a0000;border-color:#ff1a1a;color:#ffd5d5}
+body[data-tema="cazador"] .logo{color:#ff1a1a;text-shadow:0 0 16px #ff6a00}
+body[data-tema="cazador"] .logo span{color:#ff6a00}
+body[data-tema="cazador"] .slogan{color:#ff6a00}
+body[data-tema="cazador"] .btn{background:linear-gradient(90deg,#ff1a1a,#ff6a00);color:#fff}
+body[data-tema="cazador"] .btnExamen{background:#000;color:#ff1a1a;border:2px solid #ff1a1a}
+body[data-tema="cazador"] select{border-color:#ff1a1a;color:#ff6a00}
