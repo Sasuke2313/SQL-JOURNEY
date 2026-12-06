@@ -193,71 +193,56 @@ var TEORIA={intro:[Q('¿Que es SQL?','Lenguaje para manejar bases de datos','Un 
 function teoriaDe(n,id){var a=TEORIA[n];if(!a)return null;var lim=n=='intro'?25:10;if(id>=lim)return null;return a[id%a.length]}
 function gen(n,id){var T=pk(TABLAS,id),col=pk(T.c,id),v=10+(id*7)%60,nc=numCol(T),tc=txtCol(T);var teo=teoriaDe(n,id);if(teo)return teo;if(n=='intro')return TY('Saca <code>'+col+'</code> de <code>'+T.t+'</code>. Tipea:','SELECT '+col+' FROM '+T.t,'SELECT columna FROM tabla');if(n=='distinct')return TY('Saca valores UNICOS de <code>'+col+'</code> en <code>'+T.t+'</code>. Tipea:','SELECT DISTINCT '+col+' FROM '+T.t,'SELECT DISTINCT columna FROM tabla');if(n=='where'){var op=pk(['>','<','=','>=','<=','!='],id);return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+nc+' '+op+' '+v+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+nc+' '+op+' '+v,'SELECT * FROM tabla WHERE condicion')}if(n=='combo'){var c1=nc+' > '+v,c2=nc+' < '+(v+20),cb=id%3==0?c1+' AND '+c2:id%3==1?c1+' OR '+c2:'NOT ('+c1+')';return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+cb+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+cb,'AND / OR / NOT')}if(n=='paren'){var a=nc+' > '+v,b=nc+' < '+(v+15),c=tc+" = 'Nova'",ex=id%3==0?'('+a+' AND '+b+') OR '+c:id%3==1?a+' AND ('+b+' OR '+c+')':'('+a+' OR '+b+') AND '+c;return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+ex+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+ex,'Copia parentesis tal cual.')}if(n=='in'){var li=id%3==0?'(18, 20, 25)':id%3==1?"('Nova', 'Rex', 'Kai')":'(100, 200, 300)',cc=id%3==1?tc:nc;if(id%4==3)return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+cc+' NOT IN '+li+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+cc+' NOT IN '+li,'NOT IN = que NO este en la lista.');return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+cc+' IN '+li+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+cc+' IN '+li,'SELECT * FROM tabla WHERE col IN (valores)')}if(n=='between'){var b1=10+(id*3)%20,b2=b1+15;if(id%4==3)return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+nc+' NOT BETWEEN '+b1+' AND '+b2+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+nc+' NOT BETWEEN '+b1+' AND '+b2,'NOT BETWEEN = fuera del rango.');return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+nc+' BETWEEN '+b1+' AND '+b2+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+nc+' BETWEEN '+b1+' AND '+b2,'SELECT * FROM tabla WHERE col BETWEEN a AND b')}if(n=='like'){var pat=id%4==0?"'N%'":id%4==1?"'%a'":id%4==2?"'%ov%'":"'N_v'";if(id%4==3)return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+tc+' NOT LIKE '+pat+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+tc+' NOT LIKE '+pat,'NOT LIKE = que NO se parezca.');return TY('Saca todo de <code>'+T.t+'</code> donde <code>'+tc+' LIKE '+pat+'</code>. Tipea:','SELECT * FROM '+T.t+' WHERE '+tc+' LIKE '+pat,"LIKE busca texto. 'N%' = empieza con N")}if(n=='alias'){var al=id%3==0?'apodo':id%3==1?'danio':'puntaje',orig=id%3==0?tc:id%3==1?'damage':'score',tab=id%3==0?T.t:id%3==1?'weapons':'matches';return TY('Saca <code>'+orig+'</code> de <code>'+tab+'</code> pero con apodo <code>'+al+'</code>. Tipea:','SELECT '+orig+' AS '+al+' FROM '+tab,'SELECT columna AS apodo FROM tabla')}if(n=='math'){var ex2=id%5==0?'damage * 1.16':id%5==1?'damage + 10':id%5==2?'damage - 5':id%5==3?'damage / 2':'damage % 2';if(id%5==4)return TY('Saca todo de <code>weapons</code> donde <code>damage % 2 = 0</code> (danio par). Tipea:','SELECT * FROM weapons WHERE damage % 2 = 0','% 2 = 0 = es par.');return TY('Saca <code>'+ex2+'</code> de <code>weapons</code>. Tipea:','SELECT '+ex2+' FROM weapons','Cuentas dentro del SELECT.')}if(n=='round'){var dec=id%3==0?2:id%3==1?0:1;return TY('Saca <code>damage</code> de <code>weapons</code> redondeado a <code>'+dec+'</code> decimales. Tipea:','SELECT ROUND(damage, '+dec+') FROM weapons','SELECT ROUND(columna, decimales) FROM tabla')}if(n=='fechas'){if(id%6==1)return TY('Saca todo de <code>matches</code> donde <code>played_at</code> entre <code>2024-01-01</code> y <code>2024-12-31</code>. Tipea:',"SELECT * FROM matches WHERE played_at BETWEEN '2024-01-01' AND '2024-12-31'","Fechas entre comillas.");if(id%6==2)return TY('Saca todo de <code>matches</code> donde <code>YEAR(played_at) = 2024</code>. Tipea:','SELECT * FROM matches WHERE YEAR(played_at) = 2024','YEAR(fecha) = año.');if(id%6==3)return TY('Saca todo de <code>players</code> donde <code>MONTH(created_at) = 5</code>. Tipea:','SELECT * FROM players WHERE MONTH(created_at) = 5','MONTH = mes. 5 = mayo.');if(id%6==4)return TY('¿Cuantos dias hay entre <code>2024-01-01</code> y <code>2024-12-04</code>? Usa <code>julianday()</code>. Tipea:',"SELECT julianday('2024-12-04') - julianday('2024-01-01')",'julianday(fecha2) - julianday(fecha1).');return TY('Convierte <code>2024-12-04</code> a dia juliano. Tipea:',"SELECT julianday('2024-12-04')","SELECT julianday('aaaa-mm-dd')")}if(n=='joins'){if(id%3==0)return TY('Junta <code>players</code> con <code>matches</code>, solo los que SI jugaron. INNER JOIN por <code>players.id = matches.player_id</code>. Tipea:','SELECT players.nickname, matches.score FROM players INNER JOIN matches ON players.id = matches.player_id','FROM t1 INNER JOIN t2 ON t1.id = t2.fk');if(id%3==1)return TY('Junta <code>players</code> con <code>matches</code>, TODOS los players aunque NO hayan jugado. LEFT JOIN. Tipea:','SELECT players.nickname, matches.score FROM players LEFT JOIN matches ON players.id = matches.player_id','LEFT JOIN = todos los de la izquierda.');return TY('Junta <code>heroes</code> con <code>matches</code> por <code>heroes.id = matches.player_id</code>. INNER JOIN. Tipea:','SELECT heroes.nickname, matches.score FROM heroes INNER JOIN matches ON heroes.id = matches.player_id','Misma estructura.')}if(n=='union'){if(id%4==1)return TY('Pega nicknames de <code>gods</code> y <code>champions</code> CON repetidos. UNION ALL. Tipea:','SELECT nickname FROM gods UNION ALL SELECT nickname FROM champions','UNION ALL deja repetidos.');if(id%4==2)return TY('Pega <code>nickname</code> de <code>warriors</code> y <code>players</code> sin repetidos. Tipea:','SELECT nickname FROM warriors UNION SELECT nickname FROM players','Misma estructura.');return TY('Pega nicknames de <code>gods</code> y <code>champions</code> SIN repetidos. UNION. Tipea:','SELECT nickname FROM gods UNION SELECT nickname FROM champions','SELECT ... UNION SELECT ...')}if(n=='autojoin')return TY('En <code>assassins</code> estan assassins y mentores. Saca assassin y mentor. Usa <code>a.mentor_id = b.id</code>. Tipea:','SELECT a.nickname AS assassin, b.nickname AS mentor FROM assassins a JOIN assassins b ON a.mentor_id = b.id','SELECT a.nickname, b.nickname FROM assassins a JOIN assassins b ON ...');if(n=='groupby'){if(id%4==1)return TY('Saca promedio de <code>power</code> por cada <code>guild</code> en <code>warriors</code>. Tipea:','SELECT guild, AVG(power) FROM warriors GROUP BY guild','AVG = promedio.');if(id%4==2)return TY('Suma <code>score</code> de <code>matches</code> por cada <code>player_id</code>. Tipea:','SELECT player_id, SUM(score) FROM matches GROUP BY player_id','SUM(score) por cada player_id.');if(id%4==3)return TY('Saca el MAX de <code>power</code> por cada <code>guild</code>. Tipea:','SELECT guild, MAX(power) FROM warriors GROUP BY guild','MAX = maximo.');return TY('Cuenta cuantos warriors hay por cada <code>guild</code> en <code>warriors</code>. GROUP BY. Tipea:','SELECT guild, COUNT(*) FROM warriors GROUP BY guild','SELECT columna, COUNT(*) FROM tabla GROUP BY columna')}if(n=='having'){if(id%4==0)return TY('Saca <code>guild</code> con MAS de 2 warriors. GROUP BY + HAVING COUNT(*) &gt; 2. Tipea:','SELECT guild, COUNT(*) FROM warriors GROUP BY guild HAVING COUNT(*) > 2','SELECT ... GROUP BY ... HAVING COUNT(*) > 2');return TY('Saca <code>player_id</code> que hayan hecho MAS de 500 en total. HAVING SUM(score) &gt; 500. Tipea:','SELECT player_id, SUM(score) FROM matches GROUP BY player_id HAVING SUM(score) > 500','HAVING filtra el SUM.')}if(n=='orderby'){if(id%4==1)return TY('Saca todo de <code>weapons</code> ordenado por <code>damage</code> de MENOR a MAYOR. ORDER BY damage ASC. Tipea:','SELECT * FROM weapons ORDER BY damage ASC','ASC = menor a mayor.');if(id%4==2)return TY('Saca todo de <code>warriors</code> ordenado por <code>power</code> DESC. Tipea:','SELECT * FROM warriors ORDER BY power DESC','ORDER BY siempre al final.');return TY('Saca todo de <code>players</code> ordenado por <code>level</code> de MAYOR a MENOR. ORDER BY level DESC. Tipea:','SELECT * FROM players ORDER BY level DESC','DESC = mayor a menor.')}return TY('SELECT','SELECT','');}
 var PASOS_POR_NIVEL={intro:[{q:'Saca TODOS los players de tu juego. Tipea:',r:'SELECT * FROM players'},{q:'Saca nickname de players. Tipea:',r:'SELECT nickname FROM players'},{q:'Saca level de players. Tipea:',r:'SELECT level FROM players'}],distinct:[{q:'Saca los guilds SIN REPETIR para ver tus equipos. Revisa tu esquema. Tipea:',r:'SELECT DISTINCT guild FROM warriors'},{q:'Saca los power SIN REPETIR de warriors. Tipea:',r:'SELECT DISTINCT power FROM warriors'},{q:'Saca los nickname SIN REPETIR de players. Tipea:',r:'SELECT DISTINCT nickname FROM players'}],where:[{q:'Saca solo los players con level mayor a 10. Tipea:',r:'SELECT * FROM players WHERE level > 10'},{q:'Saca solo los players con level = 18. Tipea:',r:'SELECT * FROM players WHERE level = 18'},{q:'Saca solo los warriors con power mayor a 50. Tipea:',r:'SELECT * FROM warriors WHERE power > 50'}],combo:[{q:'Saca players con level mayor a 10 Y menor a 30. Tipea:',r:'SELECT * FROM players WHERE level > 10 AND level < 30'},{q:'Saca players con level mayor a 18 O menor a 10. Tipea:',r:'SELECT * FROM players WHERE level > 18 OR level < 10'},{q:'Saca players que NO tengan level mayor a 10. Tipea:',r:'SELECT * FROM players WHERE NOT (level > 10)'}],paren:[{q:'Saca players donde (level mayor a 10 Y menor a 30) O nickname sea Nova. Tipea:',r:"SELECT * FROM players WHERE (level > 10 AND level < 30) OR nickname = 'Nova'"},{q:'Saca players donde level mayor a 10 Y (level menor a 30 O nickname sea Nova). Tipea:',r:"SELECT * FROM players WHERE level > 10 AND (level < 30 OR nickname = 'Nova')"},{q:'Saca players donde (level mayor a 10 O menor a 5) Y nickname sea Nova. Tipea:',r:"SELECT * FROM players WHERE (level > 10 OR level < 5) AND nickname = 'Nova'"}],in:[{q:'Saca los players que son Nova, Rex o Kai. Tipea:',r:"SELECT * FROM players WHERE nickname IN ('Nova', 'Rex', 'Kai')"},{q:'Saca los players con level 18, 20 o 25. Tipea:',r:'SELECT * FROM players WHERE level IN (18, 20, 25)'},{q:'Saca los players que NO son Nova, Rex o Kai. Tipea:',r:"SELECT * FROM players WHERE nickname NOT IN ('Nova', 'Rex', 'Kai')"}],between:[{q:'Saca los players con level entre 10 y 20. Tipea:',r:'SELECT * FROM players WHERE level BETWEEN 10 AND 20'},{q:'Saca los players con level entre 20 y 40. Tipea:',r:'SELECT * FROM players WHERE level BETWEEN 20 AND 40'},{q:'Saca los players que NO esten entre 10 y 20. Tipea:',r:'SELECT * FROM players WHERE level NOT BETWEEN 10 AND 20'}],like:[{q:'Saca los players que empiezan con N. Tipea:',r:"SELECT * FROM players WHERE nickname LIKE 'N%'"},{q:'Saca los players que terminan con a. Tipea:',r:"SELECT * FROM players WHERE nickname LIKE '%a'"},{q:'Saca los players que tienen ov en medio. Tipea:',r:"SELECT * FROM players WHERE nickname LIKE '%ov%'"}],alias:[{q:'Saca nickname como apodo de players. Tipea:',r:'SELECT nickname AS apodo FROM players'},{q:'Saca damage como danio de weapons. Tipea:',r:'SELECT damage AS danio FROM weapons'},{q:'Saca score como puntaje de matches. Tipea:',r:'SELECT score AS puntaje FROM matches'}],math:[{q:'Saca damage de weapons multiplicado por 1.16. Tipea:',r:'SELECT damage * 1.16 FROM weapons'},{q:'Saca damage de weapons mas 10. Tipea:',r:'SELECT damage + 10 FROM weapons'},{q:'Saca los weapons con damage par. Tipea:',r:'SELECT * FROM weapons WHERE damage % 2 = 0'}],round:[{q:'Saca damage de weapons redondeado a entero. Tipea:',r:'SELECT ROUND(damage, 0) FROM weapons'},{q:'Saca damage de weapons redondeado a 2 decimales. Tipea:',r:'SELECT ROUND(damage, 2) FROM weapons'},{q:'Saca damage de weapons redondeado a 1 decimal. Tipea:',r:'SELECT ROUND(damage, 1) FROM weapons'}],fechas:[{q:'Saca los matches que fueron en 2024. Tipea:',r:'SELECT * FROM matches WHERE YEAR(played_at) = 2024'},{q:'Saca los matches entre 2024-01-01 y 2024-12-31. Tipea:',r:"SELECT * FROM matches WHERE played_at BETWEEN '2024-01-01' AND '2024-12-31'"},{q:'Saca los players creados en mayo. Tipea:',r:'SELECT * FROM players WHERE MONTH(created_at) = 5'}],joins:[{q:'Junta players con matches, solo los que SI jugaron. Tipea:',r:'SELECT players.nickname, matches.score FROM players INNER JOIN matches ON players.id = matches.player_id'},{q:'Junta players con matches, TODOS aunque NO hayan jugado. Tipea:',r:'SELECT players.nickname, matches.score FROM players LEFT JOIN matches ON players.id = matches.player_id'},{q:'Junta heroes con matches por heroes.id = matches.player_id. Tipea:',r:'SELECT heroes.nickname, matches.score FROM heroes INNER JOIN matches ON heroes.id = matches.player_id'}],union:[{q:'Pega nicknames de gods y champions sin repetidos. Tipea:',r:'SELECT nickname FROM gods UNION SELECT nickname FROM champions'},{q:'Pega nicknames de gods y champions CON repetidos. Tipea:',r:'SELECT nickname FROM gods UNION ALL SELECT nickname FROM champions'},{q:'Pega nickname de warriors y players sin repetidos. Tipea:',r:'SELECT nickname FROM warriors UNION SELECT nickname FROM players'}],autojoin:[{q:'Saca assassin y su mentor de la misma tabla assassins. Tipea:',r:'SELECT a.nickname AS assassin, b.nickname AS mentor FROM assassins a JOIN assassins b ON a.mentor_id = b.id'},{q:'Saca assassin y mentor, solo los que tienen mentor. Tipea:',r:'SELECT a.nickname AS assassin, b.nickname AS mentor FROM assassins a JOIN assassins b ON a.mentor_id = b.id'},{q:'Saca nickname del assassin y nickname del mentor. Tipea:',r:'SELECT a.nickname AS assassin, b.nickname AS mentor FROM assassins a JOIN assassins b ON a.mentor_id = b.id'}],groupby:[{q:'Cuenta cuantos warriors hay por cada guild. Tipea:',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild'},{q:'Saca promedio de power por cada guild. Tipea:',r:'SELECT guild, AVG(power) FROM warriors GROUP BY guild'},{q:'Suma score por cada player_id en matches. Tipea:',r:'SELECT player_id, SUM(score) FROM matches GROUP BY player_id'}],having:[{q:'Saca guild con MAS de 2 warriors. Tipea:',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild HAVING COUNT(*) > 2'},{q:'Saca player_id que hayan hecho MAS de 500 en total. Tipea:',r:'SELECT player_id, SUM(score) FROM matches GROUP BY player_id HAVING SUM(score) > 500'},{q:'Saca guild con mas de 2 warriors, ordenado. Tipea:',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild HAVING COUNT(*) > 2 ORDER BY COUNT(*) DESC'}],orderby:[{q:'Saca todo de players ordenado por level de MAYOR a MENOR. Tipea:',r:'SELECT * FROM players ORDER BY level DESC'},{q:'Saca todo de weapons ordenado por damage de MENOR a MAYOR. Tipea:',r:'SELECT * FROM weapons ORDER BY damage ASC'},{q:'Saca todo de warriors ordenado por power DESC. Tipea:',r:'SELECT * FROM warriors ORDER BY power DESC'}]};
-var PRESTIGIO_DINAMICO=[];
-// ORDEN UNA SOLA VEZ
+var PRESTIGIO_DINAMICO = [];
 var ORDEN_NIVELES = ['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
+var TIERS = [[30,'tier-30'],[25,'tier-25'],[20,'tier-20'],[15,'tier-15'],[10,'tier-10'],[5,'tier-5'],[0,'tier-1']];
+
+// 1 sola funcion para borrar duplicados, la usas en stats y en burbuja
+function dedupe(id){
+  var t = document.querySelectorAll('#' + id);
+  for(var i = 1; i < t.length; i++) t[i].remove();
+}
 function getHechos(){
-  var hechos = ORDEN_NIVELES.filter(function(n){ return nivelesHechos.includes(n) });
-  if(!hechos.length) hechos = ['intro','distinct','where'];
-  return hechos;
+  var h = ORDEN_NIVELES.filter(function(n){ return nivelesHechos.includes(n) });
+  return h.length ? h : ['intro','distinct','where'];
 }
 
-// ===== BURBUJA RACHA - RANGOS 1-4 / 5-9 / 10-14 / 15-19 / 20-24 / 25-29 / 30+ =====
+// Burbuja: antes eran 7 if/else repetidos, ahora es 1 busqueda en la tabla
 function actualizarBurbujaRacha(){
-  var b = document.getElementById('burbujaRacha');
-  var n = document.getElementById('numRacha');
+  dedupe('burbujaRacha');
+  var b = el('burbujaRacha'), n = el('numRacha');
   if(!b || !n) return;
-  var r = 0;
-  var top = document.getElementById('streak');
-  if(top && !isNaN(parseInt(top.textContent))) r = parseInt(top.textContent);
-  else if(typeof racha !== 'undefined') r = racha;
-  n.textContent = r;
-  b.classList.remove('tier-1','tier-5','tier-10','tier-15','tier-20','tier-25','tier-30');
-  if(r >= 30) b.classList.add('tier-30');
-  else if(r >= 25) b.classList.add('tier-25');
-  else if(r >= 20) b.classList.add('tier-20');
-  else if(r >= 15) b.classList.add('tier-15');
-  else if(r >= 10) b.classList.add('tier-10');
-  else if(r >= 5) b.classList.add('tier-5');
-  else b.classList.add('tier-1');
+  n.textContent = racha;
+  // Busca el primer tier que le quede a tu racha y lo pone, sin 7 if
+  var tier = 'tier-1';
+  for(var i = 0; i < TIERS.length; i++) if(racha >= TIERS[i][0]){ tier = TIERS[i][1]; break; }
+  b.className = tier;
 }
+
 function construirPrestigioDinamico(){
-  var hechos = getHechos();
-  var bloque = hechos.slice(-5);
-  var pasos = [];
-  // 1. Junta todos los pasos de tus ultimos 5 niveles sin numerar todavia
+  var bloque = getHechos().slice(-5), pasos = [];
+  // 3 por nivel, sin forEach dentro de forEach
   bloque.forEach(function(nivel){
-    var arr = PASOS_POR_NIVEL[nivel] || [];
-    arr.forEach(function(p){
-      pasos.push({ q: '['+NIV_TIT[nivel]+'] '+p.q, r: p.r });
+    (PASOS_POR_NIVEL[nivel] || []).slice(0,3).forEach(function(p){
+      pasos.push({ q: '[' + NIV_TIT[nivel] + '] ' + p.q, r: p.r });
     });
   });
-  // 2. Si te faltan para 15, repite con repaso de forma segura
-  var i = 0;
-  while(pasos.length < 15 && pasos.length > 0){
-    var base = pasos[i % pasos.length];
-    pasos.push({ q: 'REPASO - '+base.q, r: base.r });
-    i++;
-  }
-  // 3. Corta a 15 y ahora si numera bien 1/15 a 15/15
-  pasos = pasos.slice(0,15);
-  pasos.forEach(function(p, idx){
-    p.q = 'PASO '+(idx+1)+'/15 - '+p.q;
+  for(var i = 0; pasos.length < 15 && pasos.length; i++)
+    pasos.push({ q: 'REPASO - ' + pasos[i % pasos.length].q, r: pasos[i % pasos.length].r });
+  PRESTIGIO_DINAMICO = pasos.slice(0,15).map(function(p, idx){
+    p.q = 'PASO ' + (idx+1) + '/15 - ' + p.q; return p;
   });
-  PRESTIGIO_DINAMICO = pasos;
-  return pasos;
+  return PRESTIGIO_DINAMICO;
 }
+
 function construirDiaria(){
-  var hechos = getHechos();
-  var d = new Date();
-  var seed = d.getDate() + d.getMonth()*31;
-  var pasos = [];
-  for(var i=0;i<7;i++){
+  var hechos = getHechos(), d = new Date();
+  var seed = d.getDate() + d.getMonth()*31 + d.getFullYear()*372, pasos = [];
+  for(var i = 0; i < 7; i++){
     var nivel = hechos[i % hechos.length];
     var arr = PASOS_POR_NIVEL[nivel] || PASOS_POR_NIVEL['intro'];
-    var p = arr[(seed+i) % arr.length];
-    var esJefe = (i==6);
-    pasos.push({ q: (esJefe ? 'PASO 7/7 - MINI JEFE 🔥 - ' : 'PASO '+(i+1)+'/7 - ['+NIV_TIT[nivel]+'] ')+p.q, r: p.r, nivel: nivel });
+    var p = arr[(seed + i) % arr.length];
+    pasos.push({ q: (i == 6 ? 'PASO 7/7 - MINI JEFE 🔥 - ' : 'PASO ' + (i+1) + '/7 - [' + NIV_TIT[nivel] + '] ') + p.q, r: p.r, nivel: nivel });
   }
   return pasos;
 }
