@@ -273,7 +273,65 @@ function checarExamen(val){if(respondido)return;var ok=modo=='type'?norm(val||''
 function terminarExamen(){examenActivo=false;el('esquemaBox').style.display='none';var paso=examenScore>=examenNecesario;sonidoGamer(paso?'mario':'wah');el('tema').textContent='RESULTADO EXAMEN';el('pregunta').innerHTML=paso?'🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: '+examenScore+'/'+examenTotal:'😢 REPROBASTE<br>Score: '+examenScore+'/'+examenTotal;el('opciones').innerHTML='<div style="text-align:center;padding:14px;color:#fff">'+(paso?'¡Eres un monstruo!':'Repasalo y vuelve a intentarlo.')+'</div>';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';el('btnExamen').textContent='📝 INICIAR EXAMEN';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('contador').textContent='Examen terminado';el('barra').style.width='100%';if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp+=examenEsPrestigio?200:100;alert(examenEsPrestigio?'🏆 ¡PRESTIGIO DESBLOQUEADO! '+PRESTIGIOS[prestigioActual()]:'🎉 ¡EXAMEN PASADO! +100 XP')}else alert('😢 REPROBASTE. Necesitabas '+examenNecesario+'.');guardar();actualizarBurbujaRacha();}
 function renderOpciones(esExamen){var box=el('opciones');box.innerHTML='';if(modo=='mc'){var opcionesMostrar=window._lastOpts||[respReal];opcionesMostrar.forEach(o=>{var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>esExamen?checarExamen(o):(diariaActiva?checarDiaria(o):(misionActiva?checarMision(o):checar(o)));box.appendChild(b)})}else{var inp=document.createElement('input');inp.className='inputResp';inp.id='inpResp';inp.placeholder=esExamen?'Examen - Sin pista - Escribe tu SQL...':(diariaActiva?'Diaria - Sin pista - Escribe tu SQL...':'Escribe tu SQL aqui - NO SE PUEDE PEGAR, TIPEA...');inp.autocomplete='off';inp.autocapitalize='off';inp.autocorrect='off';inp.spellcheck=false;inp.onpaste=()=>false;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();esExamen?(respondido?intentarSiguiente():checarExamen(inp.value)):(diariaActiva?(respondido?intentarSiguiente():checarDiaria(inp.value)):(misionActiva?(respondido?intentarSiguiente():checarMision(inp.value)):checar(inp.value)))}};inp.oninput=()=>empezarWPM();box.appendChild(inp);var btn=document.createElement('button');btn.className='btn';btn.style.background=esExamen?'#ff2e88':(diariaActiva?'#ffe600':'#00e5ff');btn.style.color='#000';btn.textContent=esExamen?'▶ RESPONDER EXAMEN':(diariaActiva?'▶ RESPONDER DIARIA':'▶ EJECUTAR QUERY');btn.onclick=()=>esExamen?checarExamen(inp.value):(diariaActiva?checarDiaria(inp.value):(misionActiva?checarMision(inp.value):checar(inp.value)));box.appendChild(btn);setTimeout(()=>{try{inp.focus()}catch(e){}},100)}}
 function siguiente(){if(examenActivo){siguienteExamen();return}if(diariaActiva){siguienteDiaria();return}if(misionActiva){misionActiva=false;el('esquemaBox').style.display='none';abrirMisiones();return}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';el('esquemaBox').style.display='none';var cur=nivelActual,nn=cur;if(cur=='maestro'){var arr=Object.keys(NIV_TIT);nn=arr[Math.floor(Math.random()*arr.length)];el('tema').textContent='👑 MAESTRO - '+NIV_TIT[nn]}else el('tema').textContent=NIV_TIT[cur];idActual=sacarId(cur);var g=gen(nn,idActual);resp=g.resp;respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';renderOpciones(false)}
-function checar(val){if(examenActivo){checarExamen(val);return}if(diariaActiva){checarDiaria(val);return}if(misionActiva){checarMision(val);return}if(respondido)return;var ok=modo=='type'?norm(val||'')===norm(respReal):val===respReal;if(ok){respondido=true;xp+=modo=='type'?15:10;racha++;if(modo=='type'){wpmActual=calcularWPM(val||'');if(wpmActual>stats.mejorWPM) stats.mejorWPM=wpmActual;stats.comandosCompletos++;}else{stats.comandosCompletos++;}if(racha>stats.mejorRacha) stats.mejorRacha=racha;if(racha===5) stats.combo5++;if(racha===10) stats.combo10++;if(racha===15) stats.combo15++;if(racha===20) stats.combo20++;if(racha===25) stats.combo25++;if(racha===30) stats.combo30++;tiempoInicio=null;sonidoGamer(racha==30?'fanfarria30':racha==25?'boss25':racha==20?'power15':racha==15?'ring20':racha==10?'racha10':racha==5?'racha5':racha>=2?'racha':'bien');el('msg').innerHTML='<span class="good">✅ ¡COMPILÓ! +'+(modo=='type'?15:10)+' XP - '+wpmActual+' WPM - Dale ENTER / TAP SIGUIENTE</span>';el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE ➜ (ENTER / TAP)'}else{var rachaPerdida=racha;tiempoInicio=null;sonidoGamer('mal');el('msg').innerHTML='<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Respuesta:<br><code>'+respReal+'</code><br>LEELA y VUELVE A TIPEARLA</span>';if(rachaPerdida>=3 && !yaProtegioEstaRacha){mostrarProteger(rachaPerdida);}else{racha=0;}if(modo=='type'){var inp=el('inpResp');if(inp){inp.value='';setTimeout(()=>{try{inp.focus()}catch(e){}},50)}}}guardar();actualizarBurbujaRacha();}
+function checar(val){
+  if(redencion.activa) return; // si estas en redencion, no cheques el ejercicio normal
+  if(examenActivo){ checarExamen(val); return; }
+  if(diariaActiva){ checarDiaria(val); return; }
+  if(misionActiva){ checarMision(val); return; }
+  if(respondido) return;
+
+  var ok = modo=='type' ? norm(val||'')===norm(respReal) : val===respReal;
+
+  if(ok){
+    respondido = true;
+    var gano = modo=='type' ? 15 : 10;
+    xp += gano; racha++;
+
+    if(modo=='type'){
+      wpmActual = calcularWPM(val||'');
+      if(wpmActual > stats.mejorWPM) stats.mejorWPM = wpmActual;
+    }
+    stats.comandosCompletos++;
+    if(racha > stats.mejorRacha) stats.mejorRacha = racha;
+
+    // Contadores de combo en 1 linea en vez de 6 ifs
+    if(racha===5) stats.combo5++;
+    if(racha===10) stats.combo10++;
+    if(racha===15) stats.combo15++;
+    if(racha===20) stats.combo20++;
+    if(racha===25) stats.combo25++;
+    if(racha===30) stats.combo30++;
+
+    tiempoInicio = null;
+    sonidoGamer(racha==30?'fanfarria30':racha==25?'boss25':racha==20?'power15':racha==15?'ring20':racha==10?'racha10':racha==5?'racha5':racha>=2?'racha':'bien');
+    el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +'+gano+' XP - '+wpmActual+' WPM - Dale ENTER / TAP SIGUIENTE</span>';
+    el('btnSiguiente').disabled = false;
+    el('btnSiguiente').textContent = 'SIGUIENTE ➜ (ENTER / TAP)';
+  } else {
+    var rachaPerdida = racha;
+    tiempoInicio = null;
+    sonidoGamer('mal');
+    el('msg').innerHTML = '<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Respuesta:<br><code>'+respReal+'</code><br>LEELA y VUELVE A TIPEARLA</span>';
+
+    // ===== CAMBIO AQUI: PROTEGER -> REDENCION =====
+    // Si perdiste 3+ y aun no usaste tu redencion en esta racha, te sale la oportunidad
+    // Si no, te vas a 0 y se te recarga la redencion para la siguiente racha
+    if(rachaPerdida >= 3 && !redencion.usada){
+      mostrarRedencion(rachaPerdida);
+      // NO ponemos racha=0 aqui, la redencion decide si quedas en la mitad o en 0
+    } else {
+      racha = 0;
+      redencion.usada = false; // racha nueva = redencion nueva
+    }
+
+    if(modo=='type'){
+      var inp = el('inpResp');
+      if(inp){ inp.value=''; setTimeout(()=>{ try{ inp.focus() }catch(e){} },50); }
+    }
+  }
+  guardar();
+  actualizarBurbujaRacha();
+}
 function intentarSiguiente(){if(!respondido)return;if(examenActivo){siguienteExamen();return}if(diariaActiva){siguienteDiaria();return}if(misionActiva){misionActiva=false;abrirMisiones();return}siguiente()}
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(!respondido&&modo==='type'){var inp=document.getElementById('inpResp');if(inp){e.preventDefault();if(examenActivo)checarExamen(inp.value);else if(diariaActiva)checarDiaria(inp.value);else if(misionActiva)checarMision(inp.value);else checar(inp.value)}}else if(respondido){e.preventDefault();intentarSiguiente()}});
 function repetirEjercicio(){if(examenActivo||misionActiva||diariaActiva)return alert('🚫 En examen / mision / diaria no puedes repetir.');forzado=idActual;siguiente()}
