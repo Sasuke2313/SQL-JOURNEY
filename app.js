@@ -52,8 +52,50 @@ var stats={comandosCompletos:0,examenesPrestigio:0,mejorRacha:0,combo5:0,combo10
 var tiempoInicio=null,wpmActual=0;
 function empezarWPM(){if(!tiempoInicio) tiempoInicio=Date.now();}
 function calcularWPM(texto){if(!tiempoInicio) return 0;var min=(Date.now()-tiempoInicio)/60000;if(min<=0) return 0;return Math.round((texto.length/5)/min);}
-function abrirStats(){if(!el('statsModal')) return alert('📊 Stats: XP '+xp+' | Racha '+racha+' | Niveles '+nivelesCompletados+' | Examenes '+examenesPasados);el('s-comandos').textContent=stats.comandosCompletos;el('s-examenes').textContent=examenesPasados;el('s-prestigioEx').textContent=stats.examenesPrestigio;el('s-misiones').textContent=misionesHechas.length+'/13';el('s-diaria').textContent=stats.diariaHechas||0;el('s-prestigio').textContent=prestigioActual();el('s-mejorRacha').textContent=stats.mejorRacha;el('s-wpm').textContent=stats.mejorWPM;el('s-c5').textContent=stats.combo5;el('s-c10').textContent=stats.combo10;el('s-c15').textContent=stats.combo15;el('s-c20').textContent=stats.combo20;el('s-c25').textContent=stats.combo25;el('s-c30').textContent=stats.combo30;el('statsModal').style.display='flex';}
-function cerrarStats(){if(el('statsModal')) el('statsModal').style.display='none';}
+// OVERRIDE ABRIR STATS - SI NO EXISTE EL MODAL, LO CREA
+function abrirStats(){
+  if(!el('statsModal')){
+    let d = document.createElement('div');
+    d.id = 'statsModal';
+    d.className = 'modalStats';
+    d.style.display = 'flex';
+    d.innerHTML = '<div class="modalBox"><b>📊 TUS ESTADÍSTICAS</b><br><br>'
+      + '⭐ Comandos: <span id="s-comandos">0</span><br>'
+      + '📝 Exámenes: <span id="s-examenes">0</span><br>'
+      + '👑 Exámenes prestigio: <span id="s-prestigioEx">0</span><br>'
+      + '🎯 Misiones: <span id="s-misiones">0/13</span><br>'
+      + '📅 Diaria: <span id="s-diaria">0</span><br>'
+      + '💎 Prestigio: <span id="s-prestigio">0</span><br>'
+      + '🔥 Mejor racha: <span id="s-mejorRacha">0</span><br>'
+      + '⚡ Mejor WPM: <span id="s-wpm">0</span><br>'
+      + 'Racha 5: <span id="s-c5">0</span><br>'
+      + 'Racha 10: <span id="s-c10">0</span><br>'
+      + 'Racha 15: <span id="s-c15">0</span><br>'
+      + 'Racha 20: <span id="s-c20">0</span><br>'
+      + 'Racha 25: <span id="s-c25">0</span><br>'
+      + 'Racha 30: <span id="s-c30">0</span><br><br>'
+      + '<button class="btn" onclick="cerrarStats()">CERRAR</button></div>';
+    d.onclick = function(e){ if(e.target===d) cerrarStats(); };
+    document.body.appendChild(d);
+  }
+  try{
+    el('s-comandos').textContent=stats.comandosCompletos;
+    el('s-examenes').textContent=examenesPasados;
+    el('s-prestigioEx').textContent=stats.examenesPrestigio;
+    el('s-misiones').textContent=misionesHechas.length+'/13';
+    el('s-diaria').textContent=stats.diariaHechas||0;
+    el('s-prestigio').textContent=prestigioActual();
+    el('s-mejorRacha').textContent=stats.mejorRacha;
+    el('s-wpm').textContent=stats.mejorWPM;
+    el('s-c5').textContent=stats.combo5;
+    el('s-c10').textContent=stats.combo10;
+    el('s-c15').textContent=stats.combo15;
+    el('s-c20').textContent=stats.combo20;
+    el('s-c25').textContent=stats.combo25;
+    el('s-c30').textContent=stats.combo30;
+  }catch(e){}
+  el('statsModal').style.display='flex';
+}
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
 let auth=null,db=null,usuarioActual=null,cargandoNube=false;
 function iniciarFirebase(){try{if(typeof firebase==='undefined')return;firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{if(u){usuarioActual=u;el('btnLogin').textContent='✅ '+(u.displayName?u.displayName.split(' ')[0]:'YO');cargarDesdeNube()}else{usuarioActual=null;el('btnLogin').textContent='🔑 ENTRAR CON GOOGLE'}})}catch(e){}}
