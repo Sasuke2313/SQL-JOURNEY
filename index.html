@@ -43,12 +43,13 @@
 <div class="misionBox" id="misionBox"></div>
 <div class="diariaBox" id="diariaBox"></div>
 
-<div id="protegerBox" class="protegerBox">
-  <b>😱 FALLASTE CON RACHA <span id="rachaPerdida">0</span></b><br>
-  <button class="btn btnAmarillo" onclick="protegerRacha()">🛡️ PROTEGER RACHA - 150 XP</button>
-  <button class="btnRep" onclick="cerrarProteger()">💀 NI MODO, PERDERLA</button>
+<div id="redencionBox" style="display:none">
+  <b id="redencionPregunta"></b><br><br>
+  <input id="redencionInput" placeholder="Escribe el SQL...">
+  <button onclick="responderRedencion()">⚔️ INTENTAR</button>
+  <button onclick="cerrarRedencion()">RENDIRSE</button>
 </div>
-
+  
 <div class="esquema" id="esquemaBox">📂 <b>TU BASE DE DATOS</b><br>
 <span>players</span> (id, nickname, level, xp, created_at)<br>
 <span>warriors</span> (id, nickname, power, guild)<br>
