@@ -5,7 +5,33 @@ let rachaAntesDeFallar = 0;
 let yaProtegioEstaRacha = false;
 const PRECIOS_TEMA = { base: 0, matrix: 200, gameboy: 300 };
 function aplicarTema(){ document.body.setAttribute('data-tema', temaActual); let sel=document.getElementById('selectorTema'); if(sel) sel.value=temaActual; }
-function cambiarTema(nuevo){ if(!temasComprados.includes(nuevo)){ alert('🔒 Ese tema cuesta '+PRECIOS_TEMA[nuevo]+' XP. Dale al botón 🛒 para comprarlo.'); document.getElementById('selectorTema').value=temaActual; return; } temaActual=nuevo; localStorage.setItem('tema_sqljourney',temaActual); aplicarTema(); }
+let temaPendiente = null;
+function cambiarTema(nuevo){
+  if(!temasComprados.includes(nuevo)){
+    temaPendiente = nuevo;
+    alert('🔒 Ese tema cuesta '+PRECIOS_TEMA[nuevo]+' XP. Dale al botón 🛒 para comprarlo.');
+    // NO lo regresamos a BASE, lo dejamos seleccionado para que lo puedas comprar
+    return;
+  }
+  temaPendiente = null;
+  temaActual = nuevo;
+  localStorage.setItem('tema_sqljourney', temaActual);
+  aplicarTema();
+}
+function comprarTema(){
+  let sel = temaPendiente || document.getElementById('selectorTema').value;
+  if(temasComprados.includes(sel)) return alert('✅ Ya tienes ese tema, solo selecciónalo.');
+  let precio = PRECIOS_TEMA[sel];
+  if(xp < precio) return alert('😢 Te faltan XP. Tienes '+xp+' y cuesta '+precio);
+  xp -= precio;
+  temasComprados.push(sel);
+  localStorage.setItem('temas_sqljourney', JSON.stringify(temasComprados));
+  temaActual = sel;
+  temaPendiente = null;
+  localStorage.setItem('tema_sqljourney', temaActual);
+  aplicarTema(); guardar();
+  alert('🎉 Tema '+sel+' desbloqueado y aplicado!');
+}
 function comprarTema(){ let sel=document.getElementById('selectorTema').value; if(temasComprados.includes(sel)) return alert('✅ Ya tienes ese tema.'); let precio=PRECIOS_TEMA[sel]; if(xp<precio) return alert('😢 Te faltan XP. Tienes '+xp+' y cuesta '+precio); xp-=precio; temasComprados.push(sel); localStorage.setItem('temas_sqljourney',JSON.stringify(temasComprados)); temaActual=sel; localStorage.setItem('tema_sqljourney',temaActual); aplicarTema(); guardar(); alert('🎉 Tema '+sel+' desbloqueado!'); }
 function mostrarProteger(r){ rachaAntesDeFallar=r; document.getElementById('rachaPerdida').textContent=r; document.getElementById('protegerBox').style.display='block'; }
 function protegerRacha(){ if(xp<150) return alert('😢 Te faltan XP. Tienes '+xp+', necesitas 150'); if(yaProtegioEstaRacha) return alert('Ya usaste tu protección en esta racha.'); xp-=150; racha=rachaAntesDeFallar; yaProtegioEstaRacha=true; document.getElementById('protegerBox').style.display='none'; guardar(); alert('🛡️ RACHA PROTEGIDA! Sigues en '+racha); }
