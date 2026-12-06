@@ -52,14 +52,14 @@ var stats={comandosCompletos:0,examenesPrestigio:0,mejorRacha:0,combo5:0,combo10
 var tiempoInicio=null,wpmActual=0;
 function empezarWPM(){if(!tiempoInicio) tiempoInicio=Date.now();}
 function calcularWPM(texto){if(!tiempoInicio) return 0;var min=(Date.now()-tiempoInicio)/60000;if(min<=0) return 0;return Math.round((texto.length/5)/min);}
-// OVERRIDE ABRIR STATS - SI NO EXISTE EL MODAL, LO CREA
+// OVERRIDE ABRIR STATS - SI NO EXISTE LO CREA, SI YA EXISTE LO ABRE Y ACTUALIZA
 function abrirStats(){
-  if(!el('statsModal')){
-    let d = document.createElement('div');
-    d.id = 'statsModal';
-    d.className = 'modalStats';
-    d.style.display = 'flex';
-    d.innerHTML = '<div class="modalBox"><b>📊 TUS ESTADÍSTICAS</b><br><br>'
+  let m = el('statsModal');
+  if(!m){
+    m = document.createElement('div');
+    m.id = 'statsModal';
+    m.className = 'modalStats';
+    m.innerHTML = '<div class="modalBox"><b>📊 TUS ESTADÍSTICAS</b><br><br>'
       + '⭐ Comandos: <span id="s-comandos">0</span><br>'
       + '📝 Exámenes: <span id="s-examenes">0</span><br>'
       + '👑 Exámenes prestigio: <span id="s-prestigioEx">0</span><br>'
@@ -75,26 +75,34 @@ function abrirStats(){
       + 'Racha 25: <span id="s-c25">0</span><br>'
       + 'Racha 30: <span id="s-c30">0</span><br><br>'
       + '<button class="btn" onclick="cerrarStats()">CERRAR</button></div>';
-    d.onclick = function(e){ if(e.target===d) cerrarStats(); };
-    document.body.appendChild(d);
+    m.onclick = function(e){ if(e.target===m) cerrarStats(); };
+    document.body.appendChild(m);
   }
+
+  // ESTO ES LO QUE TE FALTABA: siempre actualiza y siempre abre, exista o no
   try{
-    el('s-comandos').textContent=stats.comandosCompletos;
-    el('s-examenes').textContent=examenesPasados;
-    el('s-prestigioEx').textContent=stats.examenesPrestigio;
-    el('s-misiones').textContent=misionesHechas.length+'/13';
-    el('s-diaria').textContent=stats.diariaHechas||0;
-    el('s-prestigio').textContent=prestigioActual();
-    el('s-mejorRacha').textContent=stats.mejorRacha;
-    el('s-wpm').textContent=stats.mejorWPM;
-    el('s-c5').textContent=stats.combo5;
-    el('s-c10').textContent=stats.combo10;
-    el('s-c15').textContent=stats.combo15;
-    el('s-c20').textContent=stats.combo20;
-    el('s-c25').textContent=stats.combo25;
-    el('s-c30').textContent=stats.combo30;
+    if(el('s-comandos')) el('s-comandos').textContent = stats.comandosCompletos || 0;
+    if(el('s-examenes')) el('s-examenes').textContent = examenesPasados || 0;
+    if(el('s-prestigioEx')) el('s-prestigioEx').textContent = stats.examenesPrestigio || 0;
+    if(el('s-misiones')) el('s-misiones').textContent = (stats.misionesCompletas || 0) + '/13';
+    if(el('s-diaria')) el('s-diaria').textContent = stats.diariaHechas || 0;
+    if(el('s-prestigio')) el('s-prestigio').textContent = prestigioActual ? prestigioActual() : 0;
+    if(el('s-mejorRacha')) el('s-mejorRacha').textContent = stats.mejorRacha || 0;
+    if(el('s-wpm')) el('s-wpm').textContent = stats.mejorWPM || 0;
+    if(el('s-c5')) el('s-c5').textContent = stats.combo5 || 0;
+    if(el('s-c10')) el('s-c10').textContent = stats.combo10 || 0;
+    if(el('s-c15')) el('s-c15').textContent = stats.combo15 || 0;
+    if(el('s-c20')) el('s-c20').textContent = stats.combo20 || 0;
+    if(el('s-c25')) el('s-c25').textContent = stats.combo25 || 0;
+    if(el('s-c30')) el('s-c30').textContent = stats.combo30 || 0;
   }catch(e){}
-  el('statsModal').style.display='flex';
+
+  m.style.display = 'flex';
+}
+
+function cerrarStats(){
+  let m = el('statsModal');
+  if(m) m.style.display = 'none';
 }
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
 let auth=null,db=null,usuarioActual=null,cargandoNube=false;
