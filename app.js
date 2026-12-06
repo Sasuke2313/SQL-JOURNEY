@@ -18,7 +18,7 @@ function aplicarTema(){
 function cambiarTema(nuevo){
   if(!temasComprados.includes(nuevo)){
     temaPendiente = nuevo;
-    alert('🔒 Ese tema cuesta ' + PRECIOS_TEMA[nuevo] + ' XP. Dale al botón 🛒 para comprarlo.');
+    ('🔒 Ese tema cuesta ' + PRECIOS_TEMA[nuevo] + ' XP. Dale al botón 🛒 para comprarlo.');
     return;
   }
   temaPendiente = null;
@@ -350,7 +350,7 @@ var diariaActiva = false, diariaPreguntas = [], diariaIdx = 0, diariaScore = 0, 
 
 function hoyStr(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 function diariaHechaHoy(){ return lsGet('diariaFecha_sqljourney', '') === hoyStr(); }
-function mostrarDiariaBox(){var db=el('diariaBox');db.style.display='block';if(diariaHechaHoy()){db.innerHTML='✅ MISIÓN DIARIA COMPLETADA HOY - Vuelve mañana por otra. Diaria hechas: '+(stats.diariaHechas||0);}else{db.innerHTML='🎯 MISIÓN DIARIA DISPONIBLE - Mini proyecto de 7 pasos con tus niveles guardados - 5/7 para pasar +50 XP';}}
+function mostrarDiariaBox(){var db=el('diariaBox');db.style.display='block';if(diariaHechaHoy()){db.innerHTML='✅ MISIÓN DIARIA COMPLETADA HOY - Vuelve mañana por otra. Diaria hechas: '+(stats.diariaHechas||0);}else{db.innerHTML='📅 MISIÓN DIARIA DISPONIBLE - Mini proyecto de 7 pasos con tus niveles guardados - 5/7 para pasar +50 XP';}}
 var MISIONES=[
 {id:'R1',tier:'RECLUTA',unlock:10,titulo:'RECLUTA 1 - Filtra a los pros',historia:'Un estudio indie te contrata: "Saca solo a los players pros."',q:'Saca todo de players donde level > 10. Tipea:',r:'SELECT * FROM players WHERE level > 10',usa:['WHERE']},
 {id:'R2',tier:'RECLUTA',unlock:10,titulo:'RECLUTA 2 - Busca por alias',historia:'El gremio te pide encontrar players que empiezan con N.',q:'Saca todo de players donde nickname LIKE N%. Tipea:',r:"SELECT * FROM players WHERE nickname LIKE 'N%'",usa:['LIKE']},
