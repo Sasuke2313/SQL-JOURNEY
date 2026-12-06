@@ -263,10 +263,139 @@ function construirDiaria(){
   }
   return pasos;
 }
-function iniciarDiaria(){if(examenActivo||misionActiva||diariaActiva) return alert('Termina lo que estas haciendo primero.');if(diariaHechaHoy()) return alert('✅ Ya hiciste tu misión diaria de hoy. Vuelve mañana por otra.');diariaActiva=true;diariaIdx=0;diariaScore=0;diariaPreguntas=construirDiaria();el('btnPista').disabled=true;el('btnPista').textContent='🚫 SIN PISTA EN DIARIA';alert('🎯 MISIÓN DIARIA - MINI PROYECTO\n\n7 pasos con solo tus niveles guardados: '+nivelesHechos.join(', ')+'\nNecesitas 5/7 para pasar +50 XP.\nEres el admin del torneo, arma la lista paso a paso.');siguienteDiaria();}
-function siguienteDiaria(){if(diariaIdx>=diariaTotal){terminarDiaria();return}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var cur=diariaPreguntas[diariaIdx];el('tema').textContent='🎯 MISIÓN DIARIA '+(diariaIdx+1)+'/7 - Score: '+diariaScore;el('contador').textContent='DIARIA - Paso '+(diariaIdx+1)+' / 7';el('barra').style.width=(diariaIdx/diariaTotal*100)+'%';el('esquemaBox').style.display='block';resp=cur.r;respReal=cur.r;modo='type';window._lastOpts=null;el('pregunta').innerHTML=cur.q;el('ayuda').textContent='';renderOpciones(false);}
-function checarDiaria(val){if(respondido) return;var ok=norm(val||'')===norm(respReal);respondido=true;if(ok){diariaScore++;el('msg').innerHTML='<span class="good">✅ CORRECTA - Llevas '+diariaScore+'/'+(diariaIdx+1)+'</span>';}else{el('msg').innerHTML='<span class="bad">❌ INCORRECTA - Correcta era:<br><code>'+respReal+'</code></span>';}el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE PASO ➜ (ENTER / TAP)';diariaIdx++;}
-function terminarDiaria(){diariaActiva=false;el('esquemaBox').style.display='none';var paso=diariaScore>=diariaNecesario;sonidoGamer(paso?'mario':'wah');el('tema').textContent='RESULTADO DIARIA';el('pregunta').innerHTML=paso?'🎉 ¡MISIÓN DIARIA COMPLETADA! 🎉<br>Score: '+diariaScore+'/7 - +50 XP':'😢 NO PASASTE LA DIARIA<br>Score: '+diariaScore+'/7 - Necesitabas 5/7';el('opciones').innerHTML='<div style="text-align:center;padding:14px;color:#fff">'+(paso?'¡Calentamiento listo! Ahora dale a tu nivel.':'Mañana tienes otra, no pierdes progreso.')+'</div>';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';el('btnPista').disabled=false;el('btnPista').textContent='💡 VER PISTA';el('contador').textContent='Diaria terminada';el('barra').style.width='100%';lsSet('diariaFecha_sqljourney',hoyStr());if(paso){xp+=50;stats.diariaHechas=(stats.diariaHechas||0)+1;alert('🎉 ¡MISIÓN DIARIA COMPLETADA! +50 XP');}else alert('😢 No pasaste la diaria de hoy. Mañana tienes otra.');guardar();actualizarBurbujaRacha();}
+// ===== RE-ROLL DIARIA - MAX 2, NO CUENTA EN CONTADOR =====
+let diariaEsReRoll = false;
+let diariaReRolls = parseInt(localStorage.getItem('diaria_rerolls') || '0');
+let diariaReRollFecha = localStorage.getItem('diaria_rerolls_fecha') || '';
+
+function resetReRollsSiEsNuevoDia(){
+  let hoy = hoyStr();
+  if(diariaReRollFecha !== hoy){
+    diariaReRolls = 0;
+    diariaReRollFecha = hoy;
+    localStorage.setItem('diaria_rerolls', '0');
+    localStorage.setItem('diaria_rerolls_fecha', hoy);
+  }
+}
+
+function hacerReRollDiaria(){
+  resetReRollsSiEsNuevoDia();
+  if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
+  if(diariaReRolls >= 2) return alert('❌ Ya usaste tus 2 re-rolls de hoy. Vuelve mañana.');
+  if(xp < 50) return alert('😢 Te faltan XP. Tienes ' + xp + ' y el re-roll cuesta 50 XP.');
+
+  xp -= 50;
+  diariaReRolls++;
+  localStorage.setItem('diaria_rerolls', String(diariaReRolls));
+  localStorage.setItem('diaria_rerolls_fecha', hoyStr());
+  guardar();
+
+  alert('🔄 Re-roll ' + diariaReRolls + '/2 usado. -50 XP. ¡Nueva diaria con preguntas nuevas!');
+  iniciarDiaria(true); // true = es re-roll
+}
+
+function iniciarDiaria(esReRoll){
+  resetReRollsSiEsNuevoDia();
+  if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
+
+  // Si ya hizo la gratis y NO es re-roll, no entra, le muestra el boton de re-roll
+  if(!esReRoll && diariaHechaHoy()){
+    el('diariaBox').style.display = 'block';
+    el('diariaBox').innerHTML = '📅 DIARIA COMPLETADA HOY<br>Re-rolls usados: ' + diariaReRolls + '/2<br><br>' +
+      (diariaReRolls < 2 
+        ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 50 XP (' + (2 - diariaReRolls) + ' restantes)</button>' 
+        : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');
+    return;
+  }
+
+  diariaEsReRoll = !!esReRoll;
+  diariaActiva = true;
+  diariaIdx = 0;
+  diariaScore = 0;
+  diariaPreguntas = construirDiaria();
+  el('btnPista').disabled = true;
+  el('btnPista').textContent = '🚫 SIN PISTA EN DIARIA';
+  alert('🎯 MISIÓN DIARIA' + (diariaEsReRoll ? ' - RE-ROLL ' + diariaReRolls + '/2' : ' - MINI PROYECTO') + '\n\n7 pasos con solo tus niveles guardados: ' + nivelesHechos.join(', ') + '\nNecesitas 5/7 para pasar +50 XP.\nEres el admin del torneo, arma la lista paso a paso.');
+  siguienteDiaria();
+}
+
+function siguienteDiaria(){
+  if(diariaIdx >= diariaTotal){ terminarDiaria(); return; }
+  respondido = false;
+  el('msg').textContent = '';
+  el('ayudaBox').style.display = 'none';
+  el('btnSiguiente').disabled = true;
+  el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒';
+  var cur = diariaPreguntas[diariaIdx];
+  el('tema').textContent = '🎯 MISIÓN DIARIA ' + (diariaIdx+1) + '/7 - Score: ' + diariaScore + (diariaEsReRoll ? ' - RE-ROLL' : '');
+  el('contador').textContent = 'DIARIA - Paso ' + (diariaIdx+1) + ' / 7';
+  el('barra').style.width = (diariaIdx / diariaTotal * 100) + '%';
+  el('esquemaBox').style.display = 'block';
+  resp = cur.r; respReal = cur.r; modo = 'type'; window._lastOpts = null;
+  el('pregunta').innerHTML = cur.q;
+  el('ayuda').textContent = '';
+  renderOpciones(false);
+}
+
+function checarDiaria(val){
+  if(respondido) return;
+  var ok = norm(val || '') === norm(respReal);
+  respondido = true;
+  if(ok){
+    diariaScore++;
+    el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + diariaScore + '/' + (diariaIdx+1) + '</span>';
+  } else {
+    el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>';
+  }
+  el('btnSiguiente').disabled = false;
+  el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';
+  diariaIdx++;
+}
+
+function terminarDiaria(){
+  diariaActiva = false;
+  el('esquemaBox').style.display = 'none';
+  var paso = diariaScore >= diariaNecesario;
+  sonidoGamer(paso ? 'mario' : 'wah');
+  el('tema').textContent = 'RESULTADO DIARIA';
+  el('pregunta').innerHTML = paso ? '🎉 ¡MISIÓN DIARIA COMPLETADA! 🎉<br>Score: ' + diariaScore + '/7 - +50 XP' : '😢 NO PASASTE LA DIARIA<br>Score: ' + diariaScore + '/7 - Necesitabas 5/7';
+  el('opciones').innerHTML = '<div style="text-align:center;padding:14px;color:#fff">' + (paso ? '¡Calentamiento listo! Ahora dale a tu nivel.' : 'Mañana tienes otra, no pierdes progreso.') + '</div>';
+  el('btnSiguiente').disabled = true;
+  el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒';
+  el('btnPista').disabled = false;
+  el('btnPista').textContent = '💡 VER PISTA';
+  el('contador').textContent = 'Diaria terminada';
+  el('barra').style.width = '100%';
+
+  // ✅ SOLO la gratis marca el día como hecho y cuenta en el contador
+  if(!diariaEsReRoll){
+    lsSet('diariaFecha_sqljourney', hoyStr());
+  }
+
+  if(paso){
+    xp += 50;
+    // ✅ SOLO la gratis suma al contador, el re-roll NO
+    if(!diariaEsReRoll){
+      stats.diariaHechas = (stats.diariaHechas || 0) + 1;
+    }
+    alert('🎉 ¡MISIÓN DIARIA COMPLETADA! +50 XP' + (diariaEsReRoll ? ' (Re-roll, no cuenta en tu contador de diarias)' : ''));
+  } else {
+    alert('😢 No pasaste la diaria de hoy. Mañana tienes otra.');
+  }
+
+  // Si terminó la gratis, le dejamos el botón de re-roll visible
+  if(!diariaEsReRoll){
+    el('diariaBox').style.display = 'block';
+    el('diariaBox').innerHTML = '📅 DIARIA COMPLETADA HOY<br>Re-rolls usados: ' + diariaReRolls + '/2<br><br>' +
+      (diariaReRolls < 2 
+        ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 50 XP (' + (2 - diariaReRolls) + ' restantes)</button>' 
+        : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');
+  }
+
+  diariaEsReRoll = false;
+  guardar();
+  actualizarBurbujaRacha();
+}
 function iniciarExamen(){if(examenActivo){siguienteExamen();return}if(diariaActiva) return alert('Termina tu misión diaria primero.');var deber=Math.floor(nivelesCompletados/3);var esPrest=(nivelesCompletados>0&&nivelesCompletados%5==0);var yaHecho=esPrest?(examenesPasados>deber):(examenesPasados>=deber);if(nivelesCompletados<3||yaHecho){alert(nivelesCompletados<3?'📝 Necesitas 3 niveles. Llevas '+nivelesCompletados+'/3.':'🔒 Ya hiciste el examen de este bloque. Completa hasta '+((examenesPasados+1)*3)+' niveles.');return}examenEsPrestigio=(nivelesCompletados%5==0);examenTotal=examenEsPrestigio?15:10;examenNecesario=examenEsPrestigio?11:7;examenActivo=true;examenIdx=0;examenScore=0;examenPreguntas=[];if(examenEsPrestigio){var pasos=construirPrestigioDinamico();for(var i=0;i<pasos.length;i++)examenPreguntas.push({n:'prestigio_dinamico',id:i});}else{var todos=Object.keys(NIV_TIT);var pool=todos.filter(t=>nivelesHechos.includes(t));if(!pool.length)pool=['intro','distinct','where'];for(var i=0;i<examenTotal;i++)examenPreguntas.push({n:pool[Math.floor(Math.random()*pool.length)],id:Math.floor(Math.random()*50)});}el('btnExamen').textContent='📝 EXAMEN EN CURSO';el('btnPista').disabled=true;el('btnPista').textContent='🚫 SIN PISTA EN EXAMEN';alert((examenEsPrestigio?'🔥 EXAMEN DE PRESTIGIO DINAMICO 🔥\n\nTu proyecto se armo solo con tus ultimos 5 niveles: '+nivelesHechos.slice(-5).map(function(n){return NIV_TIT[n]}).join(', ')+'\n\n':'📝 EXAMEN 📝\n\n')+examenTotal+' preguntas - Necesitas '+examenNecesario+'/'+examenTotal+' para pasar.');siguienteExamen()}
 function siguienteExamen(){if(examenIdx>=examenTotal){terminarExamen();return}respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('btnSiguiente').disabled=true;el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';var cur=examenPreguntas[examenIdx];el('tema').textContent=(examenEsPrestigio?'🔥 EXAMEN DE PRESTIGIO - PROYECTO ':'📝 EXAMEN ')+(examenIdx+1)+'/'+examenTotal+' - Score: '+examenScore;el('contador').textContent='EXAMEN - Pregunta '+(examenIdx+1)+' / '+examenTotal;el('barra').style.width=(examenIdx/examenTotal*100)+'%';el('esquemaBox').style.display=examenEsPrestigio?'block':'none';var g;if(cur.n=='prestigio_dinamico'){var paso=PRESTIGIO_DINAMICO[cur.id];g={q:paso.q,modo:'type',resp:paso.r,h:''};}else{g=gen(cur.n,cur.id);}resp=g.resp;respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent='';renderOpciones(true)}
 function checarExamen(val){if(respondido)return;var ok=modo=='type'?norm(val||'')===norm(respReal):val===respReal;respondido=true;if(ok){examenScore++;el('msg').innerHTML='<span class="good">✅ CORRECTA - Llevas '+examenScore+'/'+(examenIdx+1)+'</span>'}else{el('msg').innerHTML='<span class="bad">❌ INCORRECTA - Correcta era:<br><code>'+respReal+'</code></span>'}el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE PREGUNTA ➜ (ENTER / TAP)';examenIdx++}
