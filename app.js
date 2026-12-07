@@ -562,16 +562,24 @@ function getHechos(){
   return h.length ? h : ['intro','distinct','where'];
 }
 
-// Burbuja: antes eran 7 if/else repetidos, ahora es 1 busqueda en la tabla
+// 1 sola tabla, ordenada de MAYOR a MENOR. Si la pones al revés, siempre te da tier-1
+const TIERS = [
+  [30, 'tier-7'],
+  [20, 'tier-6'],
+  [15, 'tier-5'],
+  [10, 'tier-4'],
+  [7,  'tier-3'],
+  [3,  'tier-2'],
+  [0,  'tier-1']
+];
+
+// Burbuja: antes eran 7 if/else repetidos, ahora es 1 búsqueda en la tabla
 function actualizarBurbujaRacha(){
   dedupe('burbujaRacha');
-  var b = el('burbujaRacha'), n = el('numRacha');
+  const b = el('burbujaRacha'), n = el('numRacha');
   if(!b || !n) return;
   n.textContent = racha;
-  // Busca el primer tier que le quede a tu racha y lo pone, sin 7 if
-  var tier = 'tier-1';
-  for(var i = 0; i < TIERS.length; i++) if(racha >= TIERS[i][0]){ tier = TIERS[i][1]; break; }
-  b.className = tier;
+  b.className = (TIERS.find(([min]) => racha >= min) || TIERS.at(-1))[1];
 }
 
 function construirPrestigioDinamico(){
