@@ -670,9 +670,20 @@ function siguienteDiaria(){
   renderOpciones(false);
 }
 
-function checarDiaria(val){if(respondido) return;var ok = norm(val || '') === norm(respReal);respondido = true;if(ok){diariaScore++;el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + diariaScore + '/' + (diariaIdx+1) + '</span>';
-  } else {el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>';}el('btnSiguiente').disabled = false;el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';diariaIdx++;}
-  el('btnSiguiente').disabled = false;el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';diariaIdx++;}
+function checarDiaria(val){
+  if(respondido) return;
+  var ok = norm(val || '') === norm(respReal);
+  respondido = true;
+  if(ok){
+    diariaScore++;
+    el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + diariaScore + '/' + (diariaIdx+1) + '</span>';
+  } else {
+    el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>';
+  }
+  el('btnSiguiente').disabled = false;
+  el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';
+  diariaIdx++;
+}
 
 function terminarDiaria(){
   diariaActiva = false;
