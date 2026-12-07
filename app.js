@@ -1208,5 +1208,30 @@ mostrarPasoMision = function(){ _origMostrarPaso(); cablearBotonSiguiente(); el(
 var _origChecarMision = checarMision;
 checarMision = function(v){ _origChecarMision(v); cablearBotonSiguiente(); el('btnSiguiente').disabled = false; el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜'; };
 cablearBotonSiguiente();
-
+// ===== FIX TAP CELULAR - PEGALO AL FINAL =====
+function fixTapCelular(){
+  var botones = [el('btnSiguiente')].concat(Array.from(document.querySelectorAll('#opciones .btn')));
+  botones.forEach(function(b){
+    if(!b || b.dataset.tapFix) return;
+    b.dataset.tapFix = "1";
+    b.style.touchAction = "manipulation";
+    b.style.pointerEvents = "auto";
+    function hacerTap(e){
+      if(e) e.preventDefault();
+      intentarSiguiente();
+    }
+    b.addEventListener('touchend', hacerTap, {passive:false});
+    b.addEventListener('click', function(e){
+      // si ya lo hizo el touch, no lo dupliques
+      if(b.dataset.yaTap === "1"){ b.dataset.yaTap = "0"; return; }
+      hacerTap(e);
+    });
+    b.addEventListener('touchstart', function(){ b.dataset.yaTap = "1"; });
+  });
+  // que la burbuja de racha no te tape el boton
+  var burb = el('burbujaRacha');
+  if(burb) burb.style.pointerEvents = "auto";
+}
+setInterval(fixTapCelular, 500);
+fixTapCelular();
 
