@@ -70,6 +70,8 @@
 <button class="btnPista" id="btnPista" onclick="mostrarPista()">💡 VER PISTA</button>
 <div id="ayudaBox" class="ayudaBox"><div class="formula nocopy" id="ayuda"></div></div>
 <div id="opciones"></div><div id="msg"></div>
+<!-- CORREGIDO: ESTE BOTON FALTABA Y POR ESO SE QUEDABA EN CARGANDO -->
+<button type="button" class="btn" id="btnSiguiente" onclick="intentarSiguiente()" disabled>SIGUIENTE ➜ 🔒</button>
 <button class="btnExamen" id="btnExamen" onclick="iniciarExamen()">📝 INICIAR EXAMEN</button>
 <button class="btnMision" id="btnMisiones" onclick="abrirMisiones()">🎯 MISIONES</button>
 <button class="btnDiaria" id="btnDiaria" onclick="iniciarDiaria()">📅 MISIÓN DIARIA</button>
@@ -124,7 +126,7 @@
   </div>
 </div>
 
-<div id="burbujaRacha" class="tier-0" onclick="abrirStats()"><span id="numRacha">0</span><small>RACHA</small></div>
+<div id="burbujaRacha" class="tier-1" onclick="abrirStats()"><span id="numRacha">0</span><small>RACHA</small></div>
 
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
