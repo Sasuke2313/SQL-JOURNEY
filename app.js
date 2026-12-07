@@ -818,6 +818,17 @@ function terminarExamen(){
   el('barra').style.width = '100%';
   if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp += examenEsPrestigio ? 200 : 100;alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP');} else {
     alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '.');}guardar(); actualizarBurbujaRacha();}
+// ===== PARCHE 2 - FALTABA norm() =====
+function norm(s){
+  if(!s) return '';
+  return String(s)
+    .toLowerCase()
+    .replace(/;/g, '')
+    .replace(/['"]/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([(),=<>!]+)\s*/g, '$1')
+    .trim();
+}
 // ===== PARCHE - ESTO ERA LO QUE FALTABA, SE HABÍA BORRADO =====
 var ORDEN_NIVELES = Object.keys(NIV_TIT);
 
