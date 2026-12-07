@@ -1,4 +1,3 @@
-// ===== TEMAS + REDENCIÓN + NIVEL GUARDADO - CORREGIDO =====
 let temaActual = localStorage.getItem('tema_sqljourney') || 'base';
 let temasComprados = JSON.parse(localStorage.getItem('temas_sqljourney') || '["base"]');
 let temaPendiente = null;
@@ -498,13 +497,47 @@ function mostrarPasoMision(){
 }
 
 function iniciarMision(i){var m=MISIONES[i];if(nivelesCompletados<m.unlock) return alert('🔒 Necesitas Nivel '+m.unlock+'. Llevas '+nivelesCompletados+'.');misionActiva=true; misionIdx=i; misionActual=m;misionPaso=0; misionScore=0; respondido=false;mostrarPasoMision();}
-function checarMision(val){if(respondido) return;var ok=norm(val||'')===norm(respReal);respondido=true;if(ok){misionScore++;el('msg').innerHTML='<span class="good">✅ PASO '+(misionPaso+1)+'/20 BIEN! Aciertos: '+misionScore+'/20</span>';
-    sonidoGamer('mario');}else{el('msg').innerHTML='<span class="bad">❌ NO JALO en paso '+(misionPaso+1)+' - Correcta era:<br><code>'+respReal+'</code></span>';sonidoGamer('mal');}
-  el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE PASO ➜';}
+function checarMision(val){
+  if(respondido) return;
+  var ok = norm(val || '') === norm(respReal);
+  respondido = true;
+  if(ok){
+    misionScore++;
+    el('msg').innerHTML = '<span class="good">✅ PASO ' + (misionPaso+1) + '/20 BIEN! Aciertos: ' + misionScore + '/20</span>';
+    sonidoGamer('mario');
+  } else {
+    el('msg').innerHTML = '<span class="bad">❌ NO JALO en paso ' + (misionPaso+1) + ' - Correcta era:<br><code>' + respReal + '</code></span>';
+    sonidoGamer('mal');
+  }
+  el('btnSiguiente').disabled = false;
+  el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜';
+}
 
-function siguientePasoMision(){if(!misionActiva) return;misionPaso++;respondido=false;if(misionPaso >= 20){ misionActiva=false;var m=MISIONES[misionIdx];if(misionScore >= 15){xp+=30; racha++;if(!misionesHechas.includes(m.id)) misionesHechas.push(m.id);
-      el('msg').innerHTML='<span class="good">✅ MISION COMPLETADA! '+misionScore+'/20 - +30 XP - '+m.titulo+'</span>';sonidoGamer('mario');}else{racha=0;
-      el('msg').innerHTML='<span class="bad">❌ MISION NO PASADA - Sacaste '+misionScore+'/20, necesitas 15/20. Intenta de nuevo.</span>';sonidoGamer('mal');}el('btnSiguiente').disabled=false;el('btnSiguiente').textContent='SIGUIENTE MISION ➜';guardar();return;}mostrarPasoMision();}
+function siguientePasoMision(){
+  if(!misionActiva) return;
+  misionPaso++;
+  respondido = false;
+  if(misionPaso >= 20){
+    misionActiva = false;
+    var m = MISIONES[misionIdx];
+    if(misionScore >= 15){
+      xp += 30;
+      racha++;
+      if(!misionesHechas.includes(m.id)) misionesHechas.push(m.id);
+      el('msg').innerHTML = '<span class="good">✅ MISION COMPLETADA! ' + misionScore + '/20 - +30 XP - ' + m.titulo + '</span>';
+      sonidoGamer('mario');
+    } else {
+      racha = 0;
+      el('msg').innerHTML = '<span class="bad">❌ MISION NO PASADA - Sacaste ' + misionScore + '/20, necesitas 15/20. Intenta de nuevo.</span>';
+      sonidoGamer('mal');
+    }
+    el('btnSiguiente').disabled = false;
+    el('btnSiguiente').textContent = 'SIGUIENTE MISION ➜';
+    guardar();
+    return;
+  }
+  mostrarPasoMision();
+}
 
 // 1 sola funcion para borrar duplicados, la usas en stats y en burbuja
 function dedupe(id){
@@ -528,11 +561,32 @@ function actualizarBurbujaRacha(){
   b.className = tier;
 }
 
-function construirPrestigioDinamico(){var bloque = getHechos().slice(-5), pasos = [];bloque.forEach(function(nivel){(PASOS_POR_NIVEL[nivel] || []).slice(0,3).forEach(function(p){pasos.push({ q: '[' + NIV_TIT[nivel] + '] ' + p.q, r: p.r });});});
-  for(var i = 0; pasos.length < 15 && pasos.length; i++)pasos.push({ q: 'REPASO - ' + pasos[i % pasos.length].q, r: pasos[i % pasos.length].r });PRESTIGIO_DINAMICO = pasos.slice(0,15).map(function(p, idx){p.q = 'PASO ' + (idx+1) + '/15 - ' + p.q; return p;}); return PRESTIGIO_DINAMICO;}
+function construirPrestigioDinamico(){
+  var bloque = getHechos().slice(-5), pasos = [];
+  bloque.forEach(function(nivel){
+    (PASOS_POR_NIVEL[nivel] || []).slice(0,3).forEach(function(p){
+      pasos.push({ q: '[' + NIV_TIT[nivel] + '] ' + p.q, r: p.r });
+    });
+  });
+  for(var i = 0; pasos.length < 15 && pasos.length; i++)
+    pasos.push({ q: 'REPASO - ' + pasos[i % pasos.length].q, r: pasos[i % pasos.length].r });
+  PRESTIGIO_DINAMICO = pasos.slice(0,15).map(function(p, idx){
+    p.q = 'PASO ' + (idx+1) + '/15 - ' + p.q; return p;
+  });
+  return PRESTIGIO_DINAMICO;
+}
 
-function construirDiaria(){var hechos = getHechos(), d = new Date();var seed = d.getDate() + d.getMonth()*31 + d.getFullYear()*372, pasos = [];
-  for(var i = 0; i < 7; i++){var nivel = hechos[i % hechos.length];var arr = PASOS_POR_NIVEL[nivel] || PASOS_POR_NIVEL['intro'];var p = arr[(seed + i) % arr.length];pasos.push({ q: (i == 6 ? 'PASO 7/7 - MINI JEFE 🔥 - ' : 'PASO ' + (i+1) + '/7 - [' + NIV_TIT[nivel] + '] ') + p.q, r: p.r, nivel: nivel });}return pasos;}
+function construirDiaria(){
+  var hechos = getHechos(), d = new Date();
+  var seed = d.getDate() + d.getMonth()*31 + d.getFullYear()*372, pasos = [];
+  for(var i = 0; i < 7; i++){
+    var nivel = hechos[i % hechos.length];
+    var arr = PASOS_POR_NIVEL[nivel] || PASOS_POR_NIVEL['intro'];
+    var p = arr[(seed + i) % arr.length];
+    pasos.push({ q: (i == 6 ? 'PASO 7/7 - MINI JEFE 🔥 - ' : 'PASO ' + (i+1) + '/7 - [' + NIV_TIT[nivel] + '] ') + p.q, r: p.r, nivel: nivel });
+  }
+  return pasos;
+}
 // ===== RE-ROLL DIARIA - MAX 2, NO CUENTA EN CONTADOR =====
 let diariaEsReRoll = false;
 let diariaReRolls = parseInt(localStorage.getItem('diaria_rerolls') || '0');
@@ -552,13 +606,27 @@ function hacerReRollDiaria(){
   resetReRollsSiEsNuevoDia();
   if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
   if(diariaReRolls >= 2) return alert('❌ Ya usaste tus 2 re-rolls de hoy. Vuelve mañana.');
-  if(xp < 50) return alert('😢 Te faltan XP. Tienes ' + xp + ' y el re-roll cuesta 50 XP.');xp -= 50;
-  diariaReRolls++;localStorage.setItem('diaria_rerolls', String(diariaReRolls));localStorage.setItem('diaria_rerolls_fecha', hoyStr());guardar();alert('🔄 Re-roll ' + diariaReRolls + '/2 usado. -50 XP. ¡Nueva diaria con preguntas nuevas!');iniciarDiaria(true); 
-function iniciarDiaria(esReRoll){resetReRollsSiEsNuevoDia();if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
+  if(xp < 50) return alert('😢 Te faltan XP. Tienes ' + xp + ' y el re-roll cuesta 50 XP.');
+  xp -= 50;
+  diariaReRolls++;
+  localStorage.setItem('diaria_rerolls', String(diariaReRolls));
+  localStorage.setItem('diaria_rerolls_fecha', hoyStr());
+  guardar();
+  alert('🔄 Re-roll ' + diariaReRolls + '/2 usado. -50 XP. ¡Nueva diaria con preguntas nuevas!');
+  iniciarDiaria(true);
+} // ✅ ESTA LLAVE TE FALTABA - era la del cargando
+
+function iniciarDiaria(esReRoll){
+  resetReRollsSiEsNuevoDia();
+  if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
 
   // Si ya hizo la gratis y NO es re-roll, no entra, le muestra el boton de re-roll
-  if(!esReRoll && diariaHechaHoy()){el('diariaBox').style.display = 'block';el('diariaBox').innerHTML = '📅 DIARIA COMPLETADA HOY<br>Re-rolls usados: ' + diariaReRolls + '/2<br><br>' +
-      (diariaReRolls < 2 ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 50 XP (' + (2 - diariaReRolls) + ' restantes)</button>' : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');return;}
+  if(!esReRoll && diariaHechaHoy()){
+    el('diariaBox').style.display = 'block';
+    el('diariaBox').innerHTML = '📅 DIARIA COMPLETADA HOY<br>Re-rolls usados: ' + diariaReRolls + '/2<br><br>' +
+      (diariaReRolls < 2 ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 50 XP (' + (2 - diariaReRolls) + ' restantes)</button>' : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');
+    return;
+  }
 
   diariaEsReRoll = !!esReRoll;
   diariaActiva = true;
@@ -568,7 +636,8 @@ function iniciarDiaria(esReRoll){resetReRollsSiEsNuevoDia();if(examenActivo || m
   el('btnPista').disabled = true;
   el('btnPista').textContent = '🚫 SIN PISTA EN DIARIA';
   alert('🎯 MISIÓN DIARIA' + (diariaEsReRoll ? ' - RE-ROLL ' + diariaReRolls + '/2' : ' - MINI PROYECTO') + '\n\n7 pasos con solo tus niveles guardados: ' + nivelesHechos.join(', ') + '\nNecesitas 5/7 para pasar +50 XP.\nEres el admin del torneo, arma la lista paso a paso.');
-  siguienteDiaria();}
+  siguienteDiaria();
+}
 
 function siguienteDiaria(){
   if(diariaIdx >= diariaTotal){ terminarDiaria(); return; }
@@ -588,20 +657,9 @@ function siguienteDiaria(){
   renderOpciones(false);
 }
 
-function checarDiaria(val){
-  if(respondido) return;
-  var ok = norm(val || '') === norm(respReal);
-  respondido = true;
-  if(ok){
-    diariaScore++;
-    el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + diariaScore + '/' + (diariaIdx+1) + '</span>';
-  } else {
-    el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>';
-  }
-  el('btnSiguiente').disabled = false;
-  el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';
-  diariaIdx++;
-}
+function checarDiaria(val){if(respondido) return;var ok = norm(val || '') === norm(respReal);respondido = true;if(ok){diariaScore++;el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + diariaScore + '/' + (diariaIdx+1) + '</span>';
+  } else {el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>';}el('btnSiguiente').disabled = false;el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';diariaIdx++;}
+  el('btnSiguiente').disabled = false;el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';diariaIdx++;}
 
 function terminarDiaria(){
   diariaActiva = false;
