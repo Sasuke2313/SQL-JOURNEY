@@ -4,11 +4,24 @@ let temaPendiente = null;
 let nivelActual = localStorage.getItem('nivel_sqljourney') || 'intro';
 let nivel = nivelActual;
 const PRECIOS_TEMA = { base:0, matrix:200, gameboy:300, fontanero:400, erizo:500, castillo:600, comepuntos:700, invasor:800, burbuja:900, bloques:1000, leyenda:1100, cazador:1200 };
-function aplicarTema(){document.body.setAttribute('data-tema', temaActual);let sel = document.getElementById('selectorTema');if(sel) sel.value = temaActual;}
-function cambiarTema(nuevo){if(!temasComprados.includes(nuevo)){temaPendiente = nuevo;('🔒 Ese tema cuesta ' + PRECIOS_TEMA[nuevo] + ' XP. Dale al botón 🛒 para comprarlo.');return;}temaPendiente = null;temaActual = nuevo;localStorage.setItem('tema_sqljourney', temaActual);aplicarTema();}
-function comprarTema(){let sel = temaPendiente || document.getElementById('selectorTema').value;if(temasComprados.includes(sel)) return alert('✅ Ya tienes ese tema, solo selecciónalo.');let precio = PRECIOS_TEMA[sel];
-  if(xp < precio) return alert('😢 Te faltan XP. Tienes ' + xp + ' y cuesta ' + precio);xp -= precio;temasComprados.push(sel);localStorage.setItem('temas_sqljourney', JSON.stringify(temasComprados));temaActual = sel;
-  temaPendiente = null;localStorage.setItem('tema_sqljourney', temaActual);aplicarTema(); guardar();alert('🎉 Tema ' + sel + ' desbloqueado y aplicado!');}
+function aplicarTema(){document.body.setAttribute('data-tema', temaActual);let sel = document.getElementById('selectorTema');
+  if(sel) sel.value = temaActual;}
+function cambiarTema(nuevo){if(!temasComprados.includes(nuevo)){temaPendiente = nuevo;alert('🔒 Ese tema cuesta ' + PRECIOS_TEMA[nuevo] + ' XP. Dale al botón 🛒 para comprarlo.');return;}temaPendiente = null;temaActual = nuevo;localStorage.setItem('tema_sqljourney', temaActual);aplicarTema();} 
+function comprarTema(){
+  let sel = temaPendiente || document.getElementById('selectorTema').value;
+  if(temasComprados.includes(sel)) return alert('✅ Ya tienes ese tema, solo selecciónalo.');
+  let precio = PRECIOS_TEMA[sel];
+  if(xp < precio) return alert('😢 Te faltan XP. Tienes ' + xp + ' y cuesta ' + precio);
+  xp -= precio;
+  temasComprados.push(sel);
+  localStorage.setItem('temas_sqljourney', JSON.stringify(temasComprados));
+  temaActual = sel;
+  temaPendiente = null;
+  localStorage.setItem('tema_sqljourney', temaActual);
+  aplicarTema();
+  guardar();
+  alert('🎉 Tema ' + sel + ' desbloqueado y aplicado!');
+} 
 // ===== REDENCIÓN =====
 var redencion = { activa:false, usada:false, antes:0, pregunta:null };
 function normalizarSQL(s){ return (s||'').toLowerCase().replace(/\s+/g,' ').replace(/;\s*$/,'').trim(); }
