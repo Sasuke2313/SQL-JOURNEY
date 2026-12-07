@@ -818,7 +818,39 @@ function terminarExamen(){
   el('barra').style.width = '100%';
   if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp += examenEsPrestigio ? 200 : 100;alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP');} else {
     alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '.');}guardar(); actualizarBurbujaRacha();}
+// ===== PARCHE - ESTO ERA LO QUE FALTABA, SE HABÍA BORRADO =====
+var ORDEN_NIVELES = Object.keys(NIV_TIT);
 
+var PASOS_POR_NIVEL = {
+  intro: [{q:'Muestra toda la tabla <b>usuarios</b>', r:'SELECT * FROM usuarios', h:'SELECT * FROM tabla'}],
+  distinct: [{q:'Muestra los <b>países distintos</b> de usuarios', r:'SELECT DISTINCT pais FROM usuarios', h:'SELECT DISTINCT columna'}],
+  where: [{q:'Muestra los usuarios donde <b>edad > 18</b>', r:'SELECT * FROM usuarios WHERE edad > 18', h:'Usa WHERE'}],
+  combo: [{q:'Muestra usuarios donde <b>edad > 18 AND pais = Mexico</b>', r:"SELECT * FROM usuarios WHERE edad > 18 AND pais = 'Mexico'", h:'Usa AND'}],
+  paren: [{q:'Muestra usuarios donde <b>(edad > 18 OR edad < 10) AND pais = Mexico</b>', r:"SELECT * FROM usuarios WHERE (edad > 18 OR edad < 10) AND pais = 'Mexico'", h:'Usa paréntesis'}],
+  order: [{q:'Muestra usuarios <b>ordenados por edad DESC</b>', r:'SELECT * FROM usuarios ORDER BY edad DESC', h:'Usa ORDER BY'}],
+  limit: [{q:'Muestra solo los <b>primeros 5</b> usuarios', r:'SELECT * FROM usuarios LIMIT 5', h:'Usa LIMIT'}],
+  like: [{q:"Muestra usuarios donde <b>nombre empieza con A</b>", r:"SELECT * FROM usuarios WHERE nombre LIKE 'A%'", h:'Usa LIKE'}],
+  group: [{q:'Cuenta usuarios <b>por pais</b>', r:'SELECT pais, COUNT(*) FROM usuarios GROUP BY pais', h:'Usa GROUP BY'}],
+  having: [{q:'Muestra paises con <b>más de 10 usuarios</b>', r:'SELECT pais, COUNT(*) FROM usuarios GROUP BY pais HAVING COUNT(*) > 10', h:'Usa HAVING'}],
+  join: [{q:'Muestra nombre de usuario y su <b>pedido con JOIN</b>', r:'SELECT usuarios.nombre, pedidos.id FROM usuarios JOIN pedidos ON usuarios.id = pedidos.usuario_id', h:'Usa JOIN ON'}],
+  subquery: [{q:'Muestra usuarios con <b>edad mayor al promedio</b>', r:'SELECT * FROM usuarios WHERE edad > (SELECT AVG(edad) FROM usuarios)', h:'Usa subquery'}]
+};
+
+// GENERADOR DE PREGUNTAS - EL QUE FALTABA
+function gen(nn, id){
+  var arr = PASOS_POR_NIVEL[nn] || PASOS_POR_NIVEL['intro'];
+  var idx = 0;
+  if(typeof forzado === 'number' && forzado >= 0){
+    idx = forzado % arr.length;
+    forzado = null;
+  } else if(typeof id === 'number' && id >= 0){
+    idx = id % arr.length;
+  } else {
+    idx = Math.floor(Math.random() * arr.length);
+  }
+  var p = arr[idx];
+  return { q: p.q, h: p.h || '', resp: p.r, modo: 'type', opts: null };
+}
 function renderOpciones(esExamen){
   const box = el('opciones');
   box.innerHTML = '';
