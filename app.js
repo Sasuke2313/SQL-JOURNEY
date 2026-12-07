@@ -826,30 +826,42 @@ function renderOpciones(esExamen){var box = el('opciones'); box.innerHTML = '';i
     inp.oninput = () => empezarWPM();box.appendChild(inp);var btn = document.createElement('button');btn.className = 'btn';btn.style.background = esExamen ? '#ff2e88' : (diariaActiva ? '#ffe600' : '#00e5ff');btn.style.color = '#000';
     btn.textContent = esExamen ? '▶ RESPONDER EXAMEN' : (diariaActiva ? '▶ RESPONDER DIARIA' : '▶ EJECUTAR QUERY');btn.onclick = () => esExamen ? checarExamen(inp.value) : (diariaActiva ? checarDiaria(inp.value) : (misionActiva ? checarMision(inp.value) : checar(inp.value)));
     box.appendChild(btn);setTimeout(() => { try{ inp.focus(); }catch(e){} }, 100);}}
+// Saca el número de un id: "nivel-3" -> 3, {id:5} -> 5
+function sacarId(x){
+  if(typeof x === 'number') return x;
+  if(x && typeof x === 'object') return x.id ?? x.ID ?? 0;
+  return parseInt(String(x || '').replace(/\D/g, ''), 10) || 0;
+}
+
 function siguiente(){
-  if(examenActivo){ siguienteExamen(); return; }
-  if(diariaActiva){ siguienteDiaria(); return; }
-  // ✅ CORREGIDO MISIONES 20 PASOS - ya no cierra, avanza al siguiente paso
-  if(misionActiva){ siguientePasoMision(); return; }
+  if(examenActivo) return siguienteExamen();
+  if(diariaActiva) return siguienteDiaria();
+  if(misionActiva) return siguientePasoMision();
+
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
-  el('btnPista').disabled = false;
-  el('btnPista').textContent = '💡 VER PISTA';
-  el('btnSiguiente').disabled = true;
-  el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒';
   el('esquemaBox').style.display = 'none';
-  var cur = nivelActual, nn = cur;
-  if(cur == 'maestro'){
-    var arr = Object.keys(NIV_TIT);
-    nn = arr[Math.floor(Math.random() * arr.length)];
-    el('tema').textContent = '👑 MAESTRO - ' + NIV_TIT[nn];
-  } else {
-    el('tema').textContent = NIV_TIT[cur];
-  }
-  idActual = sacarId(cur);
-  var g = gen(nn, idActual);
-  resp = g.resp; respReal = g.resp; modo = g.modo; window._lastOpts = g.opts || null;
+
+  const btnPista = el('btnPista'), btnSig = el('btnSiguiente');
+  btnPista.disabled = false;
+  btnPista.textContent = '💡 VER PISTA';
+  btnSig.disabled = true;
+  btnSig.textContent = 'SIGUIENTE ➜ 🔒';
+
+  // ✅ MISIONES 20 PASOS - ya no cierra, avanza
+  const cur = nivelActual;
+  const nn = cur === 'maestro'
+    ? Object.keys(NIV_TIT)[Math.floor(Math.random() * Object.keys(NIV_TIT).length)]
+    : cur;
+
+  el('tema').textContent = cur === 'maestro' ? '👑 MAESTRO - ' + NIV_TIT[nn] : NIV_TIT[cur];
+
+  idActual = sacarId(nn); // CORREGIDO: era sacarId(cur) y en maestro daba 0
+  const g = gen(nn, idActual);
+  resp = respReal = g.resp;
+  modo = g.modo;
+  window._lastOpts = g.opts || null;
   el('pregunta').innerHTML = g.q;
   el('ayuda').textContent = g.h || '';
   renderOpciones(false);
@@ -887,10 +899,42 @@ function intentarSiguiente(){
 
 document.addEventListener('keydown', e => {
   if(e.key !== 'Enter') return;
-  // ✅ CORREGIDO ENTER + REDENCION - si la redencion esta activa, este ENTER no hace nada, la redencion tiene su propio input
-  if(redencion.activa) return;if(!respondido && modo === 'type'){var inp = document.getElementById('inpResp');if(inp){e.preventDefault();if(examenActivo) checarExamen(inp.value);else if(diariaActiva) checarDiaria(inp.value);else if(misionActiva) checarMision(inp.value);else checar(inp.value);}} else if(respondido){e.preventDefault();intentarSiguiente();}});
-function repetirEjercicio(){if(examenActivo || misionActiva || diariaActiva) return alert('🚫 En examen / mision / diaria no puedes repetir.');forzado = idActual; siguiente();}
-function cambiarNivel(){if(examenActivo || misionActiva || diariaActiva) return alert('🚫 Termina lo que estas haciendo primero.');nivelActual = el('nivel').value;nivel = nivelActual;lsSet('nivel_sqljourney', nivelActual);guardar(); siguiente();}
-function resetear(){  try{ localStorage.removeItem('mazoSQLJourney_' + nivelActual); }catch(e){} siguiente();}
-if(el('nivel')) el('nivel').value = nivelActual; // ✅ ESTA LÍNEA FALTABA - por eso veías Nivel 10 abajo pero Nivel 1 arriba
-aplicarTema();guardar();actualizarBurbujaRacha();siguiente();iniciarFirebase();
+  // ✅ ENTER + REDENCIÓN - si la redención está activa, este ENTER no hace nada
+  if(redencion?.activa) return;
+
+  if(!respondido && modo === 'type'){
+    const inp = document.getElementById('inpResp');
+    if(!inp) return;
+    e.preventDefault();
+    if(examenActivo) checarExamen(inp.value);
+    else if(diariaActiva) checarDiaria(inp.value);
+    else if(misionActiva) checarMision(inp.value);
+    else checar(inp.value);
+  } else if(respondido){
+    e.preventDefault();
+    intentarSiguiente();
+  }
+});
+
+function repetirEjercicio(){
+  if(examenActivo || misionActiva || diariaActiva)
+    return alert('🚫 En examen / misión / diaria no puedes repetir.');
+  forzado = idActual;
+  siguiente();
+}
+
+function cambiarNivel(){
+  if(examenActivo || misionActiva || diariaActiva)
+    return alert('🚫 Termina lo que estás haciendo primero.');
+  nivelActual = nivel = el('nivel').value;
+  lsSet('nivel_sqljourney', nivelActual);
+  guardar();
+  siguiente();
+}
+
+function resetear(){
+  try{ localStorage.removeItem('mazoSQLJourney_' + nivelActual); }catch(e){}
+  siguiente();
+}
+if(el('nivel')) el('nivel').value = nivelActual;
+aplicarTema();guardar();actualizarBurbujaRacha();siguiente();iniciarFirebase();;
