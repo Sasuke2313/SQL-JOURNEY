@@ -1190,6 +1190,23 @@ guardar();
 actualizarBurbujaRacha();
 siguiente();
 iniciarFirebase();
-
+// ===== PARCHE BOTON SIGUIENTE - PEGALO AL FINAL =====
+function cablearBotonSiguiente(){
+  var b = el('btnSiguiente');
+  if(!b) return;
+  b.disabled = false;
+  b.onclick = function(e){
+    if(e) e.preventDefault();
+    intentarSiguiente();
+  };
+  // por si tu HTML lo tiene como type=submit y te recarga la pagina
+  b.type = 'button';
+}
+// Cablealo cada vez que cambia de paso
+var _origMostrarPaso = mostrarPasoMision;
+mostrarPasoMision = function(){ _origMostrarPaso(); cablearBotonSiguiente(); el('btnSiguiente').disabled = true; el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒'; };
+var _origChecarMision = checarMision;
+checarMision = function(v){ _origChecarMision(v); cablearBotonSiguiente(); el('btnSiguiente').disabled = false; el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜'; };
+cablearBotonSiguiente();
 
 
