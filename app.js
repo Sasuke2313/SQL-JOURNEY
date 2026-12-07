@@ -672,14 +672,12 @@ function siguienteDiaria(){
 
 function checarDiaria(val){
   if(respondido) return;
-  var ok = norm(val || '') === norm(respReal);
+  const ok = norm(val || '') === norm(respReal);
   respondido = true;
-  if(ok){
-    diariaScore++;
-    el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + diariaScore + '/' + (diariaIdx+1) + '</span>';
-  } else {
-    el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>';
-  }
+  if(ok) diariaScore++;
+  el('msg').innerHTML = ok
+    ? `<span class="good">✅ CORRECTA - Llevas ${diariaScore}/${diariaIdx+1}</span>`
+    : `<span class="bad">❌ INCORRECTA - Correcta era:<br><code>${respReal}</code></span>`;
   el('btnSiguiente').disabled = false;
   el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜ (ENTER / TAP)';
   diariaIdx++;
