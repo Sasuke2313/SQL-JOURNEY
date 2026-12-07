@@ -819,14 +819,67 @@ function terminarExamen(){
   if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp += examenEsPrestigio ? 200 : 100;alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP');} else {
     alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '.');}guardar(); actualizarBurbujaRacha();}
 
-function renderOpciones(esExamen){var box = el('opciones'); box.innerHTML = '';if(modo == 'mc'){var opcionesMostrar = window._lastOpts || [respReal];opcionesMostrar.forEach(o => {var b = document.createElement('button');b.className = 'opt'; b.textContent = o;b.onclick = () => esExamen ? checarExamen(o) : (diariaActiva ? checarDiaria(o) : (misionActiva ? checarMision(o) : checar(o)));box.appendChild(b);});} else {
-  var inp = document.createElement('input');inp.className = 'inputResp'; inp.id = 'inpResp';inp.placeholder = esExamen ? 'Examen - Sin pista - Escribe tu SQL...' : (diariaActiva ? 'Diaria - Sin pista - Escribe tu SQL...' : 'Escribe tu SQL aqui - NO SE PUEDE PEGAR, TIPEA...');
-    inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.autocorrect = 'off'; inp.spellcheck = false;inp.onpaste = () => false;inp.onkeydown = e => {if(e.key === 'Enter'){e.preventDefault();
-    esExamen ? (respondido ? intentarSiguiente() : checarExamen(inp.value)) : (diariaActiva ? (respondido ? intentarSiguiente() : checarDiaria(inp.value)) : (misionActiva ? (respondido ? intentarSiguiente() : checarMision(inp.value)) : checar(inp.value)));}};
-    inp.oninput = () => empezarWPM();box.appendChild(inp);var btn = document.createElement('button');btn.className = 'btn';btn.style.background = esExamen ? '#ff2e88' : (diariaActiva ? '#ffe600' : '#00e5ff');btn.style.color = '#000';
-    btn.textContent = esExamen ? '▶ RESPONDER EXAMEN' : (diariaActiva ? '▶ RESPONDER DIARIA' : '▶ EJECUTAR QUERY');btn.onclick = () => esExamen ? checarExamen(inp.value) : (diariaActiva ? checarDiaria(inp.value) : (misionActiva ? checarMision(inp.value) : checar(inp.value)));
-    box.appendChild(btn);setTimeout(() => { try{ inp.focus(); }catch(e){} }, 100);}}
-// Saca el número de un id: "nivel-3" -> 3, {id:5} -> 5
+function renderOpciones(esExamen){
+  const box = el('opciones');
+  box.innerHTML = '';
+
+  const checarActual = (v) => esExamen ? checarExamen(v)
+    : diariaActiva ? checarDiaria(v)
+    : misionActiva ? checarMision(v)
+    : checar(v);
+
+  if(modo === 'mc'){
+    const opcionesMostrar = window._lastOpts || [respReal];
+    opcionesMostrar.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o;
+      b.disabled = respondido;
+      b.onclick = () => {
+        if(respondido) return;
+        checarActual(o);
+      };
+      box.appendChild(b);
+    });
+    return;
+  }
+
+  const inp = document.createElement('input');
+  inp.className = 'inputResp';
+  inp.id = 'inpResp';
+  inp.placeholder = esExamen ? 'Examen - Sin pista - Escribe tu SQL...'
+    : diariaActiva ? 'Diaria - Sin pista - Escribe tu SQL...'
+    : 'Escribe tu SQL aqui - NO SE PUEDE PEGAR, TIPEA...';
+  inp.autocomplete = 'off';
+  inp.autocapitalize = 'off';
+  inp.autocorrect = 'off';
+  inp.spellcheck = false;
+  inp.onpaste = e => e.preventDefault();
+  inp.oninput = () => empezarWPM();
+  inp.onkeydown = e => {
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    if(respondido) return intentarSiguiente();
+    checarActual(inp.value);
+  };
+  box.appendChild(inp);
+
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.style.background = esExamen ? '#ff2e88' : diariaActiva ? '#ffe600' : '#00e5ff';
+  btn.style.color = '#000';
+  btn.textContent = esExamen ? '▶ RESPONDER EXAMEN'
+    : diariaActiva ? '▶ RESPONDER DIARIA'
+    : '▶ EJECUTAR QUERY';
+  btn.onclick = () => {
+    if(respondido) return intentarSiguiente();
+    checarActual(inp.value);
+  };
+  box.appendChild(btn);
+
+  setTimeout(() => { try{ inp.focus(); }catch(e){} }, 100);
+}
+
 function sacarId(x){
   if(typeof x === 'number') return x;
   if(x && typeof x === 'object') return x.id ?? x.ID ?? 0;
@@ -849,7 +902,6 @@ function siguiente(){
   btnSig.disabled = true;
   btnSig.textContent = 'SIGUIENTE ➜ 🔒';
 
-  // ✅ MISIONES 20 PASOS - ya no cierra, avanza
   const cur = nivelActual;
   const nn = cur === 'maestro'
     ? Object.keys(NIV_TIT)[Math.floor(Math.random() * Object.keys(NIV_TIT).length)]
@@ -857,7 +909,7 @@ function siguiente(){
 
   el('tema').textContent = cur === 'maestro' ? '👑 MAESTRO - ' + NIV_TIT[nn] : NIV_TIT[cur];
 
-  idActual = sacarId(nn); // CORREGIDO: era sacarId(cur) y en maestro daba 0
+  idActual = sacarId(nn);
   const g = gen(nn, idActual);
   resp = respReal = g.resp;
   modo = g.modo;
@@ -936,5 +988,10 @@ function resetear(){
   try{ localStorage.removeItem('mazoSQLJourney_' + nivelActual); }catch(e){}
   siguiente();
 }
+
 if(el('nivel')) el('nivel').value = nivelActual;
-aplicarTema();guardar();actualizarBurbujaRacha();siguiente();iniciarFirebase();;
+aplicarTema();
+guardar();
+actualizarBurbujaRacha();
+siguiente();
+iniciarFirebase();
