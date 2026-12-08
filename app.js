@@ -658,9 +658,8 @@ function checarDiaria(val){
   el('msg').innerHTML = ok
     ? `<span class="good">✅ CORRECTA - Llevas ${diariaScore}/${diariaIdx+1}</span>`
     : `<span class="bad">❌ INCORRECTA - Correcta era:<br><code>${respReal}</code></span>`;
-  el('btnSiguiente')?.disabled = false;
-  el('btnSiguiente')?.textContent = 'SIGUIENTE DIARIA ➜';
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
+  if(ok) setTimeout(function(){ if(respondido) intentarSiguiente(); }, 900);
 }
 function terminarDiaria(){
   diariaActiva = false;
@@ -668,8 +667,6 @@ function terminarDiaria(){
   el('tema').textContent = '🎯 MISIÓN DIARIA TERMINADA';
   el('pregunta').innerHTML = paso ? '🎉 ¡MISIÓN DIARIA COMPLETADA! 🎉<br>Score: ' + diariaScore + '/7 - +50 XP' : '😢 NO PASASTE LA DIARIA<br>Score: ' + diariaScore + '/7 - Necesitabas 5/7';
   el('opciones').innerHTML = '<div style="text-align:center;padding:14px;color:#fff">' + (paso ? '¡Calentamiento listo! Ahora dale a tu nivel.' : 'Mañana tienes otra, no pierdes progreso.') + '</div>';
-  el('btnSiguiente')?.disabled = true;
-  el('btnSiguiente')?.textContent = 'SIGUIENTE ➜ 🔒';
   el('btnPista').disabled = false;
   el('btnPista').textContent = '💡 VER PISTA';
   el('contador').textContent = 'Diaria terminada';
@@ -726,8 +723,6 @@ function siguienteExamen(){
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
-  el('btnSiguiente')?.disabled = true;
-  el('btnSiguiente')?.textContent = 'SIGUIENTE ➜ 🔒';
   var cur = examenPreguntas[examenIdx];
   el('tema').textContent = (examenEsPrestigio ? '🔥 EXAMEN DE PRESTIGIO - PROYECTO ' : '📝 EXAMEN ') + (examenIdx + 1) + '/' + examenTotal + ' - Score: ' + examenScore;
   el('contador').textContent = 'EXAMEN - Pregunta ' + (examenIdx + 1) + ' / ' + examenTotal;
@@ -751,9 +746,8 @@ function checarExamen(val){
   respondido = true;
   if(ok){ examenScore++; el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + examenScore + '/' + (examenIdx + 1) + '</span>'; }
   else { el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>'; }
-  el('btnSiguiente')?.disabled = false;
-  el('btnSiguiente')?.textContent = 'SIGUIENTE EXAMEN ➜';
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
+  if(ok) setTimeout(function(){ if(respondido) intentarSiguiente(); }, 900);
 }
 function terminarExamen(){
   examenActivo = false;
@@ -761,15 +755,13 @@ function terminarExamen(){
   el('tema').textContent = '📝 EXAMEN TERMINADO';
   el('pregunta').innerHTML = paso ? '🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: ' + examenScore + '/' + examenTotal : '😢 REPROBASTE<br>Score: ' + examenScore + '/' + examenTotal;
   el('opciones').innerHTML = '<div style="text-align:center;padding:14px;color:#fff">' + (paso ? '¡Eres un monstruo!' : 'Repasalo y vuelve a intentarlo.') + '</div>';
-  el('btnSiguiente')?.disabled = true;
-  el('btnSiguiente')?.textContent = 'SIGUIENTE ➜ 🔒';
   el('btnExamen').textContent = '📝 INICIAR EXAMEN';
   el('btnPista').disabled = false;
   el('btnPista').textContent = '💡 VER PISTA';
   el('contador').textContent = 'Examen terminado';
   el('barra').style.width = '100%';
   if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp += examenEsPrestigio ? 200 : 100;alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP');} else {
-    alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '.');}guardar(); actualizarBurbujaRacha();}
+    alert('😢 REPRO');BASTE. Necesitabas ' + examenNecesario + '.');}guardar(); actualizarBurbujaRacha();}
 
 // ===== PASOS_POR_NIVEL COMPLETO =====
 var PASOS_POR_NIVEL = {
@@ -1070,11 +1062,9 @@ function siguiente(){
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
   el('esquemaBox').style.display = 'none';
-  const btnPista = el('btnPista'), btnSig = el('btnSiguiente');
+  const btnPista = el('btnPista');
   btnPista.disabled = false;
   btnPista.textContent = '💡 VER PISTA';
-  btnSig?.disabled = true;
-  btnSig?.textContent = 'SIGUIENTE ➜ 🔒';
   const cur = nivelActual;
   const nn = cur === 'maestro'
     ? Object.keys(NIV_TIT)[Math.floor(Math.random() * Object.keys(NIV_TIT).length)]
