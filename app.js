@@ -1108,7 +1108,6 @@ function checar(val){
     respondido = true;
     var gano = modo == 'type' ? 15 : 10;
     xp += gano; racha++;
-    // CORREGIDO: esto faltaba, ahora si cuenta progreso y desbloquea niveles / misiones
     var curN = nivelActual === 'maestro' ? 'intro' : nivelActual;
     progresoNivel[curN] = (progresoNivel[curN]||0) + 1;
     if(progresoNivel[curN] >= 50){
@@ -1128,9 +1127,11 @@ function checar(val){
     if(racha === 30) stats.combo30++;
     tiempoInicio = null;
     sonidoGamer(racha == 30 ? 'fanfarria30' : racha == 25 ? 'boss25' : racha == 20 ? 'power15' : racha == 15 ? 'ring20' : racha == 10 ? 'racha10' : racha == 5 ? 'racha5' : racha >= 2 ? 'racha' : 'bien');
-    el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP - ' + wpmActual + ' WPM - Dale ENTER / TAP SIGUIENTE</span>';
-    el('btnSiguiente').disabled = false;
-    el('btnSiguiente').textContent = 'SIGUIENTE ➜ (ENTER / TAP)';
+    el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP - ' + wpmActual + ' WPM - Siguiente...</span>';
+    // SIN BOTON SIGUIENTE: avanza solo
+    setTimeout(function(){
+      if(respondido) intentarSiguiente();
+    }, 900);
   } else {
     var rachaPerdida = racha;
     tiempoInicio = null;
@@ -1190,55 +1191,7 @@ guardar();
 actualizarBurbujaRacha();
 siguiente();
 iniciarFirebase();
-// ===== FIX BOTON SIGUIENTE + TAP CELULAR - VERSIÓN BUENA =====
-function cablearBotonSiguiente(){
-  var b = el('btnSiguiente');
-  if(!b) return;
-  b.type = 'button';
-  b.style.touchAction = 'manipulation';
-  b.style.pointerEvents = 'auto';
-  // no dupliques el listener
-  if(b.dataset.cableado) return;
-  b.dataset.cableado = "1";
-
-  function irSiguiente(e){
-    if(e) e.preventDefault();
-    if(e) e.stopPropagation();
-    intentarSiguiente();
-  }
-  b.addEventListener('click', irSiguiente);
-  b.addEventListener('touchend', irSiguiente, {passive:false});
-}
-
-// Cuando cambia de paso, bloquea el botón, pero NO lo descablees
-var _origMostrarPaso = mostrarPasoMision;
-mostrarPasoMision = function(){
-  _origMostrarPaso();
-  cablearBotonSiguiente();
-  var b = el('btnSiguiente');
-  if(b){ b.disabled = true; b.textContent = 'SIGUIENTE ➜ 🔒'; }
-};
-
-// Cuando aciertas, desbloquea
-var _origChecarMision = checarMision;
-checarMision = function(v){
-  _origChecarMision(v);
-  cablearBotonSiguiente();
-  var b = el('btnSiguiente');
-  if(b && respondido){ b.disabled = false; b.textContent = 'SIGUIENTE PASO ➜'; }
-};
-
-// Lo mismo para el modo normal
-var _origChecar = checar;
-checar = function(v){
-  _origChecar(v);
-  cablearBotonSiguiente();
-  var b = el('btnSiguiente');
-  if(b && respondido){ b.disabled = false; b.textContent = 'SIGUIENTE ➜ (ENTER / TAP)'; }
-};
-
-cablearBotonSiguiente();
-
-// La burbuja no debe tapar el botón
+// ===== SIN BOTON SIGUIENTE - YA NO HAY PARCHE =====
+// La burbuja no debe tapar el boton de EJECUTAR
 var burb = el('burbujaRacha');
 if(burb) burb.style.pointerEvents = "none";
