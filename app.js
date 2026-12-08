@@ -761,7 +761,9 @@ function terminarExamen(){
   el('contador').textContent = 'Examen terminado';
   el('barra').style.width = '100%';
   if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp += examenEsPrestigio ? 200 : 100;alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP');} else {
-    alert('😢 REPRO');BASTE. Necesitabas ' + examenNecesario + '.');}guardar(); actualizarBurbujaRacha();}
+    alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '/' + examenTotal + ' para pasar.');}
+  guardar(); actualizarBurbujaRacha();
+}
 
 // ===== PASOS_POR_NIVEL COMPLETO =====
 var PASOS_POR_NIVEL = {
