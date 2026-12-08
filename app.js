@@ -1190,48 +1190,55 @@ guardar();
 actualizarBurbujaRacha();
 siguiente();
 iniciarFirebase();
-// ===== PARCHE BOTON SIGUIENTE - PEGALO AL FINAL =====
+// ===== FIX BOTON SIGUIENTE + TAP CELULAR - VERSIÓN BUENA =====
 function cablearBotonSiguiente(){
   var b = el('btnSiguiente');
   if(!b) return;
-  b.disabled = false;
-  b.onclick = function(e){
-    if(e) e.preventDefault();
-    intentarSiguiente();
-  };
-  // por si tu HTML lo tiene como type=submit y te recarga la pagina
   b.type = 'button';
-}
-// Cablealo cada vez que cambia de paso
-var _origMostrarPaso = mostrarPasoMision;
-mostrarPasoMision = function(){ _origMostrarPaso(); cablearBotonSiguiente(); el('btnSiguiente').disabled = true; el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒'; };
-var _origChecarMision = checarMision;
-checarMision = function(v){ _origChecarMision(v); cablearBotonSiguiente(); el('btnSiguiente').disabled = false; el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜'; };
-cablearBotonSiguiente();
-// ===== FIX TAP CELULAR - PEGALO AL FINAL =====
-function fixTapCelular(){
-  var botones = [el('btnSiguiente')].concat(Array.from(document.querySelectorAll('#opciones .btn')));
-  botones.forEach(function(b){
-    if(!b || b.dataset.tapFix) return;
-    b.dataset.tapFix = "1";
-    b.style.touchAction = "manipulation";
-    b.style.pointerEvents = "auto";
-    function hacerTap(e){
-      if(e) e.preventDefault();
-      intentarSiguiente();
-    }
-    b.addEventListener('touchend', hacerTap, {passive:false});
-    b.addEventListener('click', function(e){
-      // si ya lo hizo el touch, no lo dupliques
-      if(b.dataset.yaTap === "1"){ b.dataset.yaTap = "0"; return; }
-      hacerTap(e);
-    });
-    b.addEventListener('touchstart', function(){ b.dataset.yaTap = "1"; });
-  });
-  // que la burbuja de racha no te tape el boton
-  var burb = el('burbujaRacha');
-  if(burb) burb.style.pointerEvents = "auto";
-}
-setInterval(fixTapCelular, 500);
-fixTapCelular();
+  b.style.touchAction = 'manipulation';
+  b.style.pointerEvents = 'auto';
+  // no dupliques el listener
+  if(b.dataset.cableado) return;
+  b.dataset.cableado = "1";
 
+  function irSiguiente(e){
+    if(e) e.preventDefault();
+    if(e) e.stopPropagation();
+    intentarSiguiente();
+  }
+  b.addEventListener('click', irSiguiente);
+  b.addEventListener('touchend', irSiguiente, {passive:false});
+}
+
+// Cuando cambia de paso, bloquea el botón, pero NO lo descablees
+var _origMostrarPaso = mostrarPasoMision;
+mostrarPasoMision = function(){
+  _origMostrarPaso();
+  cablearBotonSiguiente();
+  var b = el('btnSiguiente');
+  if(b){ b.disabled = true; b.textContent = 'SIGUIENTE ➜ 🔒'; }
+};
+
+// Cuando aciertas, desbloquea
+var _origChecarMision = checarMision;
+checarMision = function(v){
+  _origChecarMision(v);
+  cablearBotonSiguiente();
+  var b = el('btnSiguiente');
+  if(b && respondido){ b.disabled = false; b.textContent = 'SIGUIENTE PASO ➜'; }
+};
+
+// Lo mismo para el modo normal
+var _origChecar = checar;
+checar = function(v){
+  _origChecar(v);
+  cablearBotonSiguiente();
+  var b = el('btnSiguiente');
+  if(b && respondido){ b.disabled = false; b.textContent = 'SIGUIENTE ➜ (ENTER / TAP)'; }
+};
+
+cablearBotonSiguiente();
+
+// La burbuja no debe tapar el botón
+var burb = el('burbujaRacha');
+if(burb) burb.style.pointerEvents = "none";
