@@ -42,7 +42,7 @@ function responderRedencion(){var ok = norm(el('redencionInput').value) === norm
   if(ok){racha = Math.floor(redencion.antes / 2);alert('🔥 REDENCIÓN LOGRADA! Te quedas en ' + racha + ' de ' + redencion.antes);} else {racha = 0; redencion.usada = false;alert('💀 REDENCIÓN FALLIDA. Racha a 0.');}guardar();}
 function cerrarRedencion(){el('redencionBox').style.display = 'none';redencion.activa = false; redencion.usada = false;racha = 0; guardar();}
 
-function el(i){ return document.getElementById(i) }
+function el(i){ return document.getElementById(i) || {style:{}, textContent:'', innerHTML:'', value:'', disabled:false, className:'', options:[], appendChild:function(){}, remove:function(){}, focus:function(){}, click:function(){}} }
 function lsGet(k,d){ try{ var v = localStorage.getItem(k); return v === null ? d : v }catch(e){ return d } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
 var xp = +lsGet('xp_sqljourney','0') || 0, racha = +lsGet('racha_sqljourney','0') || 0;
