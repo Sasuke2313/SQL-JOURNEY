@@ -500,7 +500,7 @@ function mostrarPasoMision(){
   el('esquemaBox').style.display='block';
   resp=paso.r; respReal=paso.r; modo='type';
   window._lastOpts=null; renderOpciones(false);
-  el('btnSiguiente').disabled=true; el('btnSiguiente').textContent='SIGUIENTE ➜ 🔒';
+  el('btnSiguiente')?.disabled=true; el('btnSiguiente')?.textContent='SIGUIENTE ➜ 🔒';
   el('msg').innerHTML='';
 }
 function iniciarMision(i){var m=MISIONES[i];if(nivelesCompletados<m.unlock) return alert('🔒 Necesitas Nivel '+m.unlock+'. Llevas '+nivelesCompletados+'.');misionActiva=true; misionIdx=i; misionActual=m;misionPaso=0; misionScore=0; respondido=false;mostrarPasoMision();}
@@ -516,8 +516,8 @@ function checarMision(val){
     el('msg').innerHTML = '<span class="bad">❌ NO JALO en paso ' + (misionPaso+1) + ' - Correcta era:<br><code>' + respReal + '</code></span>';
     sonidoGamer('mal');
   }
-  el('btnSiguiente').disabled = false;
-  el('btnSiguiente').textContent = 'SIGUIENTE PASO ➜';
+  el('btnSiguiente')?.disabled = false;
+  el('btnSiguiente')?.textContent = 'SIGUIENTE PASO ➜';
 }
 function siguientePasoMision(){
   if(!misionActiva) return;
@@ -537,8 +537,8 @@ function siguientePasoMision(){
       el('msg').innerHTML = '<span class="bad">❌ MISION NO PASADA - Sacaste ' + misionScore + '/20, necesitas 15/20. Intenta de nuevo.</span>';
       sonidoGamer('mal');
     }
-    el('btnSiguiente').disabled = false;
-    el('btnSiguiente').textContent = 'SIGUIENTE MISION ➜';
+    el('btnSiguiente')?.disabled = false;
+    el('btnSiguiente')?.textContent = 'SIGUIENTE MISION ➜';
     guardar();
     return;
   }
@@ -644,8 +644,8 @@ function siguienteDiaria(){
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
-  el('btnSiguiente').disabled = true;
-  el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒';
+  el('btnSiguiente')?.disabled = true;
+  el('btnSiguiente')?.textContent = 'SIGUIENTE ➜ 🔒';
   var cur = diariaPreguntas[diariaIdx];
   el('tema').textContent = '🎯 MISIÓN DIARIA ' + (diariaIdx+1) + '/7 - Score: ' + diariaScore + (diariaEsReRoll ? ' - RE-ROLL' : '');
   el('contador').textContent = 'DIARIA - Paso ' + (diariaIdx+1) + ' / 7';
@@ -664,8 +664,8 @@ function checarDiaria(val){
   el('msg').innerHTML = ok
     ? `<span class="good">✅ CORRECTA - Llevas ${diariaScore}/${diariaIdx+1}</span>`
     : `<span class="bad">❌ INCORRECTA - Correcta era:<br><code>${respReal}</code></span>`;
-  el('btnSiguiente').disabled = false;
-  el('btnSiguiente').textContent = 'SIGUIENTE DIARIA ➜';
+  el('btnSiguiente')?.disabled = false;
+  el('btnSiguiente')?.textContent = 'SIGUIENTE DIARIA ➜';
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
 }
 function terminarDiaria(){
@@ -674,8 +674,8 @@ function terminarDiaria(){
   el('tema').textContent = '🎯 MISIÓN DIARIA TERMINADA';
   el('pregunta').innerHTML = paso ? '🎉 ¡MISIÓN DIARIA COMPLETADA! 🎉<br>Score: ' + diariaScore + '/7 - +50 XP' : '😢 NO PASASTE LA DIARIA<br>Score: ' + diariaScore + '/7 - Necesitabas 5/7';
   el('opciones').innerHTML = '<div style="text-align:center;padding:14px;color:#fff">' + (paso ? '¡Calentamiento listo! Ahora dale a tu nivel.' : 'Mañana tienes otra, no pierdes progreso.') + '</div>';
-  el('btnSiguiente').disabled = true;
-  el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒';
+  el('btnSiguiente')?.disabled = true;
+  el('btnSiguiente')?.textContent = 'SIGUIENTE ➜ 🔒';
   el('btnPista').disabled = false;
   el('btnPista').textContent = '💡 VER PISTA';
   el('contador').textContent = 'Diaria terminada';
@@ -732,8 +732,8 @@ function siguienteExamen(){
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
-  el('btnSiguiente').disabled = true;
-  el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒';
+  el('btnSiguiente')?.disabled = true;
+  el('btnSiguiente')?.textContent = 'SIGUIENTE ➜ 🔒';
   var cur = examenPreguntas[examenIdx];
   el('tema').textContent = (examenEsPrestigio ? '🔥 EXAMEN DE PRESTIGIO - PROYECTO ' : '📝 EXAMEN ') + (examenIdx + 1) + '/' + examenTotal + ' - Score: ' + examenScore;
   el('contador').textContent = 'EXAMEN - Pregunta ' + (examenIdx + 1) + ' / ' + examenTotal;
@@ -757,8 +757,8 @@ function checarExamen(val){
   respondido = true;
   if(ok){ examenScore++; el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + examenScore + '/' + (examenIdx + 1) + '</span>'; }
   else { el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>'; }
-  el('btnSiguiente').disabled = false;
-  el('btnSiguiente').textContent = 'SIGUIENTE EXAMEN ➜';
+  el('btnSiguiente')?.disabled = false;
+  el('btnSiguiente')?.textContent = 'SIGUIENTE EXAMEN ➜';
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
 }
 function terminarExamen(){
@@ -767,8 +767,8 @@ function terminarExamen(){
   el('tema').textContent = '📝 EXAMEN TERMINADO';
   el('pregunta').innerHTML = paso ? '🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: ' + examenScore + '/' + examenTotal : '😢 REPROBASTE<br>Score: ' + examenScore + '/' + examenTotal;
   el('opciones').innerHTML = '<div style="text-align:center;padding:14px;color:#fff">' + (paso ? '¡Eres un monstruo!' : 'Repasalo y vuelve a intentarlo.') + '</div>';
-  el('btnSiguiente').disabled = true;
-  el('btnSiguiente').textContent = 'SIGUIENTE ➜ 🔒';
+  el('btnSiguiente')?.disabled = true;
+  el('btnSiguiente')?.textContent = 'SIGUIENTE ➜ 🔒';
   el('btnExamen').textContent = '📝 INICIAR EXAMEN';
   el('btnPista').disabled = false;
   el('btnPista').textContent = '💡 VER PISTA';
@@ -1079,8 +1079,8 @@ function siguiente(){
   const btnPista = el('btnPista'), btnSig = el('btnSiguiente');
   btnPista.disabled = false;
   btnPista.textContent = '💡 VER PISTA';
-  btnSig.disabled = true;
-  btnSig.textContent = 'SIGUIENTE ➜ 🔒';
+  btnSig?.disabled = true;
+  btnSig?.textContent = 'SIGUIENTE ➜ 🔒';
   const cur = nivelActual;
   const nn = cur === 'maestro'
     ? Object.keys(NIV_TIT)[Math.floor(Math.random() * Object.keys(NIV_TIT).length)]
