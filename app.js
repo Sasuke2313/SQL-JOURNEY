@@ -887,17 +887,17 @@ var PASOS_POR_NIVEL = {
     {q:'Muestra players donde <b>level + power > 100</b>', r:'SELECT * FROM players WHERE level + power > 100', h:'Usa +'},
     {q:'Saca <b>level * 10 como score</b>', r:'SELECT level * 10 AS score FROM players', h:'Usa *'}
   ],
-  round: [
-    {q:'Saca <b>ROUND(AVG(level), 0)</b> de players', r:'SELECT ROUND(AVG(level), 0) FROM players', h:'Usa ROUND'},
-    {q:'Saca <b>ROUND(AVG(power))</b> de warriors', r:'SELECT ROUND(AVG(power)) FROM warriors', h:'Usa ROUND'},
-    {q:'Saca <b>ROUND(AVG(level), 2) como prom</b>', r:'SELECT ROUND(AVG(level), 2) AS prom FROM players', h:'ROUND + AS'},
+round: [
+    {q:'Saca <b>AVG(level) como prom</b> de players', r:'SELECT AVG(level) AS prom FROM players', h:'AVG = promedio, es nuevo aquí'},
+    {q:'Saca <b>AVG(power)</b> de warriors', r:'SELECT AVG(power) FROM warriors', h:'AVG(columna) = promedio'},
+    {q:'Saca <b>AVG(level)</b> de players donde level > 10', r:'SELECT AVG(level) FROM players WHERE level > 10', h:'AVG + WHERE, ya sabes WHERE'},
     {q:'Saca <b>ROUND(3.567, 1)</b>', r:'SELECT ROUND(3.567, 1)', h:'ROUND(numero, decimales)'},
-    {q:'Saca <b>ROUND(level / 3, 0)</b> de players', r:'SELECT ROUND(level / 3, 0) FROM players', h:'Usa ROUND'},
-    {q:'Saca <b>ROUND(AVG(power), 0) AS prom</b> GROUP BY guild', r:'SELECT guild, ROUND(AVG(power), 0) AS prom FROM warriors GROUP BY guild', h:'ROUND + GROUP BY'},
-    {q:'Saca <b>ROUND(MAX(level), 0)</b>', r:'SELECT ROUND(MAX(level), 0) FROM players', h:'Usa ROUND'},
-    {q:'Saca <b>ROUND(AVG(level))</b> donde level > 10', r:'SELECT ROUND(AVG(level)) FROM players WHERE level > 10', h:'ROUND + WHERE'},
-    {q:'Saca <b>ROUND(AVG(score), 1)</b> de matches', r:'SELECT ROUND(AVG(score), 1) FROM matches', h:'Usa ROUND'},
-    {q:'Saca <b>ROUND(SUM(power) / COUNT(*), 2)</b> de warriors', r:'SELECT ROUND(SUM(power) / COUNT(*), 2) FROM warriors', h:'ROUND + SUM'}
+    {q:'Saca <b>ROUND(level / 3, 0)</b> de players', r:'SELECT ROUND(level / 3, 0) FROM players', h:'ROUND + division, ya sabes /'},
+    {q:'Saca <b>ROUND(level / 3, 2) como prom</b> de players', r:'SELECT ROUND(level / 3, 2) AS prom FROM players', h:'ROUND + AS'},
+    {q:'Saca <b>ROUND(AVG(level), 0)</b> de players', r:'SELECT ROUND(AVG(level), 0) FROM players', h:'Primero AVG, luego ROUND'},
+    {q:'Saca <b>ROUND(AVG(power))</b> de warriors', r:'SELECT ROUND(AVG(power)) FROM warriors', h:'ROUND(AVG()) combinado'},
+    {q:'Saca <b>ROUND(AVG(level), 2) como prom</b>', r:'SELECT ROUND(AVG(level), 2) AS prom FROM players', h:'ROUND + AVG + AS'},
+    {q:'Saca <b>ROUND(AVG(level))</b> donde level > 10', r:'SELECT ROUND(AVG(level)) FROM players WHERE level > 10', h:'ROUND + AVG + WHERE'},
   ],
   fechas: [
     {q:'Muestra matches donde <b>YEAR(fecha) = 2024</b>', r:'SELECT * FROM matches WHERE YEAR(fecha) = 2024', h:'Usa YEAR()'},
