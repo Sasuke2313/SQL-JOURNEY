@@ -16,8 +16,9 @@
 
 <div class="top"><div>❤️ ∞</div><div>🔥 <span id="streak">0</span></div><div>⭐ <span id="xp">0</span> XP</div><div>⌨️ <span id="wpm">0</span> WPM</div></div>
 
-<div class="temasRow">
-<select id="selectorTema" onchange="cambiarTema(this.value)">
+<!-- CARRITO ARREGLADO: flex para que quede a la misma altura del select -->
+<div class="temasRow" style="display:flex;gap:8px;align-items:stretch">
+<select id="selectorTema" onchange="cambiarTema(this.value)" style="flex:1">
   <option value="base">🎮 BASE - Arcade Neón - 0 XP</option>
   <option value="matrix">🟢 MATRIX - 200 XP</option>
   <option value="gameboy">👾 GAME BOY V2 - 300 XP</option>
@@ -31,7 +32,7 @@
   <option value="leyenda">⚔️ LEYENDA VERDE - 1100 XP</option>
   <option value="cazador">🔥 CAZADOR DEMONIOS - 1200 XP</option>
 </select>
-<button class="btnComprar" onclick="comprarTema()" aria-label="Comprar tema">🛒</button>
+<button class="btnComprar" onclick="comprarTema()" aria-label="Comprar tema" style="width:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0;font-size:16px">🛒</button>
 </div>
 
 <!-- ÚLTIMO CAMBIO: Prestigio + sasukeloco en la misma línea, mismo tamaño -->
