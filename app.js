@@ -100,25 +100,14 @@ function abrirStats(){var todos = document.querySelectorAll('#statsModal');for(v
     m.onclick = function(e){ if(e.target === m) cerrarStats(); };document.body.appendChild(m);}actualizarStatsUI();m.style.display = 'flex';}
 function cerrarStats(){ let m = el('statsModal'); if(m) m.style.display = 'none'; }
 // -----FireBase----
-const firebaseConfig = { apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc", authDomain:"sql-journey-7b207.firebaseapp.com", projectId:"sql-journey-7b207", storageBucket:"sql-journey-7b207.firebasestorage.app", messagingSenderId:"871790996919", appId:"1:871790996919:web:97392da49ca11b9e60cc32" };
-let auth = null, db = null, usuarioActual = null, cargandoNube = false;
-function iniciarFirebase(){try{if(typeof firebase === 'undefined') return;firebase.initializeApp(firebaseConfig);auth = firebase.auth(); db = firebase.firestore();auth.onAuthStateChanged(u => {if(u){
-  usuarioActual = u;el('btnLogin').textContent = '✅ ' + (u.displayName ? u.displayName.split(' ')[0] : 'YO');cargarDesdeNube();} else {usuarioActual = null;el('btnLogin').textContent = '🔑 ENTRAR CON GOOGLE';}});}catch(e){}}
-function loginGoogle(){if(!auth) return alert('Espera 2 seg...');if(usuarioActual){ if(confirm('¿Cerrar sesión?')) auth.signOut(); return; }auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => alert(e.message));}
-function guardarEnNube(){if(!usuarioActual || !db || cargandoNube) return;db.collection('progreso').doc(usuarioActual.uid).set({xp, racha, nivelesCompletados, examenesPasados,nivelesHechos, misionesHechas, stats,nivelActual, temaActual, temasComprados,actualizado: new Date()}, {merge:true}).catch(()=>{});}
-function cargarDesdeNube(){if(!usuarioActual || !db) return;cargandoNube = true;db.collection('progreso').doc(usuarioActual.uid).get().then(doc => {if(doc.exists){var d = doc.data();xp = d.xp || 0; racha = d.racha || 0;
-nivelesCompletados = d.nivelesCompletados || 0;examenesPasados = d.examenesPasados || 0;nivelesHechos = d.nivelesHechos || [];misionesHechas = d.misionesHechas || [];if(d.stats) stats = Object.assign(stats, d.stats);
-if(d.nivelActual){ nivelActual = d.nivelActual; nivel = d.nivelActual; }if(d.temaActual){ temaActual = d.temaActual; }if(d.temasComprados) temasComprados = d.temasComprados;
-lsSet('xp_sqljourney', xp);
-lsSet('racha_sqljourney', racha);
-lsSet('nivelesCompletados_sqljourney', nivelesCompletados);
-lsSet('examenesPasados_sqljourney', examenesPasados);
-lsSet('levelsDone_sqljourney', JSON.stringify(nivelesHechos));
-lsSet('misionesDone_sqljourney', JSON.stringify(misionesHechas));
-lsSet('nivel_sqljourney', nivelActual);
-lsSet('tema_sqljourney', temaActual);
-lsSet('temas_sqljourney', JSON.stringify(temasComprados));
-if(el('nivel')) el('nivel').value = nivelActual;aplicarTema();guardar();} else {guardarEnNube();}cargandoNube = false;}).catch(() => cargandoNube = false);}
+const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
+let auth=null,db=null,usuarioActual=null,cargandoNube=false;
+let ejercicioActual=0;
+function iniciarFirebase(){try{if(typeof firebase==='undefined')return;firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{if(u){usuarioActual=u;el('btnLogin').textContent='✅ '+(u.displayName?u.displayName.split(' ')[0]:'YO');cargarDesdeNube();}else{usuarioActual=null;el('btnLogin').textContent='🔑 ENTRAR CON GOOGLE';cargarDesdeLocal();}});}catch(e){}}
+function loginGoogle(){if(!auth)return alert('Espera 2 seg...');if(usuarioActual){if(confirm('¿Cerrar sesión?'))auth.signOut();return;}auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert(e.message));}
+function guardarEnNube(){lsSet('xp_sqljourney',xp);lsSet('racha_sqljourney',racha);lsSet('nivelesCompletados_sqljourney',nivelesCompletados);lsSet('examenesPasados_sqljourney',examenesPasados);lsSet('levelsDone_sqljourney',JSON.stringify(nivelesHechos));lsSet('misionesDone_sqljourney',JSON.stringify(misionesHechas));lsSet('nivel_sqljourney',nivelActual);lsSet('tema_sqljourney',temaActual);lsSet('temas_sqljourney',JSON.stringify(temasComprados));lsSet('ejercicio_sqljourney',ejercicioActual);if(!usuarioActual||!db||cargandoNube)return;db.collection('progreso').doc(usuarioActual.uid).set({xp,racha,nivelesCompletados,examenesPasados,nivelesHechos,misionesHechas,stats,nivelActual,temaActual,temasComprados,ejercicioActual,actualizado:new Date()},{merge:true}).catch(()=>{});}
+function cargarDesdeLocal(){var e=lsGet('ejercicio_sqljourney');if(e!==null&&e!==undefined)ejercicioActual=parseInt(e)||0;if(typeof mostrarPregunta==='function')mostrarPregunta();}
+function cargarDesdeNube(){if(!usuarioActual||!db)return;cargandoNube=true;db.collection('progreso').doc(usuarioActual.uid).get().then(doc=>{if(doc.exists){var d=doc.data();xp=d.xp||0;racha=d.racha||0;nivelesCompletados=d.nivelesCompletados||0;examenesPasados=d.examenesPasados||0;nivelesHechos=d.nivelesHechos||[];misionesHechas=d.misionesHechas||[];if(d.stats)stats=Object.assign(stats,d.stats);if(d.nivelActual){nivelActual=d.nivelActual;nivel=d.nivelActual;}if(d.temaActual)temaActual=d.temaActual;if(d.temasComprados)temasComprados=d.temasComprados;if(d.ejercicioActual!==undefined)ejercicioActual=d.ejercicioActual;}lsSet('xp_sqljourney',xp);lsSet('racha_sqljourney',racha);lsSet('nivelesCompletados_sqljourney',nivelesCompletados);lsSet('examenesPasados_sqljourney',examenesPasados);lsSet('levelsDone_sqljourney',JSON.stringify(nivelesHechos));lsSet('misionesDone_sqljourney',JSON.stringify(misionesHechas));lsSet('nivel_sqljourney',nivelActual);lsSet('tema_sqljourney',temaActual);lsSet('temas_sqljourney',JSON.stringify(temasComprados));lsSet('ejercicio_sqljourney',ejercicioActual);if(el('nivel'))el('nivel').value=nivelActual;aplicarTema();guardar();cargandoNube=false;if(typeof mostrarPregunta==='function')mostrarPregunta();}).catch(()=>{cargandoNube=false;});}
 //-----Anti-Cheats----
 document.addEventListener('copy', e => {if(e.target.closest && e.target.closest('.nocopy,#msg,#pregunta')){e.preventDefault();try{ e.clipboardData.setData('text/plain','🚫 EN SQL JOURNEY NO SE COPIA, SE TIPEA.'); }catch(err){}}});
 document.addEventListener('contextmenu', e => { if(e.target.closest && e.target.closest('.nocopy')) e.preventDefault(); });
@@ -175,26 +164,7 @@ var yaHecho = esPrest ? (examenesPasados > deber) : (examenesPasados >= deber &&
 if(nivelesCompletados > 0 && yaHecho){ eb.innerHTML = '✅ EXAMEN COMPLETADO - Ya pasaste este bloque.<br>📝 Siguiente examen: Completa hasta ' + ((examenesPasados + 1) * 3) + ' niveles. Examenes: ' + examenesPasados; return; }
 eb.innerHTML = nivelesCompletados > 0 && nivelesCompletados % 5 == 0 ? '🔥 EXAMEN DE PRESTIGIO DESBLOQUEADO - PROYECTO DINAMICO 15 pasos, necesitas 11/15' : nivelesCompletados > 0 && nivelesCompletados % 3 == 0 ? '📝 EXAMEN DESBLOQUEADO - 10 preguntas, necesitas 7/10' : '📝 Llevas ' + nivelesCompletados + ' niveles - Completa 3 para tu primer EXAMEN. Examenes: ' + examenesPasados;}
 function rangoR(r){ return r >= 30 ? '👑 GOD MODE - 30' : r >= 20 ? '☠️ KERNEL PANIC - 20' : r >= 15 ? '🔥 ROOT ACCESS - 15' : r >= 10 ? '🚀 DEPLOY EXITOSO - 10' : r >= 8 ? '😈 MERGE SIN CONFLICTOS - 8' : r >= 5 ? '🔥 OVERKILL - 5' : r >= 4 ? '🎯 TRIPLE QUERY - 4' : r >= 3 ? '✌️ DOUBLE SELECT - 3' : r >= 2 ? '👊 PRIMERA SANGRE - 2' : '>> PLAYER 1 - EMPIEZA_'; }
-function guardar(){
-  lsSet('xp_sqljourney', xp);
-  lsSet('racha_sqljourney', racha);
-  lsSet('nivelesCompletados_sqljourney', nivelesCompletados);
-  lsSet('examenesPasados_sqljourney', examenesPasados);
-  lsSet('misionesDone_sqljourney', JSON.stringify(misionesHechas));
-  lsSet('nivel_sqljourney', nivelActual);
-  lsSet('tema_sqljourney', temaActual);
-  lsSet('temas_sqljourney', JSON.stringify(temasComprados));
-  if(el('xp')) el('xp').textContent = xp;
-  if(el('streak')) el('streak').textContent = racha;
-  if(el('rango')) el('rango').textContent = rangoR(racha);
-  if(el('numRacha')) el('numRacha').textContent = racha;
-  if(el('wpm')) el('wpm').textContent = wpmActual;
-  mostrarPrestigio(); mostrarExamenBox();
-  if(typeof mostrarMisionBox === 'function') mostrarMisionBox();
-  if(typeof mostrarDiariaBox === 'function') mostrarDiariaBox();
-  actualizarDesplegable();
-  guardarEnNube();
-}
+function guardar(){lsSet('xp_sqljourney',xp);lsSet('racha_sqljourney',racha);lsSet('nivelesCompletados_sqljourney',nivelesCompletados);lsSet('examenesPasados_sqljourney',examenesPasados);lsSet('misionesDone_sqljourney',JSON.stringify(misionesHechas));lsSet('nivel_sqljourney',nivelActual);lsSet('tema_sqljourney',temaActual);lsSet('temas_sqljourney',JSON.stringify(temasComprados));lsSet('ejercicio_sqljourney',ejercicioActual);if(el('xp'))el('xp').textContent=xp;if(el('streak'))el('streak').textContent=racha;if(el('rango'))el('rango').textContent=rangoR(racha);if(el('numRacha'))el('numRacha').textContent=racha;if(el('wpm'))el('wpm').textContent=wpmActual;mostrarPrestigio();mostrarExamenBox();if(typeof mostrarMisionBox==='function')mostrarMisionBox();if(typeof mostrarDiariaBox==='function')mostrarDiariaBox();actualizarDesplegable();guardarEnNube();}
 function mez(a){ return a.sort(() => Math.random() - 0.5); }
 function mostrarPista(){if(examenActivo || misionActiva || diariaActiva){ el('msg').innerHTML = '<span class="bad">🚫 EN EXAMEN / MISION / DIARIA NO HAY PISTA.</span>'; return; }el('ayudaBox').style.display = 'block';el('btnPista').textContent = '💡 PISTA ACTIVADA';el('btnPista').disabled = true;}
 var idActual = -1, forzado = null, respondido = false, resp = '', respReal = '', modo = 'type';
