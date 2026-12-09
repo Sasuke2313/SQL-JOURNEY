@@ -32,14 +32,10 @@ function comprarTema(){
   alert('🎉 Tema ' + sel + ' desbloqueado y aplicado!');
 }
 // ===== REDENCIÓN =====
-var redencion = { activa:false, usada:false, antes:0, pregunta:null };
-function mostrarRedencion(r){if(redencion.usada){ racha = 0; redencion.usada = false; guardar(); return; }redencion.antes = r; redencion.activa = true;var hechos = getHechos().slice(-5);var nivelR = hechos[Math.floor(Math.random()*hechos.length)];
-  var arr = PASOS_POR_NIVEL[nivelR] || PASOS_POR_NIVEL['intro'];redencion.pregunta = arr[Math.floor(Math.random()*arr.length)];
-  el('redencionPregunta').textContent = 'Perdiste tu racha de ' + r + ' - Contesta para quedarte en ' + Math.floor(r/2) + ': ' + redencion.pregunta.q;el('redencionInput').value = '';el('redencionBox').style.display = 'block';el('redencionInput').focus();
-  el('redencionInput').onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); responderRedencion(); } };}
-function responderRedencion(){var ok = norm(el('redencionInput').value) === norm(redencion.pregunta.r);el('redencionBox').style.display = 'none';redencion.activa = false; redencion.usada = true;
-  if(ok){racha = Math.floor(redencion.antes / 2);alert('🔥 REDENCIÓN LOGRADA! Te quedas en ' + racha + ' de ' + redencion.antes);} else {racha = 0; redencion.usada = false;alert('💀 REDENCIÓN FALLIDA. Racha a 0.');}guardar();}
-function cerrarRedencion(){el('redencionBox').style.display = 'none';redencion.activa = false; redencion.usada = false;racha = 0; guardar();}
+var redencion={activa:false,usada:false,antes:0,pregunta:null};
+function mostrarRedencion(r){if(redencion.usada){racha=0;redencion.usada=false;guardar();return;}redencion.antes=r;redencion.activa=true;var hechos=getHechos().slice(-5);var nivelR=hechos[Math.floor(Math.random()*hechos.length)];var arr=PASOS_POR_NIVEL[nivelR]||PASOS_POR_NIVEL['intro'];redencion.pregunta=arr[Math.floor(Math.random()*arr.length)];el('redencionPregunta').innerHTML='Perdiste tu racha de '+r+' - Contesta para quedarte en '+Math.floor(r/2)+': '+redencion.pregunta.q;el('redencionInput').value='';el('redencionBox').style.display='block';el('redencionInput').focus();el('redencionInput').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();responderRedencion();}};}
+function responderRedencion(){var ok=norm(el('redencionInput').value)===norm(redencion.pregunta.r);el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=true;if(ok){racha=Math.floor(redencion.antes/2);alert('🔥 REDENCIÓN LOGRADA! Te quedas en '+racha+' de '+redencion.antes);}else{racha=0;redencion.usada=false;alert('💀 REDENCIÓN FALLIDA. Racha a 0.');}guardar();}
+function cerrarRedencion(){el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=false;racha=0;guardar();}
 
 function el(i){ return document.getElementById(i) }
 function lsGet(k,d){ try{ var v = localStorage.getItem(k); return v === null ? d : v }catch(e){ return d } }
