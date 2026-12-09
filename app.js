@@ -892,15 +892,15 @@ var PASOS_POR_NIVEL = {
     {q:'Saca <b>level * 10 como score</b>', r:'SELECT level * 10 AS score FROM players', h:'Usa *'}
   ],
 round: [
-    {q:'Saca <b>AVG(level) como prom</b> de players', r:'SELECT AVG(level) AS prom FROM players', h:'AVG = promedio, es nuevo aquí'},
+    {q:'Saca <b>AVG(level) como promedio </b> de players', r:'SELECT AVG(level) AS promedio FROM players', h:'AVG = promedio, es nuevo aquí'},
     {q:'Saca <b>AVG(power)</b> de warriors', r:'SELECT AVG(power) FROM warriors', h:'AVG(columna) = promedio'},
     {q:'Saca <b>AVG(level)</b> de players donde level > 10', r:'SELECT AVG(level) FROM players WHERE level > 10', h:'AVG + WHERE, ya sabes WHERE'},
-    {q:'Saca <b>ROUND(3.567, 1)</b>', r:'SELECT ROUND(3.567, 1)', h:'ROUND(numero, decimales)'},
+    {q:'Saca <b>ROUND(3.567, 1) de level </b>', r:'SELECT ROUND(3.567, 1) from level', h:'ROUND(numero, decimales)'},
     {q:'Saca <b>ROUND(level / 3, 0)</b> de players', r:'SELECT ROUND(level / 3, 0) FROM players', h:'ROUND + division, ya sabes /'},
-    {q:'Saca <b>ROUND(level / 3, 2) como prom</b> de players', r:'SELECT ROUND(level / 3, 2) AS prom FROM players', h:'ROUND + AS'},
+    {q:'Saca <b>ROUND(level / 3, 2) como promedio</b> de players', r:'SELECT ROUND(level / 3, 2) AS promedio FROM players', h:'ROUND + AS'},
     {q:'Saca <b>ROUND(AVG(level), 0)</b> de players', r:'SELECT ROUND(AVG(level), 0) FROM players', h:'Primero AVG, luego ROUND'},
     {q:'Saca <b>ROUND(AVG(power))</b> de warriors', r:'SELECT ROUND(AVG(power)) FROM warriors', h:'ROUND(AVG()) combinado'},
-    {q:'Saca <b>ROUND(AVG(level), 2) como prom</b>', r:'SELECT ROUND(AVG(level), 2) AS prom FROM players', h:'ROUND + AVG + AS'},
+    {q:'Saca <b>ROUND(AVG(level), 2) como promedio de players</b>', r:'SELECT ROUND(AVG(level), 2) AS prom FROM players', h:'ROUND + AVG + AS'},
     {q:'Saca <b>ROUND(AVG(level))</b> donde level > 10', r:'SELECT ROUND(AVG(level)) FROM players WHERE level > 10', h:'ROUND + AVG + WHERE'},
   ],
   fechas: [
