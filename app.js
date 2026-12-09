@@ -5,7 +5,7 @@ function norm(s){
 }
 function normalizarSQL(s){ return norm(s); }
 var ORDEN_NIVELES = ['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
-var progresoNivel = {};
+var progresoNivel = JSON.parse(localStorage.getItem('progresoNivel_sqljourney') || '{}');
 var idActualGlobal = 0;
 
 let temaActual = localStorage.getItem('tema_sqljourney') || 'base';
@@ -48,7 +48,11 @@ function lsSet(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
 var xp = +lsGet('xp_sqljourney','0') || 0, racha = +lsGet('racha_sqljourney','0') || 0;
 var nivelesCompletados = +lsGet('nivelesCompletados_sqljourney','0') || 0, examenesPasados = +lsGet('examenesPasados_sqljourney','0') || 0;
 var nivelesHechos = []; try{ nivelesHechos = JSON.parse(lsGet('levelsDone_sqljourney','[]')) || [] }catch(e){ nivelesHechos = [] }
-if(nivelesHechos.length !== nivelesCompletados){ nivelesCompletados = nivelesHechos.length; lsSet('nivelesCompletados_sqljourney', nivelesCompletados) }
+if (nivelesHechos.length !== nivelesCompletados) {
+  nivelesCompletados = nivelesHechos.length;
+  lsSet('nivelesCompletados_sqljourney', nivelesCompletados);
+}
+lsSet('progresoNivel_sqljourney', JSON.stringify(progresoNivel));
 var misionesHechas = []; try{ misionesHechas = JSON.parse(lsGet('misionesDone_sqljourney','[]')) || [] }catch(e){ misionesHechas = [] }
 var PRESTIGIOS = ['SIN PRESTIGIO','1 - HELLO WORLD','2 - PRIMER COMMIT','3 - SELECT SUPREMO','4 - WHERE LEGENDARIO','5 - INDEX INDESTRUCTIBLE','6 - PRIMARY KEY','7 - FOREIGN KEY MASTER','8 - INNER JOIN ELITE','9 - DBA','10 - ROOT ACCESS ETERNO','11 - KERNEL OVERLORD','12 - DIOS DEL SQL'];
 var NOMBRES = {intro:'Nivel 1: Introduccion (50)',distinct:'Nivel 2: DISTINCT (50)',where:'Nivel 3: WHERE (50)',combo:'Nivel 4: AND OR NOT (50)',paren:'Nivel 5: Parentesis (50)',in:'Nivel 6: IN / NOT IN (50)',between:'Nivel 7: BETWEEN / NOT BETWEEN (50)',like:'Nivel 8: LIKE / NOT LIKE (50)',alias:'Nivel 9: AS - Alias (50)',math:'Nivel 10: Operadores (50)',round:'Nivel 11: ROUND (50)',fechas:'Nivel 12: Fechas (50)',joins:'Nivel 13: JOINs (50)',union:'Nivel 14: UNION (50)',autojoin:'Nivel 15: AUTOJOIN (50)',groupby:'Nivel 16: GROUP BY (50)',having:'Nivel 17: HAVING (50)',orderby:'Nivel 18: ORDER BY (50)',maestro:'👑 Maestro: 900 - TODOS'};
@@ -1072,10 +1076,12 @@ function siguiente(){
     ? Object.keys(NIV_TIT)[Math.floor(Math.random() * Object.keys(NIV_TIT).length)]
     : cur;
   el('tema').textContent = (cur === 'maestro' ? '👑 MAESTRO - ' + NIV_TIT[nn] : NIV_TIT[cur]) + ' - Llevas ' + (progresoNivel[nn]||0) + '/50';
-  // CORREGIDO: antes sacarId siempre daba 0 y siempre salia la misma pregunta. Ahora usa contador global.
-  idActualGlobal++;
-  idActual = idActualGlobal;
-  const g = gen(nn, idActualGlobal);
+  // FIX BUCLE 1/50: el contador de abajo ahora usa el mismo progreso que el de arriba
+  el('contador').textContent = 'Ejercicio ' + ((progresoNivel[nn]||0)+1) + ' / 50';
+  el('barra').style.width = ((progresoNivel[nn]||0)/50*100) + '%';
+  // FIX: ya no usar idActualGlobal, usar progreso para que vaya en orden 1,2,3... y no se regrese a 1
+  idActual = (progresoNivel[nn]||0);
+  const g = gen(nn, idActual);
   resp = respReal = g.resp;
   modo = g.modo;
   window._lastOpts = g.opts || null;
