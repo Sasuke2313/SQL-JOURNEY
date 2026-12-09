@@ -1120,3 +1120,253 @@ var burb = el('burbujaRacha');
 if(burb) burb.style.pointerEvents = "none";
 
 document.body.insertAdjacentHTML('beforeend','<a href="https://ko-fi.com/sasukeloco2313" target="_blank" rel="noopener" style="position:fixed;bottom:16px;left:16px;background:#FF5E5B;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">🧪 Invitame una Pocion de XP</a>');
+
+// ===== NIVELES 19-30 + MISIONES + PYTHON  =====
+// 1. Ampliar orden y nombres
+ORDEN_NIVELES.push('limit','agregados','texto','case','nulos','cast','subquery','exists','cte','window','crud','proyecto');
+NOMBRES.limit='Nivel 19: LIMIT (10)'; NOMBRES.agregados='Nivel 20: COUNT SUM AVG (10)'; NOMBRES.texto='Nivel 21: Texto UPPER LOWER (10)'; NOMBRES.case='Nivel 22: CASE WHEN (10)'; NOMBRES.nulos='Nivel 23: NULL COALESCE (10)'; NOMBRES.cast='Nivel 24: CAST (10)'; NOMBRES.subquery='Nivel 25: Subqueries (10)'; NOMBRES.exists='Nivel 26: EXISTS (10)'; NOMBRES.cte='Nivel 27: WITH CTE (10)'; NOMBRES.window='Nivel 28: Window ROW_NUMBER (10)'; NOMBRES.crud='Nivel 29: INSERT UPDATE DELETE + Sucio (10)'; NOMBRES.proyecto='Nivel 30: PROYECTO FINAL (10)';
+NIV_TIT.limit='NIVEL 19 - LIMIT'; NIV_TIT.agregados='NIVEL 20 - AGREGADOS'; NIV_TIT.texto='NIVEL 21 - TEXTO'; NIV_TIT.case='NIVEL 22 - CASE WHEN'; NIV_TIT.nulos='NIVEL 23 - NULOS'; NIV_TIT.cast='NIVEL 24 - CAST'; NIV_TIT.subquery='NIVEL 25 - SUBQUERIES'; NIV_TIT.exists='NIVEL 26 - EXISTS'; NIV_TIT.cte='NIVEL 27 - CTE'; NIV_TIT.window='NIVEL 28 - WINDOW'; NIV_TIT.crud='NIVEL 29 - CRUD + SUCIO'; NIV_TIT.proyecto='NIVEL 30 - PROYECTO FINAL';
+
+// 2. Ejercicios nuevos - van despues de orderby, ya mezclados, no solo SELECT
+PASOS_POR_NIVEL.limit=[
+ {q:'Muestra players <b>LIMIT 5</b>',r:'SELECT * FROM players LIMIT 5',h:'Usa LIMIT'},
+ {q:'Muestra players <b>ORDER BY level DESC LIMIT 3</b>',r:'SELECT * FROM players ORDER BY level DESC LIMIT 3',h:'ORDER BY + LIMIT'},
+ {q:'Muestra warriors donde power > 50 <b>LIMIT 10</b>',r:'SELECT * FROM warriors WHERE power > 50 LIMIT 10',h:'WHERE + LIMIT'},
+ {q:'Muestra players <b>LIMIT 5 OFFSET 5</b> - pagina 2',r:'SELECT * FROM players ORDER BY level DESC LIMIT 5 OFFSET 5',h:'LIMIT + OFFSET'},
+ {q:'Saca <b>TOP 10</b> de matches ORDER BY score DESC',r:'SELECT * FROM matches ORDER BY score DESC LIMIT 10',h:'TOP 10'},
+ {q:'Muestra players <b>ORDER BY nickname ASC LIMIT 5</b>',r:'SELECT * FROM players ORDER BY nickname ASC LIMIT 5',h:'ORDER BY + LIMIT'},
+ {q:'Saca guild, COUNT(*) GROUP BY guild <b>LIMIT 3</b>',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild LIMIT 3',h:'GROUP BY + LIMIT'},
+ {q:'Muestra warriors <b>ORDER BY power DESC LIMIT 1</b> - el mas fuerte',r:'SELECT * FROM warriors ORDER BY power DESC LIMIT 1',h:'El top 1'},
+ {q:'Muestra players donde level > 10 <b>ORDER BY level DESC LIMIT 5</b>',r:'SELECT * FROM players WHERE level > 10 ORDER BY level DESC LIMIT 5',h:'WHERE + ORDER + LIMIT'},
+ {q:'BOSS: Saca guild, COUNT(*) GROUP BY guild ORDER BY COUNT(*) DESC <b>LIMIT 3</b>',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild ORDER BY COUNT(*) DESC LIMIT 3',h:'BOSS LIMIT'}
+];
+PASOS_POR_NIVEL.agregados=[
+ {q:'Saca <b>COUNT(*)</b> de players',r:'SELECT COUNT(*) FROM players',h:'Usa COUNT'},
+ {q:'Saca <b>SUM(power)</b> de warriors',r:'SELECT SUM(power) FROM warriors',h:'Usa SUM'},
+ {q:'Saca <b>AVG(level)</b> de players',r:'SELECT AVG(level) FROM players',h:'Usa AVG'},
+ {q:'Saca <b>MIN(power), MAX(power)</b> de warriors',r:'SELECT MIN(power), MAX(power) FROM warriors',h:'MIN + MAX'},
+ {q:'Saca <b>COUNT(*) donde level > 10</b>',r:'SELECT COUNT(*) FROM players WHERE level > 10',h:'COUNT + WHERE'},
+ {q:'Saca <b>AVG(power) donde guild = \'Nova\'</b>',r:"SELECT AVG(power) FROM warriors WHERE guild = 'Nova'",h:'AVG + WHERE'},
+ {q:'Saca <b>COUNT(DISTINCT guild)</b> de warriors',r:'SELECT COUNT(DISTINCT guild) FROM warriors',h:'COUNT DISTINCT'},
+ {q:'Saca <b>SUM(score)</b> de matches donde score > 100',r:'SELECT SUM(score) FROM matches WHERE score > 100',h:'SUM + WHERE'},
+ {q:'Saca <b>AVG(power) AS prom</b> de warriors',r:'SELECT AVG(power) AS prom FROM warriors',h:'AVG + AS'},
+ {q:'BOSS: Saca <b>COUNT(*), AVG(power), SUM(power)</b> de warriors donde power > 50',r:'SELECT COUNT(*), AVG(power), SUM(power) FROM warriors WHERE power > 50',h:'BOSS agregados'}
+];
+PASOS_POR_NIVEL.texto=[
+ {q:"Saca nickname en <b>UPPER(nickname)</b>",r:'SELECT UPPER(nickname) FROM players',h:'Usa UPPER'},
+ {q:"Saca nickname en <b>LOWER(nickname)</b>",r:'SELECT LOWER(nickname) FROM players',h:'Usa LOWER'},
+ {q:"Saca <b>LENGTH(nickname)</b> de players",r:'SELECT nickname, LENGTH(nickname) FROM players',h:'Usa LENGTH'},
+ {q:"Saca players donde <b>UPPER(guild) = 'NOVA'</b>",r:"SELECT * FROM players WHERE UPPER(guild) = 'NOVA'",h:'UPPER + WHERE'},
+ {q:"Saca nickname con <b>CONCAT(nickname, ' - ', guild)</b>",r:"SELECT CONCAT(nickname, ' - ', guild) FROM players",h:'Usa CONCAT'},
+ {q:"Saca players donde nickname LIKE 'N%' con <b>LOWER</b>",r:"SELECT * FROM players WHERE LOWER(nickname) LIKE 'n%'",h:'LOWER + LIKE'},
+ {q:"Saca <b>TRIM(nickname)</b> - quita espacios",r:'SELECT TRIM(nickname) FROM players',h:'Usa TRIM'},
+ {q:"Saca <b>SUBSTR(nickname, 1, 3)</b> - primeros 3",r:'SELECT SUBSTR(nickname, 1, 3) FROM players',h:'Usa SUBSTR'},
+ {q:"Saca nickname, guild en <b>UPPER</b> ORDER BY nickname",r:'SELECT UPPER(nickname), UPPER(guild) FROM players ORDER BY nickname ASC',h:'UPPER + ORDER'},
+ {q:"BOSS: Saca <b>UPPER(nickname) AS alias</b> donde level > 10",r:'SELECT UPPER(nickname) AS alias FROM players WHERE level > 10',h:'BOSS texto'}
+];
+PASOS_POR_NIVEL.case=[
+ {q:"Saca nickname, <b>CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END</b>",r:"SELECT nickname, CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END AS rango FROM players",h:'Usa CASE'},
+ {q:"Saca nickname, <b>CASE WHEN power > 80 THEN 'FUERTE' ELSE 'DEBIL' END</b>",r:"SELECT nickname, CASE WHEN power > 80 THEN 'FUERTE' ELSE 'DEBIL' END AS fuerza FROM warriors",h:'CASE + power'},
+ {q:"Saca <b>CASE WHEN score > 100 THEN 'WIN' ELSE 'LOSE' END</b> de matches",r:"SELECT score, CASE WHEN score > 100 THEN 'WIN' ELSE 'LOSE' END AS resultado FROM matches",h:'CASE score'},
+ {q:"Saca guild, <b>CASE WHEN COUNT(*) > 2 THEN 'GRANDE' ELSE 'CHICO' END</b> GROUP BY guild",r:"SELECT guild, CASE WHEN COUNT(*) > 2 THEN 'GRANDE' ELSE 'CHICO' END AS tamano FROM warriors GROUP BY guild",h:'CASE + GROUP BY'},
+ {q:"Saca nickname, <b>CASE WHEN level >= 20 THEN 'MAX' WHEN level >= 10 THEN 'MEDIO' ELSE 'BAJO' END</b>",r:"SELECT nickname, CASE WHEN level >= 20 THEN 'MAX' WHEN level >= 10 THEN 'MEDIO' ELSE 'BAJO' END AS nivel_txt FROM players",h:'CASE con 3'},
+ {q:"Saca players donde <b>CASE</b> da PRO - usa WHERE level > 15",r:'SELECT * FROM players WHERE level > 15',h:'WHERE para CASE'},
+ {q:"Saca <b>COUNT(CASE WHEN level > 15 THEN 1 END)</b> - cuenta pros",r:'SELECT COUNT(CASE WHEN level > 15 THEN 1 END) AS pros FROM players',h:'COUNT + CASE'},
+ {q:"Saca <b>SUM(CASE WHEN guild = 'Nova' THEN 1 ELSE 0 END)</b>",r:"SELECT SUM(CASE WHEN guild = 'Nova' THEN 1 ELSE 0 END) AS nova_count FROM players",h:'SUM + CASE'},
+ {q:"Saca nickname, <b>CASE WHEN guild = 'Nova' THEN 'ROJO' ELSE 'OTRO' END</b>",r:"SELECT nickname, CASE WHEN guild = 'Nova' THEN 'ROJO' ELSE 'OTRO' END AS color FROM players",h:'CASE guild'},
+ {q:"BOSS: Saca nickname, level, <b>CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END AS rango</b> ORDER BY level DESC LIMIT 5",r:"SELECT nickname, level, CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END AS rango FROM players ORDER BY level DESC LIMIT 5",h:'BOSS CASE'}
+];
+PASOS_POR_NIVEL.nulos=[
+ {q:'Saca players donde <b>level IS NULL</b>',r:'SELECT * FROM players WHERE level IS NULL',h:'Usa IS NULL'},
+ {q:'Saca players donde <b>level IS NOT NULL</b>',r:'SELECT * FROM players WHERE level IS NOT NULL',h:'IS NOT NULL'},
+ {q:'Saca nickname, <b>COALESCE(guild, \'SIN GREMIO\')</b> - limpia NULL',r:"SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS guild_limpio FROM players",h:'Usa COALESCE'},
+ {q:'Saca <b>COALESCE(power, 0)</b> - NULL a 0',r:'SELECT COALESCE(power, 0) AS power_limpio FROM warriors',h:'COALESCE a 0'},
+ {q:'Saca <b>COUNT(*) donde guild IS NULL</b> - datos sucios',r:'SELECT COUNT(*) FROM players WHERE guild IS NULL',h:'Cuenta NULLs'},
+ {q:'Saca players donde <b>nickname IS NULL OR guild IS NULL</b>',r:'SELECT * FROM players WHERE nickname IS NULL OR guild IS NULL',h:'NULL + OR'},
+ {q:'Saca <b>COALESCE(level, 1) AS level_limpio</b>',r:'SELECT COALESCE(level, 1) AS level_limpio FROM players',h:'COALESCE level'},
+ {q:'Saca nickname, <b>CASE WHEN guild IS NULL THEN \'SIN GREMIO\' ELSE guild END</b>',r:"SELECT nickname, CASE WHEN guild IS NULL THEN 'SIN GREMIO' ELSE guild END AS guild2 FROM players",h:'CASE + IS NULL'},
+ {q:'Saca <b>COUNT(guild)</b> vs COUNT(*) - COUNT ignora NULL',r:'SELECT COUNT(guild), COUNT(*) FROM players',h:'COUNT ignora NULL'},
+ {q:'BOSS: Saca nickname, <b>COALESCE(guild, \'SIN GREMIO\')</b> donde level IS NOT NULL ORDER BY nickname ASC',r:"SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS guild_limpio FROM players WHERE level IS NOT NULL ORDER BY nickname ASC",h:'BOSS NULOS'}
+];
+PASOS_POR_NIVEL.cast=[
+ {q:'Saca <b>CAST(level AS TEXT)</b> de players',r:'SELECT CAST(level AS TEXT) FROM players',h:'Usa CAST'},
+ {q:'Saca <b>CAST(power AS REAL)</b> de warriors',r:'SELECT CAST(power AS REAL) FROM warriors',h:'CAST a REAL'},
+ {q:'Saca <b>CAST(score AS INTEGER)</b> de matches',r:'SELECT CAST(score AS INTEGER) FROM matches',h:'CAST a INTEGER'},
+ {q:'Saca AVG(level) con <b>CAST(AVG(level) AS INTEGER)</b>',r:'SELECT CAST(AVG(level) AS INTEGER) AS prom_entero FROM players',h:'CAST + AVG'},
+ {q:'Saca <b>CAST(level AS TEXT) || \' - \' || nickname</b>',r:"SELECT CAST(level AS TEXT) || ' - ' || nickname FROM players",h:'CAST + concat'},
+ {q:'Saca players donde <b>CAST(level AS TEXT) = \'10\'</b>',r:"SELECT * FROM players WHERE CAST(level AS TEXT) = '10'",h:'CAST en WHERE'},
+ {q:'Saca <b>CAST(power / 2 AS INTEGER)</b>',r:'SELECT CAST(power / 2 AS INTEGER) FROM warriors',h:'CAST division'},
+ {q:'Saca <b>CAST(guild AS TEXT)</b>',r:'SELECT CAST(guild AS TEXT) FROM players',h:'CAST texto'},
+ {q:'Saca <b>CAST(COUNT(*) AS REAL) / 10</b>',r:'SELECT CAST(COUNT(*) AS REAL) / 10 FROM players',h:'CAST para dividir bien'},
+ {q:'BOSS: Saca nickname, <b>CAST(level AS TEXT) AS level_txt</b> ORDER BY level DESC LIMIT 5',r:'SELECT nickname, CAST(level AS TEXT) AS level_txt FROM players ORDER BY level DESC LIMIT 5',h:'BOSS CAST'}
+];
+PASOS_POR_NIVEL.subquery=[
+ {q:'Saca players donde level > <b>(SELECT AVG(level) FROM players)</b>',r:'SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players)',h:'Subquery en WHERE'},
+ {q:'Saca warriors donde power > <b>(SELECT MAX(power) FROM warriors WHERE guild = \'Nova\')</b>',r:"SELECT * FROM warriors WHERE power > (SELECT MAX(power) FROM warriors WHERE guild = 'Nova')",h:'Subquery MAX'},
+ {q:'Saca nickname de players donde id IN <b>(SELECT player_id FROM matches WHERE score > 100)</b>',r:'SELECT nickname FROM players WHERE id IN (SELECT player_id FROM matches WHERE score > 100)',h:'IN + Subquery'},
+ {q:'Saca players donde level = <b>(SELECT MAX(level) FROM players)</b> - el max',r:'SELECT * FROM players WHERE level = (SELECT MAX(level) FROM players)',h:'Subquery MAX level'},
+ {q:'Saca <b>(SELECT COUNT(*) FROM players)</b> como total',r:'SELECT (SELECT COUNT(*) FROM players) AS total',h:'Subquery en SELECT'},
+ {q:'Saca guild, COUNT(*) donde guild IN <b>(SELECT guild FROM warriors WHERE power > 80)</b>',r:"SELECT guild, COUNT(*) FROM warriors WHERE guild IN (SELECT guild FROM warriors WHERE power > 80) GROUP BY guild",h:'IN + Subquery'},
+ {q:'Saca players donde EXISTS - lo veras en nivel 26, por ahora <b>level > (SELECT AVG(level) FROM players)</b>',r:'SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players)',h:'Subquery AVG'},
+ {q:'Saca warriors donde power > <b>(SELECT AVG(power) FROM warriors)</b> ORDER BY power DESC LIMIT 5',r:'SELECT * FROM warriors WHERE power > (SELECT AVG(power) FROM warriors) ORDER BY power DESC LIMIT 5',h:'Subquery + LIMIT'},
+ {q:'Saca nickname, level, <b>(SELECT AVG(level) FROM players) AS prom</b>',r:'SELECT nickname, level, (SELECT AVG(level) FROM players) AS prom FROM players',h:'Subquery columna'},
+ {q:'BOSS: Saca players donde level > <b>(SELECT AVG(level) FROM players)</b> AND guild = \'Nova\'',r:"SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players) AND guild = 'Nova'",h:'BOSS subquery'}
+];
+PASOS_POR_NIVEL.exists=[
+ {q:'Saca players donde <b>EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)</b> - si jugo',r:'SELECT * FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',h:'Usa EXISTS'},
+ {q:'Saca players donde <b>NOT EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)</b> - nunca jugo',r:'SELECT * FROM players WHERE NOT EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',h:'NOT EXISTS'},
+ {q:'Saca warriors donde <b>EXISTS (SELECT 1 FROM guilds WHERE guilds.id = warriors.guild_id)</b>',r:'SELECT * FROM warriors WHERE EXISTS (SELECT 1 FROM guilds WHERE guilds.id = warriors.guild_id)',h:'EXISTS + guilds'},
+ {q:'Saca players donde <b>EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND score > 100)</b>',r:'SELECT * FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND score > 100)',h:'EXISTS + score'},
+ {q:'Saca guilds donde <b>EXISTS (SELECT 1 FROM warriors WHERE warriors.guild = guilds.name)</b>',r:'SELECT * FROM guilds WHERE EXISTS (SELECT 1 FROM warriors WHERE warriors.guild = guilds.name)',h:'EXISTS guilds'},
+ {q:'Saca players donde <b>NOT EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND score > 50)</b>',r:'SELECT * FROM players WHERE NOT EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND score > 50)',h:'NOT EXISTS + score'},
+ {q:'Saca players con <b>EXISTS</b> y level > 10',r:'SELECT * FROM players WHERE level > 10 AND EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',h:'EXISTS + WHERE'},
+ {q:'Saca <b>COUNT(*) donde EXISTS</b> - cuantos si jugaron',r:'SELECT COUNT(*) FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',h:'COUNT + EXISTS'},
+ {q:'Saca nickname donde <b>EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)</b> ORDER BY nickname ASC',r:'SELECT nickname FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id) ORDER BY nickname ASC',h:'EXISTS + ORDER'},
+ {q:'BOSS: Saca nickname, level donde <b>EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND score > 100)</b> LIMIT 5',r:'SELECT nickname, level FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND score > 100) LIMIT 5',h:'BOSS EXISTS'}
+];
+PASOS_POR_NIVEL.cte=[
+ {q:"Con <b>WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT * FROM pros</b>",r:'WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT * FROM pros',h:'Usa WITH'},
+ {q:"Con <b>WITH fuertes AS (SELECT * FROM warriors WHERE power > 80) SELECT COUNT(*) FROM fuertes</b>",r:'WITH fuertes AS (SELECT * FROM warriors WHERE power > 80) SELECT COUNT(*) FROM fuertes',h:'WITH + COUNT'},
+ {q:"Con <b>WITH nova AS (SELECT * FROM players WHERE guild = 'Nova') SELECT * FROM nova ORDER BY level DESC</b>",r:"WITH nova AS (SELECT * FROM players WHERE guild = 'Nova') SELECT * FROM nova ORDER BY level DESC",h:'WITH + ORDER'},
+ {q:"Con <b>WITH prom AS (SELECT AVG(level) AS p FROM players) SELECT * FROM players, prom WHERE level > p</b>",r:'WITH prom AS (SELECT AVG(level) AS p FROM players) SELECT * FROM players, prom WHERE level > p',h:'WITH + AVG'},
+ {q:"Con <b>WITH top AS (SELECT * FROM warriors ORDER BY power DESC LIMIT 5) SELECT nickname FROM top</b>",r:'WITH top AS (SELECT * FROM warriors ORDER BY power DESC LIMIT 5) SELECT nickname FROM top',h:'WITH + LIMIT'},
+ {q:"Con <b>WITH por_guild AS (SELECT guild, COUNT(*) AS total FROM warriors GROUP BY guild) SELECT * FROM por_guild WHERE total > 2</b>",r:'WITH por_guild AS (SELECT guild, COUNT(*) AS total FROM warriors GROUP BY guild) SELECT * FROM por_guild WHERE total > 2',h:'WITH + GROUP BY'},
+ {q:"Con <b>WITH a AS (SELECT * FROM players WHERE level > 10), b AS (SELECT * FROM a WHERE guild = 'Nova') SELECT * FROM b</b> - doble CTE",r:"WITH a AS (SELECT * FROM players WHERE level > 10), b AS (SELECT * FROM a WHERE guild = 'Nova') SELECT * FROM b",h:'Doble WITH'},
+ {q:"Con <b>WITH limpios AS (SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS g FROM players) SELECT * FROM limpios</b> - limpia NULL",r:"WITH limpios AS (SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS g FROM players) SELECT * FROM limpios",h:'WITH + COALESCE'},
+ {q:"Con <b>WITH rangos AS (SELECT nickname, CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END AS rango FROM players) SELECT * FROM rangos WHERE rango = 'PRO'</b>",r:"WITH rangos AS (SELECT nickname, CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END AS rango FROM players) SELECT * FROM rangos WHERE rango = 'PRO'",h:'WITH + CASE'},
+ {q:"BOSS: Con <b>WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT guild, COUNT(*) FROM pros GROUP BY guild ORDER BY COUNT(*) DESC</b>",r:'WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT guild, COUNT(*) FROM pros GROUP BY guild ORDER BY COUNT(*) DESC',h:'BOSS CTE'}
+];
+PASOS_POR_NIVEL.window=[
+ {q:'Saca nickname, level, <b>ROW_NUMBER() OVER (ORDER BY level DESC) AS rank</b>',r:'SELECT nickname, level, ROW_NUMBER() OVER (ORDER BY level DESC) AS rank FROM players',h:'Usa ROW_NUMBER'},
+ {q:'Saca nickname, guild, <b>RANK() OVER (PARTITION BY guild ORDER BY level DESC) AS rank_guild</b>',r:'SELECT nickname, guild, RANK() OVER (PARTITION BY guild ORDER BY level DESC) AS rank_guild FROM players',h:'RANK + PARTITION'},
+ {q:'Saca nickname, power, <b>ROW_NUMBER() OVER (PARTITION BY guild ORDER BY power DESC) AS r</b> de warriors',r:'SELECT nickname, power, ROW_NUMBER() OVER (PARTITION BY guild ORDER BY power DESC) AS r FROM warriors',h:'ROW_NUMBER + PARTITION'},
+ {q:'Saca nickname, level, <b>LAG(level) OVER (ORDER BY level ASC) AS anterior</b>',r:'SELECT nickname, level, LAG(level) OVER (ORDER BY level ASC) AS anterior FROM players',h:'Usa LAG'},
+ {q:'Saca nickname, level, <b>LEAD(level) OVER (ORDER BY level ASC) AS siguiente</b>',r:'SELECT nickname, level, LEAD(level) OVER (ORDER BY level ASC) AS siguiente FROM players',h:'Usa LEAD'},
+ {q:'Saca nickname, <b>SUM(power) OVER (PARTITION BY guild) AS suma_guild</b> de warriors',r:'SELECT nickname, SUM(power) OVER (PARTITION BY guild) AS suma_guild FROM warriors',h:'SUM OVER'},
+ {q:'Saca nickname, level, <b>AVG(level) OVER (PARTITION BY guild) AS prom_guild</b>',r:'SELECT nickname, level, AVG(level) OVER (PARTITION BY guild) AS prom_guild FROM players',h:'AVG OVER'},
+ {q:'Saca nickname, power, <b>DENSE_RANK() OVER (ORDER BY power DESC) AS dr</b>',r:'SELECT nickname, power, DENSE_RANK() OVER (ORDER BY power DESC) AS dr FROM warriors',h:'DENSE_RANK'},
+ {q:'Saca nickname, level, <b>ROW_NUMBER() OVER (ORDER BY level DESC) AS rank</b> LIMIT 5 - top 5',r:'SELECT nickname, level, ROW_NUMBER() OVER (ORDER BY level DESC) AS rank FROM players LIMIT 5',h:'ROW_NUMBER + LIMIT'},
+ {q:'BOSS: Saca nickname, guild, power, <b>ROW_NUMBER() OVER (PARTITION BY guild ORDER BY power DESC) AS r</b> ORDER BY guild ASC, r ASC',r:'SELECT nickname, guild, power, ROW_NUMBER() OVER (PARTITION BY guild ORDER BY power DESC) AS r FROM warriors ORDER BY guild ASC, r ASC',h:'BOSS WINDOW'}
+];
+PASOS_POR_NIVEL.crud=[
+ {q:'<b>INSERT INTO players (nickname, level) VALUES (\'Nuevo\', 1)</b> - mete un player',r:"INSERT INTO players (nickname, level) VALUES ('Nuevo', 1)",h:'Usa INSERT'},
+ {q:'<b>UPDATE players SET level = 20 WHERE nickname = \'Nuevo\'</b> - sube nivel',r:"UPDATE players SET level = 20 WHERE nickname = 'Nuevo'",h:'Usa UPDATE'},
+ {q:'<b>DELETE FROM players WHERE nickname = \'Nuevo\'</b> - borra',r:"DELETE FROM players WHERE nickname = 'Nuevo'",h:'Usa DELETE'},
+ {q:'<b>INSERT INTO warriors (nickname, power) VALUES (\'Boss\', 999)</b>',r:"INSERT INTO warriors (nickname, power) VALUES ('Boss', 999)",h:'INSERT warriors'},
+ {q:'<b>UPDATE warriors SET power = power + 10 WHERE guild = \'Nova\'</b> - datos sucios: sube 10',r:"UPDATE warriors SET power = power + 10 WHERE guild = 'Nova'",h:'UPDATE + suma'},
+ {q:'<b>UPDATE players SET guild = COALESCE(guild, \'SIN GREMIO\') WHERE guild IS NULL</b> - limpia NULLs',r:"UPDATE players SET guild = COALESCE(guild, 'SIN GREMIO') WHERE guild IS NULL",h:'UPDATE limpia NULL'},
+ {q:'<b>DELETE FROM players WHERE level IS NULL</b> - borra sucios',r:'DELETE FROM players WHERE level IS NULL',h:'DELETE NULLs'},
+ {q:'<b>UPDATE players SET nickname = UPPER(nickname) WHERE level > 10</b> - limpia texto',r:'UPDATE players SET nickname = UPPER(nickname) WHERE level > 10',h:'UPDATE + UPPER'},
+ {q:'<b>INSERT INTO players (nickname, level, guild) VALUES (\'Limpio\', 5, \'Nova\')</b>',r:"INSERT INTO players (nickname, level, guild) VALUES ('Limpio', 5, 'Nova')",h:'INSERT completo'},
+ {q:'BOSS SUCIO: <b>UPDATE players SET guild = \'SIN GREMIO\' WHERE guild IS NULL</b> - deja sin NULLs',r:"UPDATE players SET guild = 'SIN GREMIO' WHERE guild IS NULL",h:'BOSS CRUD sucio'}
+];
+PASOS_POR_NIVEL.proyecto=[
+ {q:'PROYECTO: Saca guild, COUNT(*) GROUP BY guild HAVING COUNT(*) > 1 ORDER BY COUNT(*) DESC LIMIT 3',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild HAVING COUNT(*) > 1 ORDER BY COUNT(*) DESC LIMIT 3',h:'Proyecto 1'},
+ {q:'PROYECTO: Saca nickname, COALESCE(guild, \'SIN GREMIO\') AS guild_limpio WHERE level IS NOT NULL',r:"SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS guild_limpio FROM players WHERE level IS NOT NULL",h:'Proyecto limpia'},
+ {q:'PROYECTO: Con WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT guild, COUNT(*) FROM pros GROUP BY guild',r:'WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT guild, COUNT(*) FROM pros GROUP BY guild',h:'Proyecto CTE'},
+ {q:'PROYECTO: Saca nickname, CASE WHEN level > 15 THEN \'PRO\' ELSE \'NOVATO\' END AS rango ORDER BY level DESC LIMIT 5',r:"SELECT nickname, CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END AS rango FROM players ORDER BY level DESC LIMIT 5",h:'Proyecto CASE'},
+ {q:'PROYECTO: Saca players donde level > (SELECT AVG(level) FROM players) ORDER BY level DESC',r:'SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players) ORDER BY level DESC',h:'Proyecto subquery'},
+ {q:'PROYECTO: Saca nickname, ROW_NUMBER() OVER (ORDER BY level DESC) AS rank FROM players LIMIT 5',r:'SELECT nickname, ROW_NUMBER() OVER (ORDER BY level DESC) AS rank FROM players LIMIT 5',h:'Proyecto window'},
+ {q:'PROYECTO: Saca guild, AVG(power) FROM warriors GROUP BY guild HAVING AVG(power) > 60 ORDER BY AVG(power) DESC',r:'SELECT guild, AVG(power) FROM warriors GROUP BY guild HAVING AVG(power) > 60 ORDER BY AVG(power) DESC',h:'Proyecto AVG'},
+ {q:'PROYECTO: Saca players donde EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',r:'SELECT * FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',h:'Proyecto EXISTS'},
+ {q:'PROYECTO: Saca UPPER(nickname) AS alias, level FROM players WHERE level > 10 ORDER BY alias ASC LIMIT 10',r:'SELECT UPPER(nickname) AS alias, level FROM players WHERE level > 10 ORDER BY alias ASC LIMIT 10',h:'Proyecto texto'},
+ {q:'BOSS FINAL: Saca guild, COUNT(*), AVG(power) FROM warriors WHERE power > 50 GROUP BY guild HAVING COUNT(*) > 1 ORDER BY AVG(power) DESC LIMIT 3',r:'SELECT guild, COUNT(*), AVG(power) FROM warriors WHERE power > 50 GROUP BY guild HAVING COUNT(*) > 1 ORDER BY AVG(power) DESC LIMIT 3',h:'BOSS FINAL 30'}
+];
+
+// 3. Misiones nuevas - push, no tocas las 13 viejas
+MISIONES.push(
+ {id:'L1',tier:'LEGEND',unlock:19,titulo:'LEGEND 1 - Top y conteo',historia:'Eres analista: top 5 y conteos. 20 pasos.',pasos:[
+  {q:'Saca top 5 ORDER BY level DESC LIMIT 5. Tipea:',r:'SELECT * FROM players ORDER BY level DESC LIMIT 5',usa:['ORDER BY','LIMIT']},
+  {q:'Saca COUNT(*) de players. Tipea:',r:'SELECT COUNT(*) FROM players',usa:['COUNT']},
+  {q:'Saca AVG(level) de players. Tipea:',r:'SELECT AVG(level) FROM players',usa:['AVG']},
+  {q:'Saca SUM(power) de warriors. Tipea:',r:'SELECT SUM(power) FROM warriors',usa:['SUM']},
+  {q:'Saca players LIMIT 10. Tipea:',r:'SELECT * FROM players LIMIT 10',usa:['LIMIT']},
+  {q:'Saca COUNT(*) donde level > 10. Tipea:',r:'SELECT COUNT(*) FROM players WHERE level > 10',usa:['COUNT','WHERE']},
+  {q:'Saca MIN(power), MAX(power) de warriors. Tipea:',r:'SELECT MIN(power), MAX(power) FROM warriors',usa:['MIN','MAX']},
+  {q:'Saca players ORDER BY level DESC LIMIT 3. Tipea:',r:'SELECT * FROM players ORDER BY level DESC LIMIT 3',usa:['ORDER BY','LIMIT']},
+  {q:'Saca COUNT(DISTINCT guild) de warriors. Tipea:',r:'SELECT COUNT(DISTINCT guild) FROM warriors',usa:['COUNT','DISTINCT']},
+  {q:'Saca AVG(power) donde guild = \'Nova\'. Tipea:',r:"SELECT AVG(power) FROM warriors WHERE guild = 'Nova'",usa:['AVG','WHERE']},
+  {q:'Saca top 10 matches ORDER BY score DESC LIMIT 10. Tipea:',r:'SELECT * FROM matches ORDER BY score DESC LIMIT 10',usa:['ORDER BY','LIMIT']},
+  {q:'Saca SUM(score) donde score > 100. Tipea:',r:'SELECT SUM(score) FROM matches WHERE score > 100',usa:['SUM','WHERE']},
+  {q:'Saca players LIMIT 5 OFFSET 5. Tipea:',r:'SELECT * FROM players ORDER BY level DESC LIMIT 5 OFFSET 5',usa:['LIMIT','OFFSET']},
+  {q:'Saca guild, COUNT(*) GROUP BY guild LIMIT 3. Tipea:',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild LIMIT 3',usa:['GROUP BY','LIMIT']},
+  {q:'Saca AVG(level) AS prom de players. Tipea:',r:'SELECT AVG(level) AS prom FROM players',usa:['AVG','AS']},
+  {q:'Saca COUNT(*) AS total de warriors. Tipea:',r:'SELECT COUNT(*) AS total FROM warriors',usa:['COUNT','AS']},
+  {q:'Saca players donde power > 50 LIMIT 5 - usa warriors. Tipea:',r:'SELECT * FROM warriors WHERE power > 50 LIMIT 5',usa:['WHERE','LIMIT']},
+  {q:'Saca MAX(level) de players. Tipea:',r:'SELECT MAX(level) FROM players',usa:['MAX']},
+  {q:'Saca MIN(level) de players. Tipea:',r:'SELECT MIN(level) FROM players',usa:['MIN']},
+  {q:'BOSS: Saca guild, COUNT(*) GROUP BY guild ORDER BY COUNT(*) DESC LIMIT 3. Tipea:',r:'SELECT guild, COUNT(*) FROM warriors GROUP BY guild ORDER BY COUNT(*) DESC LIMIT 3',usa:['GROUP BY','ORDER BY','LIMIT']}
+ ]},
+ {id:'L2',tier:'DBA',unlock:27,titulo:'DBA 1 - CTE y Window',historia:'Eres DBA: CTE y ranking. 20 pasos.',pasos:[
+  {q:'Con WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT * FROM pros. Tipea:',r:'WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT * FROM pros',usa:['WITH']},
+  {q:'Saca ROW_NUMBER() OVER (ORDER BY level DESC) AS rank. Tipea:',r:'SELECT nickname, level, ROW_NUMBER() OVER (ORDER BY level DESC) AS rank FROM players',usa:['ROW_NUMBER']},
+  {q:'Saca CASE WHEN level > 15 THEN \'PRO\' ELSE \'NOVATO\' END. Tipea:',r:"SELECT nickname, CASE WHEN level > 15 THEN 'PRO' ELSE 'NOVATO' END AS rango FROM players",usa:['CASE']},
+  {q:'Saca COALESCE(guild, \'SIN GREMIO\'). Tipea:',r:"SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS guild_limpio FROM players",usa:['COALESCE']},
+  {q:'Saca players donde level > (SELECT AVG(level) FROM players). Tipea:',r:'SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players)',usa:['SUBQUERY']},
+  {q:'Saca players donde EXISTS matches. Tipea:',r:'SELECT * FROM players WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',usa:['EXISTS']},
+  {q:'Saca UPPER(nickname) de players. Tipea:',r:'SELECT UPPER(nickname) FROM players',usa:['UPPER']},
+  {q:'Saca CAST(level AS TEXT). Tipea:',r:'SELECT CAST(level AS TEXT) FROM players',usa:['CAST']},
+  {q:'Saca RANK() OVER (PARTITION BY guild ORDER BY level DESC). Tipea:',r:'SELECT nickname, guild, RANK() OVER (PARTITION BY guild ORDER BY level DESC) AS rank_guild FROM players',usa:['RANK']},
+  {q:'Con WITH fuertes AS (SELECT * FROM warriors WHERE power > 80) SELECT COUNT(*) FROM fuertes. Tipea:',r:'WITH fuertes AS (SELECT * FROM warriors WHERE power > 80) SELECT COUNT(*) FROM fuertes',usa:['WITH','COUNT']},
+  {q:'Saca LAG(level) OVER (ORDER BY level ASC). Tipea:',r:'SELECT nickname, level, LAG(level) OVER (ORDER BY level ASC) AS anterior FROM players',usa:['LAG']},
+  {q:'Saca players donde level IS NOT NULL. Tipea:',r:'SELECT * FROM players WHERE level IS NOT NULL',usa:['WHERE']},
+  {q:'Saca SUM(power) OVER (PARTITION BY guild). Tipea:',r:'SELECT nickname, SUM(power) OVER (PARTITION BY guild) AS suma_guild FROM warriors',usa:['SUM','OVER']},
+  {q:'Saca players donde NOT EXISTS matches - nunca jugo. Tipea:',r:'SELECT * FROM players WHERE NOT EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id)',usa:['NOT EXISTS']},
+  {q:'Saca CASE WHEN power > 80 THEN \'FUERTE\' ELSE \'DEBIL\' END. Tipea:',r:"SELECT nickname, CASE WHEN power > 80 THEN 'FUERTE' ELSE 'DEBIL' END AS fuerza FROM warriors",usa:['CASE']},
+  {q:'Con WITH nova AS (SELECT * FROM players WHERE guild = \'Nova\') SELECT * FROM nova. Tipea:',r:"WITH nova AS (SELECT * FROM players WHERE guild = 'Nova') SELECT * FROM nova",usa:['WITH']},
+  {q:'Saca AVG(level) OVER (PARTITION BY guild). Tipea:',r:'SELECT nickname, level, AVG(level) OVER (PARTITION BY guild) AS prom_guild FROM players',usa:['AVG','OVER']},
+  {q:'Saca COALESCE(power, 0) de warriors. Tipea:',r:'SELECT COALESCE(power, 0) AS power_limpio FROM warriors',usa:['COALESCE']},
+  {q:'Saca DENSE_RANK() OVER (ORDER BY power DESC). Tipea:',r:'SELECT nickname, power, DENSE_RANK() OVER (ORDER BY power DESC) AS dr FROM warriors',usa:['DENSE_RANK']},
+  {q:'BOSS: Con WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT guild, COUNT(*) FROM pros GROUP BY guild. Tipea:',r:'WITH pros AS (SELECT * FROM players WHERE level > 15) SELECT guild, COUNT(*) FROM pros GROUP BY guild',usa:['WITH','GROUP BY']}
+ ]},
+ {id:'L3',tier:'ROOT',unlock:29,titulo:'ROOT 1 - Limpia y modifica',historia:'Eres ROOT: limpia datos sucios y modifica. 20 pasos.',pasos:[
+  {q:'INSERT INTO players (nickname, level) VALUES (\'Nuevo\', 1). Tipea:',r:"INSERT INTO players (nickname, level) VALUES ('Nuevo', 1)",usa:['INSERT']},
+  {q:'UPDATE players SET level = 20 WHERE nickname = \'Nuevo\'. Tipea:',r:"UPDATE players SET level = 20 WHERE nickname = 'Nuevo'",usa:['UPDATE']},
+  {q:'DELETE FROM players WHERE nickname = \'Nuevo\'. Tipea:',r:"DELETE FROM players WHERE nickname = 'Nuevo'",usa:['DELETE']},
+  {q:'Saca players donde guild IS NULL - sucios. Tipea:',r:'SELECT * FROM players WHERE guild IS NULL',usa:['IS NULL']},
+  {q:'Saca COALESCE(guild, \'SIN GREMIO\') - limpia. Tipea:',r:"SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS guild_limpio FROM players",usa:['COALESCE']},
+  {q:'UPDATE players SET guild = \'SIN GREMIO\' WHERE guild IS NULL. Tipea:',r:"UPDATE players SET guild = 'SIN GREMIO' WHERE guild IS NULL",usa:['UPDATE','IS NULL']},
+  {q:'Saca COUNT(*) donde guild IS NULL. Tipea:',r:'SELECT COUNT(*) FROM players WHERE guild IS NULL',usa:['COUNT','IS NULL']},
+  {q:'UPDATE warriors SET power = power + 10 WHERE guild = \'Nova\'. Tipea:',r:"UPDATE warriors SET power = power + 10 WHERE guild = 'Nova'",usa:['UPDATE']},
+  {q:'Saca UPPER(nickname) - limpia texto. Tipea:',r:'SELECT UPPER(nickname) FROM players',usa:['UPPER']},
+  {q:'UPDATE players SET nickname = UPPER(nickname) WHERE level > 10. Tipea:',r:'UPDATE players SET nickname = UPPER(nickname) WHERE level > 10',usa:['UPDATE','UPPER']},
+  {q:'DELETE FROM players WHERE level IS NULL - borra sucios. Tipea:',r:'DELETE FROM players WHERE level IS NULL',usa:['DELETE','IS NULL']},
+  {q:'Saca players donde level IS NOT NULL. Tipea:',r:'SELECT * FROM players WHERE level IS NOT NULL',usa:['IS NOT NULL']},
+  {q:'INSERT INTO warriors (nickname, power) VALUES (\'Boss\', 999). Tipea:',r:"INSERT INTO warriors (nickname, power) VALUES ('Boss', 999)",usa:['INSERT']},
+  {q:'Saca TRIM(nickname) - quita espacios. Tipea:',r:'SELECT TRIM(nickname) FROM players',usa:['TRIM']},
+  {q:'UPDATE players SET guild = COALESCE(guild, \'SIN GREMIO\') WHERE guild IS NULL. Tipea:',r:"UPDATE players SET guild = COALESCE(guild, 'SIN GREMIO') WHERE guild IS NULL",usa:['UPDATE','COALESCE']},
+  {q:'Saca DISTINCT guild - quita duplicados sucios. Tipea:',r:'SELECT DISTINCT guild FROM players',usa:['DISTINCT']},
+  {q:'Saca COUNT(*) vs COUNT(guild) - NULLs. Tipea:',r:'SELECT COUNT(guild), COUNT(*) FROM players',usa:['COUNT']},
+  {q:'INSERT INTO players (nickname, level, guild) VALUES (\'Limpio\', 5, \'Nova\'). Tipea:',r:"INSERT INTO players (nickname, level, guild) VALUES ('Limpio', 5, 'Nova')",usa:['INSERT']},
+  {q:'Saca nickname, COALESCE(guild, \'SIN GREMIO\') donde level IS NOT NULL. Tipea:',r:"SELECT nickname, COALESCE(guild, 'SIN GREMIO') AS guild_limpio FROM players WHERE level IS NOT NULL",usa:['COALESCE','WHERE']},
+  {q:'BOSS FINAL: UPDATE players SET guild = \'SIN GREMIO\' WHERE guild IS NULL. Tipea:',r:"UPDATE players SET guild = 'SIN GREMIO' WHERE guild IS NULL",usa:['UPDATE','IS NULL']}
+ ]}
+);
+
+// 4. Arreglar el select de niveles para que salgan 19-30 sin tocar HTML
+try{
+  var sel=el('nivel'); if(sel){
+    ORDEN_NIVELES.forEach(function(k){
+      var existe=false; for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===k) existe=true; }
+      if(!existe){ var o=document.createElement('option'); o.value=k; o.text=NOMBRES[k]||k; sel.appendChild(o); }
+    });
+    for(var i=0;i<sel.options.length;i++){ var o=sel.options[i]; o.text=(nivelesHechos.includes(o.value)?'✅ ':'')+(NOMBRES[o.value]||o.text); }
+  }
+}catch(e){}
+
+// 5. PYTHON - cajita abajo de la respuesta
+function pythonDe(sql){
+  if(!sql) return '';
+  var s=String(sql).trim();
+  if(/^INSERT/i.test(s)) return "Python: conn.execute(\""+s.replace(/"/g,"'")+"\") # INSERT - modifica, no devuelve tabla";
+  if(/^UPDATE/i.test(s)) return "Python: conn.execute(\""+s.replace(/"/g,"'")+"\") # UPDATE - cuidado, usa WHERE";
+  if(/^DELETE/i.test(s)) return "Python: conn.execute(\""+s.replace(/"/g,"'")+"\") # DELETE - borra, haz backup antes";
+  if(/^WITH/i.test(s)) return "Python: df = pd.read_sql(\""+s.replace(/"/g,"'")+"\", conn) # CTE en Python igual";
+  return "Python: df = pd.read_sql(\""+s.replace(/"/g,"'")+"\", conn)  # luego df.head()";
+}
+setInterval(function(){
+  try{
+    var box=el('pythonBox'); if(!box){ box=document.createElement('div'); box.id='pythonBox'; box.style.cssText='margin-top:8px;padding:8px;background:#0a0a0a;border:1px solid #00ff9d;color:#00ff9d;font-size:12px;text-align:left;word-break:break-word;display:none'; var msg=el('msg'); if(msg && msg.parentNode) msg.parentNode.insertBefore(box, msg.nextSibling); }
+    if(typeof respReal!=='undefined' && respReal && el('msg') && el('msg').innerHTML!==''){ box.style.display='block'; box.textContent='🐍 '+pythonDe(respReal); }
+  }catch(e){}
+}, 800);
