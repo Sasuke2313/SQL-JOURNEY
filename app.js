@@ -7,7 +7,7 @@ function normalizarSQL(s){return norm(s);}
 var ORDEN_NIVELES=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
 var progresoNivel=JSON.parse(localStorage.getItem('progresoNivel_sqljourney')||'{}');
 var idActualGlobal=parseInt(lsGet('ejercicio_sqljourney'))||0;
-let ejercicioActual=idActualGlobal;
+ejercicioActual=idActualGlobal;
 let temaActual=localStorage.getItem('tema_sqljourney')||'base';
 let temasComprados=JSON.parse(localStorage.getItem('temas_sqljourney')||'["base"]');
 let temaPendiente=null;
