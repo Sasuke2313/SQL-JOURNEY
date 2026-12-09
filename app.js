@@ -3,16 +3,16 @@ function norm(s){
   if(!s) return '';
   return String(s).toLowerCase().replace(/;/g,'').replace(/"/g,"'").replace(/\s+/g,' ').replace(/\s*([(),=<>!]+)\s*/g,'$1').trim();
 }
-function normalizarSQL(s){ return norm(s); }
-var ORDEN_NIVELES = ['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
-var progresoNivel = JSON.parse(localStorage.getItem('progresoNivel_sqljourney') || '{}');
-var idActualGlobal = 0;
-
-let temaActual = localStorage.getItem('tema_sqljourney') || 'base';
-let temasComprados = JSON.parse(localStorage.getItem('temas_sqljourney') || '["base"]');
-let temaPendiente = null;
-let nivelActual = localStorage.getItem('nivel_sqljourney') || 'intro';
-let nivel = nivelActual;
+function normalizarSQL(s){return norm(s);}
+var ORDEN_NIVELES=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
+var progresoNivel=JSON.parse(localStorage.getItem('progresoNivel_sqljourney')||'{}');
+var idActualGlobal=parseInt(lsGet('ejercicio_sqljourney'))||0;
+let ejercicioActual=idActualGlobal;
+let temaActual=localStorage.getItem('tema_sqljourney')||'base';
+let temasComprados=JSON.parse(localStorage.getItem('temas_sqljourney')||'["base"]');
+let temaPendiente=null;
+let nivelActual=localStorage.getItem('nivel_sqljourney')||'intro';
+let nivel=nivelActual;
 const PRECIOS_TEMA = { base:0, matrix:200, gameboy:300, fontanero:400, erizo:500, castillo:600, comepuntos:700, invasor:800, burbuja:900, bloques:1000, leyenda:1100, cazador:1200 };
 function aplicarTema(){document.body.setAttribute('data-tema', temaActual);let sel = document.getElementById('selectorTema');
   if(sel) sel.value = temaActual;}
@@ -65,7 +65,7 @@ function prestigioActual(){ return Math.min(12, examenesPasados); }
 function cambiarNivel(){nivelActual = el('nivel').value;nivel = nivelActual;lsSet('nivel_sqljourney', nivelActual);guardar();}
 function actualizarStatsUI(){
   var set = function(id, val){ var n = el(id); if(n) n.textContent = val; };
-  set('s-comandos', stats.comandosCompletos || 0);
+  set('s-comandos', stats.comandosCompos || 0);
   set('s-examenes', examenesPasados || 0);
   set('s-prestigioEx', stats.examenesPrestigio || 0);
   set('s-misiones', (misionesHechas.length || 0) + '/13');
@@ -80,7 +80,7 @@ function actualizarStatsUI(){
   set('s-c25', stats.combo25 || 0);
   set('s-c30', stats.combo30 || 0);
 }
-function abrirStats(){var todos = document.querySelectorAll('#statsModal');for(var i = 1; i < todos.length; i++) todos[i].remove();let m = el('statsModal');if(!m){m = document.createElement('div');m.id = 'statsModal';m.className = 'modalStats';
+function abrirStats(){var todos = document.querySelectorAll('#statsModal');for(var i = 1; i < todos.length; i++) todos[i].remove(); m = el('statsModal');if(!m){m = document.createElement('div');m.id = 'statsModal';m.className = 'modalStats';
     m.innerHTML = '<div class="modalBox"><b>📊 TUS ESTADÍSTICAS</b><br><br>'
       + '⭐ Comandos: <span id="s-comandos">0</span><br>'
       + '📝 Exámenes: <span id="s-examenes">0</span><br>'
@@ -98,10 +98,10 @@ function abrirStats(){var todos = document.querySelectorAll('#statsModal');for(v
       + 'Racha 30: <span id="s-c30">0</span><br><br>'
       + '<button type="button" class="btn" onclick="cerrarStats()">CERRAR</button></div>';
     m.onclick = function(e){ if(e.target === m) cerrarStats(); };document.body.appendChild(m);}actualizarStatsUI();m.style.display = 'flex';}
-function cerrarStats(){ let m = el('statsModal'); if(m) m.style.display = 'none'; }
+function cerrarStats(){  m = el('statsModal'); if(m) m.style.display = 'none'; }
 // -----FireBase----
 const firebaseConfig={apiKey:"AIzaSyDLoXuNOGleHk6xwMpGMAkzBIL3H6qS6oc",authDomain:"sql-journey-7b207.firebaseapp.com",projectId:"sql-journey-7b207",storageBucket:"sql-journey-7b207.firebasestorage.app",messagingSenderId:"871790996919",appId:"1:871790996919:web:97392da49ca11b9e60cc32"};
-let auth=null,db=null,usuarioActual=null,cargandoNube=false;
+ auth=null,db=null,usuarioActual=null,cargandoNube=false;
 let ejercicioActual=0;
 function iniciarFirebase(){try{if(typeof firebase==='undefined')return;firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{if(u){usuarioActual=u;el('btnLogin').textContent='✅ '+(u.displayName?u.displayName.split(' ')[0]:'YO');cargarDesdeNube();}else{usuarioActual=null;el('btnLogin').textContent='🔑 ENTRAR CON GOOGLE';cargarDesdeLocal();}});}catch(e){}}
 function loginGoogle(){if(!auth)return alert('Espera 2 seg...');if(usuarioActual){if(confirm('¿Cerrar sesión?'))auth.signOut();return;}auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert(e.message));}
