@@ -35,9 +35,8 @@
 </div>
 
 <button id="btnLogin" class="btnRep" onclick="loginGoogle()">🔑 ENTRAR CON GOOGLE</button>
-<button class="statsBtn" onclick="abrirStats()">📊 VER ESTADÍSTICAS</button>
-
-<div class="rango" id="rango"></div>
+<!-- QUITADO: VER ESTADÍSTICAS ya no va arriba, bajó adentro del card -->
+<!-- QUITADO: PLAYER 1 / RANGO ya no va, su lugar lo ocupa Prestigio -->
 <div class="prestigio" id="prestigioBox">⭐ SIN PRESTIGIO</div>
 <div class="examenBox" id="examenBox"></div>
 <div class="misionBox" id="misionBox"></div>
@@ -77,6 +76,7 @@
 <button class="btnDiaria" id="btnDiaria" onclick="iniciarDiaria()">📅 MISIÓN DIARIA</button>
 <div class="banco" id="contador">Ejercicio 1 / 50</div>
 <div class="bar"><div id="barra"></div></div>
+<button class="statsBtn" onclick="abrirStats()">📊 VER ESTADÍSTICAS</button>
 <button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
 
 <select id="nivel" onchange="cambiarNivel()">
