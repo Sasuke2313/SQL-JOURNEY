@@ -140,9 +140,9 @@ body[data-tema="cazador"] select{border-color:#ff1a1a;color:#ff6a00}
 #burbujaRacha.tier-30 #numRacha{font-family:'Press Start 2P',cursive;font-size:16px;color:#fff;text-shadow:2px 2px 0 #000}
 @keyframes latido{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
 /* ===== CAMBIO FINAL - SOLO CARRITO CHICO + SASUKELOCO PAREJO ===== */
-.temasRow{display:flex !important;gap:8px !important;align-items:center !important;margin-top:10px !important}
+.temasRow{display:flex !important;gap:8px !important;align-items:stretch !important;margin-top:10px !important}
 .temasRow select{flex:1 !important;width:auto !important;margin:0 !important;height:44px !important;min-height:44px !important;max-height:44px !important}
-.btnComprar{width:44px !important;height:44px !important;min-height:44px !important;max-height:44px !important;flex-shrink:0 !important;margin:0 !important;padding:0 !important;align-self:center !important;display:flex !important;align-items:center !important;justify-content:center !important;background:#ffe600 !important;border:none !important;font-weight:900 !important;cursor:pointer !important;box-sizing:border-box !important;font-size:14px !important;line-height:1 !important}
+.btnComprar{width:44px !important;height:auto !important;min-height:0 !important;max-height:none !important;flex-shrink:0 !important;margin:0 !important;padding:0 !important;align-self:stretch !important;display:flex !important;align-items:center !important;justify-content:center !important;background:#ffe600 !important;border:none !important;font-weight:900 !important;cursor:pointer !important;box-sizing:border-box !important;font-size:14px !important;line-height:1 !important}
 .prestigioRow{display:flex !important;gap:8px !important;align-items:stretch !important;margin:8px 0 !important}
 .prestigioRow .prestigio{flex:1 !important;margin:0 !important;display:flex !important;align-items:center !important;justify-content:center !important}
 #btnLogin.btnRep{width:auto !important;align-self:stretch !important;display:flex !important;align-items:center !important;justify-content:center !important;margin:0 !important;padding:0 10px !important;font-size:10px !important}
