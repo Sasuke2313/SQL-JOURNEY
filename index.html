@@ -35,12 +35,19 @@
 </div>
 
 <button id="btnLogin" class="btnRep" onclick="loginGoogle()">🔑 ENTRAR CON GOOGLE</button>
-<!-- QUITADO: VER ESTADÍSTICAS ya no va arriba, bajó adentro del card -->
+<!-- QUITADO: VER ESTADÍSTICAS ya no va arriba, bajó a abajo de EJECUTAR -->
 <!-- QUITADO: PLAYER 1 / RANGO ya no va, su lugar lo ocupa Prestigio -->
 <div class="prestigio" id="prestigioBox">⭐ SIN PRESTIGIO</div>
-<div class="examenBox" id="examenBox"></div>
-<div class="misionBox" id="misionBox"></div>
-<div class="diariaBox" id="diariaBox"></div>
+
+<!-- CAMBIO 2: Los 3 en toggle chiquito y cerrado por defecto -->
+<details style="margin:8px 0;border:1px solid #555;border-radius:10px;overflow:hidden">
+  <summary style="cursor:pointer;padding:8px 10px;font-size:12px;font-weight:bold;background:#222;color:#fff">📦 ESTADO - Examen / Misiones / Diaria ▼ - Toca para abrir</summary>
+  <div style="padding:6px">
+    <div class="examenBox" id="examenBox" style="font-size:11px;padding:6px"></div>
+    <div class="misionBox" id="misionBox" style="font-size:11px;padding:6px"></div>
+    <div class="diariaBox" id="diariaBox" style="font-size:11px;padding:6px"></div>
+  </div>
+</details>
 
 <!-- ===== REDENCIÓN - YA SIN DUPLICADO ===== -->
 <div id="redencionBox" class="redencion-box" style="display:none">
@@ -69,6 +76,8 @@
 <button class="btnPista" id="btnPista" onclick="mostrarPista()">💡 VER PISTA</button>
 <div id="ayudaBox" class="ayudaBox"><div class="formula nocopy" id="ayuda"></div></div>
 <div id="opciones"></div><div id="msg"></div>
+<!-- CAMBIO 1: VER ESTADÍSTICAS justo abajo de EJECUTAR QUERY (que el JS crea dentro de #opciones) -->
+<button class="statsBtn" onclick="abrirStats()">📊 VER ESTADÍSTICAS</button>
 <!-- CORREGIDO: ESTE BOTON FALTABA Y POR ESO SE QUEDABA EN CARGANDO -->
 <!--button type="button" class="btn" id="btnSiguiente" onclick="intentarSiguiente()" disabled>SIGUIENTE ➜ 🔒</button--->
 <button class="btnExamen" id="btnExamen" onclick="iniciarExamen()">📝 INICIAR EXAMEN</button>
@@ -76,7 +85,6 @@
 <button class="btnDiaria" id="btnDiaria" onclick="iniciarDiaria()">📅 MISIÓN DIARIA</button>
 <div class="banco" id="contador">Ejercicio 1 / 50</div>
 <div class="bar"><div id="barra"></div></div>
-<button class="statsBtn" onclick="abrirStats()">📊 VER ESTADÍSTICAS</button>
 <button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
 
 <select id="nivel" onchange="cambiarNivel()">
