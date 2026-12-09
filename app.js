@@ -853,17 +853,17 @@ var PASOS_POR_NIVEL = {
     {q:'Saca <b>level * 10 como score</b>', r:'SELECT level * 10 AS score FROM players', h:'Usa *'}
   ],
 round: [
-    {q:'Saca <b>AVG(level) como promedio </b> de players', r:'SELECT AVG(level) AS promedio FROM players', h:'AVG = promedio, es nuevo aquí'},
-    {q:'Saca <b>AVG(power)</b> de warriors', r:'SELECT AVG(power) FROM warriors', h:'AVG(columna) = promedio'},
-    {q:'Saca <b>AVG(level)</b> de players donde level > 10', r:'SELECT AVG(level) FROM players WHERE level > 10', h:'AVG + WHERE, ya sabes WHERE'},
-    {q:'Saca <b>ROUND(3.567, 1) de level </b>', r:'SELECT ROUND(3.567, 1) from level', h:'ROUND(numero, decimales)'},
-    {q:'Saca <b>ROUND(level / 3, 0)</b> de players', r:'SELECT ROUND(level / 3, 0) FROM players', h:'ROUND + division, ya sabes /'},
-    {q:'Saca <b>ROUND(level / 3, 2) como promedio</b> de players', r:'SELECT ROUND(level / 3, 2) AS promedio FROM players', h:'ROUND + AS'},
+    {q:'Saca <b>ROUND(4.567, 1)</b>', r:'SELECT ROUND(4.567, 1)', h:'ROUND(numero, decimales)'},
+    {q:'Saca <b>ROUND(level / 2, 0)</b> de players', r:'SELECT ROUND(level / 2, 0) FROM players', h:'ROUND + division, ya sabes /'},
+    {q:'Saca <b>ROUND(level / 3, 2)</b> de players', r:'SELECT ROUND(level / 3, 2) FROM players', h:'ROUND con 2 decimales'},
+    {q:'Saca <b>ROUND(level * 1.5, 0) como level_final</b> de players', r:'SELECT ROUND(level * 1.5, 0) AS level_final FROM players', h:'ROUND + * + AS'},
     {q:'Saca <b>ROUND(AVG(level), 0)</b> de players', r:'SELECT ROUND(AVG(level), 0) FROM players', h:'Primero AVG, luego ROUND'},
-    {q:'Saca <b>ROUND(AVG(power))</b> de warriors', r:'SELECT ROUND(AVG(power)) FROM warriors', h:'ROUND(AVG()) combinado'},
-    {q:'Saca <b>ROUND(AVG(level), 2) como promedio de players</b>', r:'SELECT ROUND(AVG(level), 2) AS prom FROM players', h:'ROUND + AVG + AS'},
-    {q:'Saca <b>ROUND(AVG(level))</b> donde level > 10', r:'SELECT ROUND(AVG(level)) FROM players WHERE level > 10', h:'ROUND + AVG + WHERE'},
-  ],
+    {q:'Saca <b>ROUND(AVG(power), 0)</b> de warriors', r:'SELECT ROUND(AVG(power), 0) FROM warriors', h:'ROUND(AVG()) combinado'},
+    {q:'Saca <b>ROUND(AVG(level), 2) como promedio</b> de players', r:'SELECT ROUND(AVG(level), 2) AS promedio FROM players', h:'ROUND + AVG + AS'},
+    {q:'Saca <b>ROUND(AVG(level), 0)</b> de players donde level > 10', r:'SELECT ROUND(AVG(level), 0) FROM players WHERE level > 10', h:'ROUND + AVG + WHERE'},
+    {q:'Saca <b>ROUND(power / 2, 1)</b> de warriors donde power > 100', r:'SELECT ROUND(power / 2, 1) FROM warriors WHERE power > 100', h:'ROUND + / + WHERE'},
+    {q:'Saca <b>ROUND(AVG(power), 1) como promedio</b> de warriors donde power > 50', r:'SELECT ROUND(AVG(power), 1) AS promedio FROM warriors WHERE power > 50', h:'Todo junto: ROUND + AVG + AS + WHERE'},
+],
   fechas: [
     {q:'Muestra matches donde <b>YEAR(fecha) = 2024</b>', r:'SELECT * FROM matches WHERE YEAR(fecha) = 2024', h:'Usa YEAR()'},
     {q:"Muestra players donde <b>created_at > 2024-01-01</b>", r:"SELECT * FROM players WHERE created_at > '2024-01-01'", h:'Fecha con comillas'},
@@ -1116,7 +1116,7 @@ guardar();
 actualizarBurbujaRacha();
 siguiente();
 iniciarFirebase();
-// ===== SIN BOTON SIGUIENTE - YA NO HAY PARCHE =====
-// La burbuja no debe tapar el boton de EJECUTAR
 var burb = el('burbujaRacha');
 if(burb) burb.style.pointerEvents = "none";
+
+document.body.insertAdjacentHTML('beforeend','<a href="https://ko-fi.com/sasukeloco2313" target="_blank" rel="noopener" style="position:fixed;bottom:16px;right:16px;background:#FF5E5B;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:99">🧪 Invitame una Pocion de XP</a>');
