@@ -16,8 +16,8 @@
 
 <div class="top"><div>❤️ ∞</div><div>🔥 <span id="streak">0</span></div><div>⭐ <span id="xp">0</span> XP</div><div>⌨️ <span id="wpm">0</span> WPM</div></div>
 
-<!-- CARRITO ARREGLADO: flex para que quede a la misma altura del select -->
-<div class="temasRow" style="display:flex;gap:8px;align-items:stretch">
+<!-- CARRITO MÁS CHICO: 36x32 y centrado, ya no se sale -->
+<div class="temasRow" style="display:flex;gap:8px;align-items:center">
 <select id="selectorTema" onchange="cambiarTema(this.value)" style="flex:1">
   <option value="base">🎮 BASE - Arcade Neón - 0 XP</option>
   <option value="matrix">🟢 MATRIX - 200 XP</option>
@@ -32,13 +32,13 @@
   <option value="leyenda">⚔️ LEYENDA VERDE - 1100 XP</option>
   <option value="cazador">🔥 CAZADOR DEMONIOS - 1200 XP</option>
 </select>
-<button class="btnComprar" onclick="comprarTema()" aria-label="Comprar tema" style="width:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0;font-size:16px">🛒</button>
+<button class="btnComprar" onclick="comprarTema()" aria-label="Comprar tema" style="width:36px;height:32px;flex-shrink:0;align-self:center;display:flex;align-items:center;justify-content:center;padding:0;font-size:14px">🛒</button>
 </div>
 
-<!-- ÚLTIMO CAMBIO: Prestigio + sasukeloco en la misma línea, mismo tamaño -->
-<div style="display:flex;gap:8px;align-items:center;margin:8px 0">
-  <div class="prestigio" id="prestigioBox" style="flex:1;margin:0;font-size:10px;padding:6px 10px;text-align:center">⭐ SIN PRESTIGIO</div>
-  <button id="btnLogin" class="btnRep" onclick="loginGoogle()" style="flex-shrink:0;width:auto;font-size:10px;padding:6px 10px;opacity:.85">🔑 ENTRAR CON GOOGLE</button>
+<!-- SASUKELOCO MÁS ALTO: se estira a la altura del Prestigio -->
+<div style="display:flex;gap:8px;align-items:stretch;margin:8px 0">
+  <div class="prestigio" id="prestigioBox" style="flex:1;margin:0;font-size:10px;padding:6px 10px;text-align:center;display:flex;align-items:center;justify-content:center">⭐ SIN PRESTIGIO</div>
+  <button id="btnLogin" class="btnRep" onclick="loginGoogle()" style="align-self:stretch;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:auto;font-size:10px;padding:0 10px;opacity:.85">🔑 ENTRAR CON GOOGLE</button>
 </div>
 <!-- QUITADO: VER ESTADÍSTICAS ya no va arriba, bajó a abajo de EJECUTAR -->
 <!-- QUITADO: PLAYER 1 / RANGO ya no va, su lugar lo ocupa Prestigio -->
