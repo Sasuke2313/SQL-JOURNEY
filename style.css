@@ -107,10 +107,6 @@ body[data-tema="cazador"] .slogan{color:#ff6a00}
 body[data-tema="cazador"] .btn{background:linear-gradient(90deg,#ff1a1a,#ff6a00);color:#fff}
 body[data-tema="cazador"] .btnExamen{background:#000;color:#ff1a1a;border:2px solid #ff1a1a}
 body[data-tema="cazador"] select{border-color:#ff1a1a;color:#ff6a00}
-/* ===== CORREGIDO: CARRITO Y SASUKELOCO ===== */
-.temasRow{display:flex;gap:8px;margin-top:10px;align-items:stretch}
-.temasRow select{flex:1;width:auto;margin:0;height:44px;min-height:44px;max-height:44px}
-.btnComprar{width:42px;height:44px;min-height:44px;max-height:44px;flex-shrink:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:#ffe600;border:none;font-weight:900;cursor:pointer;box-sizing:border-box}
 .btnAmarillo{background:#ffe600 !important}
 .ayudaBox{display:none}
 .modalTitulo{font-size:15px}
@@ -143,7 +139,10 @@ body[data-tema="cazador"] select{border-color:#ff1a1a;color:#ff6a00}
 #burbujaRacha.tier-30{width:74px;height:74px;background:linear-gradient(45deg,#ff0000,#ffe600,#00ff9d,#00e5ff,#ff00ff);border-color:#fff;box-shadow:0 0 35px #ffe600;animation:latido .5s infinite}
 #burbujaRacha.tier-30 #numRacha{font-family:'Press Start 2P',cursive;font-size:16px;color:#fff;text-shadow:2px 2px 0 #000}
 @keyframes latido{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
-/* ===== PARCHE FINAL - ESTO VA AL FINAL Y PISA TODO LO DE ARRIBA ===== */
+/* ===== CAMBIO FINAL - SOLO CARRITO CHICO + SASUKELOCO PAREJO ===== */
+.temasRow{display:flex !important;gap:8px !important;align-items:center !important;margin-top:10px !important}
+.temasRow select{flex:1 !important;width:auto !important;margin:0 !important;height:44px !important;min-height:44px !important;max-height:44px !important}
+.btnComprar{width:38px !important;height:38px !important;min-height:38px !important;max-height:38px !important;flex-shrink:0 !important;margin:0 !important;padding:0 !important;align-self:center !important;display:flex !important;align-items:center !important;justify-content:center !important;background:#ffe600 !important;border:none !important;font-weight:900 !important;cursor:pointer !important;box-sizing:border-box !important;font-size:14px !important;line-height:1 !important}
 .prestigioRow{display:flex !important;gap:8px !important;align-items:stretch !important;margin:8px 0 !important}
 .prestigioRow .prestigio{flex:1 !important;margin:0 !important;display:flex !important;align-items:center !important;justify-content:center !important}
 #btnLogin.btnRep{width:auto !important;align-self:stretch !important;display:flex !important;align-items:center !important;justify-content:center !important;margin:0 !important;padding:0 10px !important;font-size:10px !important}
