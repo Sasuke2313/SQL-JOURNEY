@@ -1471,3 +1471,24 @@ function correrModoLibre(){
 }
 
 } // fin candado __NIVELES_19_30_CARGADOS
+
+// ===== FIX - TODOS ya no es 900, es 1500 - 30 niveles x 50 =====
+try{
+  // Corregir el texto de los niveles 19-30 de (10) a (50) como los demas
+  ['limit','agregados','texto','case','nulos','cast','subquery','exists','cte','window','crud','proyecto'].forEach(function(k){
+    if(NOMBRES[k]) NOMBRES[k] = NOMBRES[k].replace('(10)','(50)');
+  });
+  // Corregir Maestro de 900 a 1500
+  NOMBRES.maestro = '👑 Maestro: 1500 - TODOS';
+  // Refrescar el select para que se vea el cambio
+  var sel=el('nivel'); if(sel){
+    for(var i=0;i<sel.options.length;i++){
+      var o=sel.options[i];
+      if(o.value==='maestro'){ o.text='👑 Maestro: 1500 - TODOS'; }
+      else if(NOMBRES[o.value]){ o.text=(nivelesHechos.includes(o.value)?'✅ ':'')+NOMBRES[o.value]; }
+    }
+    // Asegurar que TODOS quede al final, abajo del 30
+    var idx=-1; for(var j=0;j<sel.options.length;j++){ if(sel.options[j].value==='maestro'){ idx=j; break; } }
+    if(idx!==-1 && idx!==sel.options.length-1){ var opt=sel.options[idx]; sel.remove(idx); sel.appendChild(opt); }
+  }
+}catch(e){}
