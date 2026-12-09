@@ -853,7 +853,7 @@ var PASOS_POR_NIVEL = {
     {q:'Saca <b>level * 10 como score</b>', r:'SELECT level * 10 AS score FROM players', h:'Usa *'}
   ],
 round: [
-    {q:'Saca <b>ROUND(4.567, 1)</b>', r:'SELECT ROUND(4.567, 1)', h:'ROUND(numero, decimales)'},
+    {q:'Saca <b>ROUND(4.567, 1) como redondeo</b> de players', r:'SELECT ROUND(4.567, 1) AS redondeo FROM players', h:'ROUND(numero, decimales) + AS'},
     {q:'Saca <b>ROUND(level / 2, 0)</b> de players', r:'SELECT ROUND(level / 2, 0) FROM players', h:'ROUND + division, ya sabes /'},
     {q:'Saca <b>ROUND(level / 3, 2)</b> de players', r:'SELECT ROUND(level / 3, 2) FROM players', h:'ROUND con 2 decimales'},
     {q:'Saca <b>ROUND(level * 1.5, 0) como level_final</b> de players', r:'SELECT ROUND(level * 1.5, 0) AS level_final FROM players', h:'ROUND + * + AS'},
