@@ -101,9 +101,21 @@
 <option value="groupby">Nivel 16: GROUP BY (50)</option>
 <option value="having">Nivel 17: HAVING (50)</option>
 <option value="orderby">Nivel 18: ORDER BY (50)</option>
-<option value="maestro">👑 Maestro: 900 - TODOS</option></select>
+<option value="limit">Nivel 19: LIMIT (50)</option>
+<option value="agregados">Nivel 20: COUNT SUM AVG (50)</option>
+<option value="texto">Nivel 21: Texto UPPER LOWER (50)</option>
+<option value="case">Nivel 22: CASE WHEN (50)</option>
+<option value="nulos">Nivel 23: NULL COALESCE (50)</option>
+<option value="cast">Nivel 24: CAST (50)</option>
+<option value="subquery">Nivel 25: Subqueries (50)</option>
+<option value="exists">Nivel 26: EXISTS (50)</option>
+<option value="cte">Nivel 27: WITH CTE (50)</option>
+<option value="window">Nivel 28: Window ROW_NUMBER (50)</option>
+<option value="crud">Nivel 29: INSERT UPDATE DELETE + Sucio (50)</option>
+<option value="proyecto">Nivel 30: PROYECTO FINAL (50)</option>
+<option value="maestro">👑 Maestro: 1500 - TODOS</option></select>
 
-<div class="seo nocopy"><b>>> COMO JUGAR:</b><br>PC: ENTER o CLICK. CEL: TAP. 1er ENTER = EJECUTAR, 2do = SIGUIENTE. Cada nivel: primeras 10 TEORIA, luego practica tipeando. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>EXAMENES:</b> Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = PRESTIGIO DINAMICO - Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18). Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. 1 gratis al día. ¿Quieres otra el mismo día? Max 2 re-rolls, 50 XP cada uno, con preguntas nuevas. Los re-rolls SÍ dan +50 XP si pasas, pero NO cuentan en el contador de diarias.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🔥 REDENCIÓN:</b> Si fallas con racha de 3+, te sale 1 pregunta jefe de tus últimos niveles. Si la pasas te quedas con la mitad de tu racha (ej: 5 -> 2). Si la fallas, a 0. Solo 1 vez por racha.<br><b>🎨 TEMAS:</b> 12 temas, 200 XP a 1200 XP. Se compran una vez y quedan tuyos para siempre.</div>
+<div class="seo nocopy"><b>>> COMO JUGAR:</b><br>PC: ENTER o CLICK. CEL: TAP. 1er ENTER = EJECUTAR, 2do = SIGUIENTE. Cada nivel: primeras 10 TEORIA, luego practica tipeando. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>EXAMENES:</b> Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = PRESTIGIO DINAMICO - Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18) + 1 LEGEND (Nivel 19) + 1 DBA (Nivel 27) + 1 ROOT (Nivel 29) = 16 MISIONES. Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. 1 gratis al día. ¿Quieres otra el mismo día? Max 2 re-rolls, 50 XP cada uno, con preguntas nuevas. Los re-rolls SÍ dan +50 XP si pasas, pero NO cuentan en el contador de diarias.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🔥 REDENCIÓN:</b> Si fallas con racha de 3+, te sale 1 pregunta jefe de tus últimos niveles. Si la pasas te quedas con la mitad de tu racha (ej: 5 -> 2). Si la fallas, a 0. Solo 1 vez por racha.<br><b>🎨 TEMAS:</b> 12 temas, 200 XP a 1200 XP. Se compran una vez y quedan tuyos para siempre.</div>
 <div class="footer"><b>Hecho por Christian Lagunes</b><br>© 2026 Christian Lagunes - SQL Journey Arcade<br><small>Licencia CC BY-NC-ND 4.0 - Prohibido copiar, vender o modificar sin permiso.</small></div>
 
 <div id="statsModal" class="modalStats" onclick="if(event.target===this) cerrarStats()">
@@ -112,7 +124,7 @@
     ⭐ Comandos completos: <span id="s-comandos">0</span><br>
     📝 Exámenes: <span id="s-examenes">0</span><br>
     👑 Exámenes prestigio: <span id="s-prestigioEx">0</span><br>
-    🎯 Misiones: <span id="s-misiones">0/13</span><br>
+    🎯 Misiones: <span id="s-misiones">0/16</span><br>
     📅 Diaria hechas: <span id="s-diaria">0</span><br>
     💎 Prestigio: <span id="s-prestigio">0</span><br>
     🔥 Mejor racha: <span id="s-mejorRacha">0</span><br>
