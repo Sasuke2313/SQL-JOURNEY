@@ -14,7 +14,7 @@
 </head>
 <body data-tema="base">
 
-<!-- BOTONES ? + TUTORIAL - CORREGIDOS CON ID PARA QUE NO SE DUPLIQUEN -->
+<!-- BOTONES ? + TUTORIAL - SOLO AQUI, NO EN app.js, PARA QUE NO SE DUPLIQUEN -->
 <button id="btnQueEsSQL" onclick="abrirQueEsSQL()" style="position:fixed;top:12px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#00e5ff;color:#000;font-weight:900;font-size:20px;border:3px solid #ff00ff;box-shadow:4px 4px 0 #ff00ff;cursor:pointer" aria-label="Qué es SQL">?</button>
 <button id="btnTutorial" onclick="mostrarTutorial(true)" style="position:fixed;top:64px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#ffcc00;color:#000;font-weight:900;font-size:20px;border:3px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer" aria-label="Ver tutorial">📖</button>
 
@@ -152,24 +152,30 @@
 
 <a href="https://ko-fi.com/sasukeloco2313" target="_blank" rel="noopener" style="position:fixed;bottom:16px;left:16px;background:#FF5E5B;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">🧪 Invitame una Pocion de XP</a>
 
-<!-- MODAL QUE ES SQL - CORREGIDO, USA FUNCIONES -->
+<!-- MODAL QUE ES SQL - CORREGIDO FINAL -->
 <div id="modalQueEsSQL" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px" onclick="if(event.target===this) cerrarQueEsSQL()">
   <div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;max-width:650px;width:100%;padding:16px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6">
     <b style="font-family:'Press Start 2P',monospace;font-size:11px;color:#00e5ff">> ¿QUÉ ES SQL EN LA VIDA REAL?_</b><br><br>
-    <b>SQL no es solo filtrar como en Excel.</b> Excel es tu cuaderno, solo tú lo usas y se traba con muchos datos. SQL es el idioma para hablarle a la base de datos de toda una empresa. Te deja preguntar en segundos aunque sean millones de registros y 100 personas consultando al mismo tiempo.<br><br>
-    <b>🌍 COMERCIO INTERNACIONAL</b><br>
-    ¿Cuántos contenedores llegaron tarde por país?<br>
-    <code style="color:#00e5ff">SELECT pais, COUNT(*) AS contenedores_tarde FROM embarques WHERE estatus='Tarde' GROUP BY pais;</code><br>
-    En Excel: 20 min y te equivocas. En SQL: 1 seg.<br><br>
-    <b>🐛 ENTOMOLOGÍA - Dr.</b><br>
-    ¿En qué estado hay más Drosophila y en qué mes?<br>
-    <code style="color:#00e5ff">SELECT estado, mes_colecta, COUNT(*) AS total FROM colectas WHERE genero='Drosophila' GROUP BY estado, mes_colecta ORDER BY total DESC;</code><br><br>
-    <b>🗳️ CIENCIAS POLÍTICAS - Lic.</b><br>
-    ¿Qué partido ganó en cada municipio?<br>
-    <code style="color:#00e5ff">SELECT municipio, partido_ganador, COUNT(*) AS votos FROM votos GROUP BY municipio, partido_ganador;</code><br><br>
-    <b>🇲🇽 ¿Y EL INE / PREP?</b><br>
-    Los de casilla NO usan SQL, usan papel y pluma. Llenan el acta. Esa acta se digitaliza y un capturista la teclea en un formulario. Ese formulario por abajo hace un INSERT en SQL, y la página que ves en la noche hace un SELECT SUM(votos) GROUP BY partido. Tú solo ves la plantilla bonita, por abajo todo es SQL.<br><br>
-    Al final es lo mismo: <b>tú capturas en una plantilla, la plantilla se conecta a una base, y la base te da los resultados.</b><br><br>
+    <b>SQL es el idioma para hablarle a una base de datos.</b><br>
+    Sirve para 4 cosas:<br>
+    1. <b>Guardar</b> información<br>
+    2. <b>Buscar</b> información<br>
+    3. <b>Filtrar</b> lo que necesitas<br>
+    4. <b>Ordenar y resumir</b> millones de datos en segundos<br><br>
+    Todo lo que usas diario tiene una base de datos atrás y usa SQL: Netflix, bancos, tiendas, juegos, hospitales, gobierno.<br><br>
+    <b>1. 🌍 APLICADO A ECONOMÍA / COMERCIO</b><br>
+    Una empresa guarda todas sus ventas en una base. Con SQL pregunta: ¿cuánto vendimos a cada país este mes?<br>
+    <code style="color:#00e5ff">SELECT pais, SUM(ventas) FROM ventas GROUP BY pais;</code><br><br>
+    <b>2. 🧬 APLICADO A BIOLOGÍA</b><br>
+    Un laboratorio guarda todos sus muestreos. Con SQL pregunta: ¿en qué zona hay más especies registradas?<br>
+    <code style="color:#00e5ff">SELECT zona, COUNT(*) AS especies FROM muestreos GROUP BY zona ORDER BY especies DESC;</code><br><br>
+    <b>3. 🩺 APLICADO A MEDICINA</b><br>
+    Un hospital guarda todos sus pacientes. Con SQL pregunta: ¿cuántos pacientes hay por especialidad?<br>
+    <code style="color:#00e5ff">SELECT especialidad, COUNT(*) AS pacientes FROM pacientes GROUP BY especialidad;</code><br><br>
+    <b>🏢 EJEMPLO GENERAL - UNA EMPRESA</b><br>
+    Imagina una tienda en línea. Tiene miles de pedidos. El jefe no quiere revisar uno por uno, solo quiere saber: ¿cuáles son los 5 productos más vendidos?<br>
+    <code style="color:#00e5ff">SELECT producto, COUNT(*) AS ventas FROM pedidos GROUP BY producto ORDER BY ventas DESC LIMIT 5;</code><br>
+    En 1 segundo ya sabe qué pedir más y qué no. Eso es SQL: hacerle una pregunta a la base y que te conteste.<br><br>
     <button onclick="cerrarQueEsSQL()" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">ENTENDIDO, A JUGAR 🎮</button>
   </div>
 </div>
