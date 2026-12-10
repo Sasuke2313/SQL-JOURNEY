@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00e5ff">
 </head>
@@ -184,14 +184,25 @@
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+// CORREGIDO: NO registrar SW viejo, matarlo para que no sirva app.js tronado en caché
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  });
+  navigator.serviceWorker.getRegistrations().then(function(regs){
+    regs.forEach(function(r){ r.unregister(); });
+  }).catch(function(){});
+  if (window.caches) {
+    caches.keys().then(function(keys){ keys.forEach(function(k){ caches.delete(k); }); }).catch(function(){});
+  }
 }
-window.addEventListener('online', () => alert('✅ Ya tienes internet, tu progreso se va a sincronizar'));
-window.addEventListener('offline', () => alert('📴 Sin internet, pero puedes seguir jugando, se guarda en tu teléfono'));
+window.addEventListener('online', function(){ alert('✅ Ya tienes internet, tu progreso se va a sincronizar'); });
+window.addEventListener('offline', function(){ alert('📴 Sin internet, pero puedes seguir jugando, se guarda en tu teléfono'); });
+// Si app.js no carga en 5 seg, avisa en vez de quedarse en CARGANDO
+setTimeout(function(){
+  var p = document.getElementById('pregunta');
+  if(p && p.textContent.indexOf('CARGANDO') !== -1){
+    p.textContent = '⚠️ NO CARGÓ app.js - Revisa que el archivo se llame app.js y recarga con Ctrl+Shift+R';
+  }
+}, 5000);
 </script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=3" onerror="document.getElementById('pregunta').textContent='⚠️ ERROR: No se encontró app.js - Revisa que el archivo exista y se llame app.js'"></script>
 </body>
 </html>
