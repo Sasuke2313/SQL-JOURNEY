@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00e5ff">
 </head>
 <body data-tema="base">
 <div class="logo">SQL<br><span>JOURNEY</span><br>🕹️ ARCADE 🕹️</div>
@@ -148,6 +150,15 @@
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+window.addEventListener('online', () => alert('✅ Ya tienes internet, tu progreso se va a sincronizar'));
+window.addEventListener('offline', () => alert('📴 Sin internet, pero puedes seguir jugando, se guarda en tu teléfono'));
+</script>
 <script defer src="app.js"></script>
 </body>
 </html>
