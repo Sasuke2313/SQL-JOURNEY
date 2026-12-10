@@ -707,7 +707,7 @@ function terminarDiaria(){
   actualizarBurbujaRacha();
 }
 var PRESTIGIO_DINAMICO = [];
-/var PRESTIGIO_DINAMICO = [];
+
 // Inicia examen o prestigio
 function iniciarExamen(){
   if(examenActivo){ siguienteExamen(); return; }
@@ -727,10 +727,12 @@ function iniciarExamen(){
     var pasos = construirPrestigioDinamico();
     for(var i = 0; i < pasos.length; i++) examenPreguntas.push({ n:'prestigio_dinamico', id:i });
   } else {
+    // CORREGIDO - Solo niveles hechos, nunca futuros
     var todos = Object.keys(NIV_TIT);
     var pool = todos.filter(function(t){ return nivelesHechos.includes(t); });
     if(!pool.length) pool = ['intro','distinct','where'];
     for(var i = 0; i < examenTotal; i++){
+      // CORREGIDO - Solo práctica, nunca teoría, nunca ORDER BY futuro
       var nAzar = pool[Math.floor(Math.random() * pool.length)];
       var arrLen = (PASOS_POR_NIVEL[nAzar] || []).length;
       var idPractica = 10 + Math.floor(Math.random() * Math.max(1, arrLen - 10));
@@ -740,7 +742,6 @@ function iniciarExamen(){
   el('btnExamen').textContent = '📝 EXAMEN EN CURSO';
   el('btnPista').disabled = true;
   el('btnPista').textContent = '🚫 SIN PISTA EN EXAMEN';
-  if(el('pythonBox')) el('pythonBox').style.display = 'none';
   alert((examenEsPrestigio ? '🔥 EXAMEN DE PRESTIGIO DINAMICO 🔥\n\nTu proyecto se armo solo con tus ultimos 5 niveles: ' + nivelesHechos.slice(-5).map(function(n){ return NIV_TIT[n]; }).join(', ') + '\n\n' : '📝 EXAMEN 📝\n\n') + examenTotal + ' preguntas - Necesitas ' + examenNecesario + '/' + examenTotal + ' para pasar.');
   siguienteExamen();
 }
@@ -750,7 +751,6 @@ function siguienteExamen(){
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
-  if(el('pythonBox')) el('pythonBox').style.display = 'none';
   var cur = examenPreguntas[examenIdx];
   el('tema').textContent = (examenEsPrestigio ? '🔥 EXAMEN DE PRESTIGIO - PROYECTO ' : '📝 EXAMEN ') + (examenIdx + 1) + '/' + examenTotal + ' - Score: ' + examenScore;
   el('contador').textContent = 'EXAMEN - Pregunta ' + (examenIdx + 1) + ' / ' + examenTotal;
@@ -761,12 +761,11 @@ function siguienteExamen(){
     var paso = PRESTIGIO_DINAMICO[cur.id];
     g = { q: paso.q, modo:'type', resp: paso.r, h:'' };
   } else {
-    var intentos = 0;
-    do{
-      var idForzado = 10 + Math.floor(Math.random() * 15);
-      g = gen(cur.n, idForzado);
-      intentos++;
-    } while(g.modo !== 'type' && intentos < 20);
+    g = gen(cur.n, cur.id);
+    // CAMBIO 1 - Si gen da teoria, reintenta una vez
+    if(g.modo !== 'type'){
+      g = gen(cur.n, 10 + Math.floor(Math.random() * 15));
+    }
     if(g.modo !== 'type'){
       g.modo = 'type';
       g.opts = null;
@@ -784,7 +783,10 @@ function checarExamen(val){
   respondido = true;
   if(ok){ examenScore++; el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + examenScore + '/' + (examenIdx + 1) + '</span>'; }
   else { el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>'; }
+  // CORREGIDO - Python con respuesta actual, no fija
+  if(typeof actualizarPythonBox === 'function') actualizarPythonBox(respReal);
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
+  // CAMBIO 2 - Avanza siempre, aunque falles
   setTimeout(function(){ examenIdx++; siguienteExamen(); }, 1200);
 }
 // Termina y premia examen
@@ -799,7 +801,6 @@ function terminarExamen(){
   el('btnPista').textContent = '💡 VER PISTA';
   el('contador').textContent = 'Examen terminado';
   el('barra').style.width = '100%';
-  if(el('pythonBox')) el('pythonBox').style.display = 'block';
   if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp += examenEsPrestigio ? 200 : 100;alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP');} else {
     alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '/' + examenTotal + ' para pasar.');}
   guardar(); actualizarBurbujaRacha();
