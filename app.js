@@ -1519,9 +1519,34 @@ function gen(nn, id){
     opts.sort(function(){ return Math.random() - 0.5; });
     return { q: p.q, h: p.h || '', resp: p.r, modo: 'mc', opts: opts };
   }
-  // PRÁCTICA = del 11 en adelante = TIPEAR
+ // PRÁCTICA = del 11 en adelante = TIPEAR
   return { q: p.q, h: p.h || '', resp: p.r, modo: 'type', opts: null };
 }
+
+// ===== Opciones de Respuesta ====
+function renderOpciones(esExamen){
+  const box = el('opciones');
+  box.innerHTML = '';
+  const checarActual = (v) => esExamen ? checarExamen(v)
+    : diariaActiva ? checarDiaria(v)
+    : misionActiva ? checarMision(v)
+    : checar(v);
+  if(modo === 'mc'){
+    const opcionesMostrar = window._lastOpts || [respReal];
+    var letras = ['A','B','C','D'];
+    opcionesMostrar.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = (letras[i] || '') + ') ' + o;
+      b.disabled = respondido;
+      b.onclick = () => {
+        if(respondido) return;
+        checarActual(o);
+      };
+      box.appendChild(b);
+    });
+    return;
+  }
   const inp = document.createElement('input');
   inp.className = 'inputResp';
   inp.id = 'inpResp';
@@ -1553,14 +1578,15 @@ function gen(nn, id){
     checarActual(inp.value);
   };
   box.appendChild(btn);
-setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
+} // <- ESTE SÍ VA, we. Este cierra renderOpciones, we.
+
 // Saca ID numérico limpio
 function sacarId(x){
   if(typeof x === 'number') return x;
   if(x && typeof x === 'object') return x.id ?? x.ID ?? 0;
   return parseInt(String(x || '').replace(/\D/g, ''), 10) || 0;
 }
-
 // Avanza a siguiente ejercicio
 function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';renderOpciones(false);guardar();}
 
