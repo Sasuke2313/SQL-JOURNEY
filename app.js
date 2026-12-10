@@ -38,15 +38,20 @@ function mostrarRedencion(r){
   redencion.antes=r;
   redencion.activa=true;
 
-  // CORREGIDO - Solo niveles hasta donde VAS, por progreso, no por hechos
-  // Si vas en 12, solo 1 al 12. Nunca ORDER BY del 18 si no has llegado.
+  // CORREGIDO - Solo niveles hasta donde VAS, por progreso, no por hecho
   var todos = (typeof ORDEN_NIVELES !== 'undefined' ? ORDEN_NIVELES : ['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas']);
   var idxActual = todos.indexOf(nivelActual);
   if(idxActual === -1) idxActual = 0;
   var permitidos = todos.slice(0, idxActual + 1);
 
   var nivelR = permitidos[Math.floor(Math.random()*permitidos.length)];
-  var arr = PASOS_POR_NIVEL[nivelR] || PASOS_POR_NIVEL['intro'];
+  var arrCompleto = PASOS_POR_NIVEL[nivelR] || PASOS_POR_NIVEL['intro'];
+
+  // REDENCIÓN SOLO TIPEO, NUNCA TEORÍA
+  var arr = arrCompleto.filter(function(p){ return p.q.indexOf('TEORÍA') === -1; });
+  // Si por algo un nivel no tuviera tipeo, usa el completo para no romper
+  if(arr.length === 0) arr = arrCompleto;
+
   redencion.pregunta = arr[Math.floor(Math.random()*arr.length)];
 
   el('redencionPregunta').innerHTML = 'Perdiste tu racha de '+r+' - ['+nivelR.toUpperCase()+'] Contesta para quedarte en '+Math.floor(r/2)+': '+redencion.pregunta.q;
