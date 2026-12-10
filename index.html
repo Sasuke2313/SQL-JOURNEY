@@ -77,15 +77,15 @@
 <span>bosses</span> (id, name, hp, dungeon)<br>
 <span>quests</span> (id, title, reward, difficulty)</div>
 
-<!-- CARD CORREGIDA: PYTHON ARRIBA, BARRITA 8/50 ARRIBA DEL MODO LIBRE, MODO LIBRE ABAJO -->
+<!-- CARD CORREGIDA: PYTHON ARRIBA, BARRITA 8/50 ARRIBA DEL MODO LIBRE, MODO LIBRE ABAJO - SOLO 1 BOTON -->
 <div class="card"><span class="tag" id="tema">NIVEL 1</span><h2 class="nocopy" id="pregunta">CARGANDO JUEGO...</h2>
 <button class="btnPista" id="btnPista" onclick="mostrarPista()">💡 VER PISTA</button>
 <div id="ayudaBox" class="ayudaBox"><div class="formula nocopy" id="ayuda"></div></div>
-<div id="pythonBox"></div>
+<div id="pythonBox" style="display:none"></div>
 <div id="opciones"></div><div id="msg"></div>
 <div class="banco" id="contador">Ejercicio 1 / 50</div>
 <div class="bar"><div id="barra"></div></div>
-<button class="btnLibre" id="btnLibre" onclick="modoLibre()">✏️ MODO LIBRE - Practica sin calificación</button>
+<button class="btnLibre" id="btnModoLibre" onclick="abrirModoLibre()">🧪 MODO LIBRE - Practica sin calificacion</button>
 <button class="statsBtn" onclick="abrirStats()">📊 VER ESTADÍSTICAS</button>
 <button class="btnExamen" id="btnExamen" onclick="iniciarExamen()">📝 INICIAR EXAMEN</button>
 <button class="btnMision" id="btnMisiones" onclick="abrirMisiones()">🎯 MISIONES</button>
