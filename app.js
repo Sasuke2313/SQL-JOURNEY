@@ -1459,15 +1459,51 @@ NIV_TIT.limit='NIVEL 19 - LIMIT'; NIV_TIT.agregados='NIVEL 20 - AGREGADOS'; NIV_
 // ===== GEN - Elige que pregunta sale =====
 function gen(nn, id){
   var arr = PASOS_POR_NIVEL[nn] || PASOS_POR_NIVEL['intro'];
-  var idx = 0;
-  if(typeof id === 'number' && id >= 0 && id < 1000){
-    idx = id % arr.length;
-  } else {
-    idx = Math.floor(Math.random() * arr.length);
+
+  // BARAJA DE PRÁCTICA POR NIVEL - Se crea una vez, sin repetir hasta acabarse
+  if(!window._baraja) window._baraja = {};
+  if(!window._baraja[nn]){
+    var practica = [];
+    for(var i = 10; i < arr.length; i++) practica.push(i);
+    // Barajea
+    practica.sort(function(){ return Math.random() - 0.5; });
+    window._baraja[nn] = { lista: practica, pos: 0 };
   }
+
+  var idx = 0;
+  var esTeoria = false;
+
+  // REGLA: id es tu progreso 0,1,2,3...50
+  if(typeof id === 'number' && id >= 0 && id < 1000){
+    if(id < 10){
+      // 0 al 9 = TEORÍA FIJA, en orden, una sola vez
+      idx = id;
+      esTeoria = true;
+    } else {
+      // 10 en adelante = SOLO PRÁCTICA, sin repetir
+      var b = window._baraja[nn];
+      // Si ya se acabó la baraja, vuelve a barajear
+      if(b.pos >= b.lista.length){
+        b.lista.sort(function(){ return Math.random() - 0.5; });
+        b.pos = 0;
+      }
+      idx = b.lista[b.pos];
+      b.pos++;
+    }
+  } else {
+    // Si no viene id, nunca TEORÍA, solo práctica sin repetir
+    var b2 = window._baraja[nn];
+    if(b2.pos >= b2.lista.length){
+      b2.lista.sort(function(){ return Math.random() - 0.5; });
+      b2.pos = 0;
+    }
+    idx = b2.lista[b2.pos];
+    b2.pos++;
+  }
+
   var p = arr[idx];
   // TEORÍA = idx 0 al 9 = OPCIÓN MÚLTIPLE
-  if(idx < 10){
+  if(esTeoria || idx < 10){
     // Arma 4 opciones: la correcta + 3 de otros ejercicios del mismo nivel
     var opts = [p.r];
     var usados = [idx];
@@ -1486,31 +1522,6 @@ function gen(nn, id){
   // PRÁCTICA = del 11 en adelante = TIPEAR
   return { q: p.q, h: p.h || '', resp: p.r, modo: 'type', opts: null };
 }
-
-// ===== Opciones de Respuesta ====
-function renderOpciones(esExamen){
-  const box = el('opciones');
-  box.innerHTML = '';
-  const checarActual = (v) => esExamen ? checarExamen(v)
-    : diariaActiva ? checarDiaria(v)
-    : misionActiva ? checarMision(v)
-    : checar(v);
-  if(modo === 'mc'){
-    const opcionesMostrar = window._lastOpts || [respReal];
-    var letras = ['A','B','C','D'];
-    opcionesMostrar.forEach((o, i) => {
-      const b = document.createElement('button');
-      b.className = 'opt';
-      b.textContent = (letras[i] || '') + ') ' + o;
-      b.disabled = respondido;
-      b.onclick = () => {
-        if(respondido) return;
-        checarActual(o);
-      };
-      box.appendChild(b);
-    });
-    return;
-  }
   const inp = document.createElement('input');
   inp.className = 'inputResp';
   inp.id = 'inpResp';
