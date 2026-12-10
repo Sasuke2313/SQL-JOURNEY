@@ -122,7 +122,7 @@
 <option value="proyecto">Nivel 30: PROYECTO FINAL (50)</option>
 <option value="maestro">👑 Maestro: 1500 - TODOS</option></select>
 
-<div class="seo nocopy"><b>>> COMO JUGAR:</b><br>PC: ENTER o CLICK. CEL: TAP. 1er ENTER = EJECUTAR, 2do = SIGUIENTE. Cada nivel: primeras 10 TEORIA, luego practica tipeando. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>EXAMENES:</b> Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = PRESTIGIO DINAMICO - Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18) + 1 LEGEND (Nivel 19) + 1 DBA (Nivel 27) + 1 ROOT (Nivel 29) = 16 MISIONES. Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. 1 gratis al día. ¿Quieres otra el mismo día? Max 2 re-rolls, 50 XP cada uno, con preguntas nuevas. Los re-rolls SÍ dan +50 XP si pasas, pero NO cuentan en el contador de diarias.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🔥 REDENCIÓN:</b> Si fallas con racha de 3+, te sale 1 pregunta de tu progreso (del Nivel 1 hasta donde vas, nunca de niveles que no has visto). Si la pasas te quedas con la mitad de tu racha (ej: 5 -> 2). Si la fallas, a 0. Solo 1 vez por racha.<br><b>🎨 TEMAS:</b> 12 temas, 200 XP a 1200 XP. Se compran una vez y quedan tuyos para siempre.</div>
+<div class="seo nocopy"><b>>> COMO JUGAR:</b><br>PC: ENTER = EJECUTAR y pasa solo. CEL: TAP en EJECUTAR. Cada nivel: primeras 10 TEORIA, luego practica tipeando. AQUÍ NO SE COPIA, SE TIPEA.<br><br><b>EXAMENES:</b> Cada 3 niveles = EXAMEN 10 preguntas, 7/10 para pasar. Cada 5 niveles = PRESTIGIO DINAMICO - Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18) + 1 LEGEND (Nivel 19) + 1 DBA (Nivel 27) + 1 ROOT (Nivel 29) = 16 MISIONES. Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. 1 gratis al día. ¿Quieres otra el mismo día? Max 2 re-rolls, 50 XP cada uno, con preguntas nuevas. Los re-rolls SÍ dan +50 XP si pasas, pero NO cuentan en el contador de diarias.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🔥 REDENCIÓN:</b> Si fallas con racha de 3+, te sale 1 pregunta de tu progreso (del Nivel 1 hasta donde vas, nunca de niveles que no has visto). Si la pasas te quedas con la mitad de tu racha (ej: 5 -> 2). Si la fallas, a 0. Solo 1 vez por racha.<br><b>🎨 TEMAS:</b> 12 temas, 200 XP a 1200 XP. Se compran una vez y quedan tuyos para siempre.</div>
 <div class="footer"><b>Hecho por Christian Lagunes</b><br>© 2026 Christian Lagunes - SQL Journey Arcade<br><small>Licencia CC BY-NC-ND 4.0 - Prohibido copiar, vender o modificar sin permiso.</small></div>
 
 <div id="statsModal" class="modalStats" onclick="if(event.target===this) cerrarStats()">
@@ -152,10 +152,10 @@
 
 <a href="https://ko-fi.com/sasukeloco2313" target="_blank" rel="noopener" style="position:fixed;bottom:16px;left:16px;background:#FF5E5B;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">🧪 Invitame una Pocion de XP</a>
 
-<!-- MODAL QUE ES SQL - CORREGIDO FINAL -->
-<div id="modalQueEsSQL" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px" onclick="if(event.target===this) cerrarQueEsSQL()">
-  <div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;max-width:650px;width:100%;padding:16px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6">
-    <b style="font-family:'Press Start 2P',monospace;font-size:11px;color:#00e5ff">> ¿QUÉ ES SQL EN LA VIDA REAL?_</b><br><br>
+<!-- MODAL QUE ES SQL - CORREGIDO, MAS COMPACTO Y CON SCROLL -->
+<div id="modalQueEsSQL" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:12px" onclick="if(event.target===this) cerrarQueEsSQL()">
+  <div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:14px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5">
+    <b style="font-family:'Press Start 2P',monospace;font-size:10px;color:#00e5ff">> ¿QUÉ ES SQL EN LA VIDA REAL?_</b><br><br>
     <b>SQL es el idioma para hablarle a una base de datos.</b><br>
     Sirve para 4 cosas:<br>
     1. <b>Guardar</b> información<br>
@@ -163,19 +163,19 @@
     3. <b>Filtrar</b> lo que necesitas<br>
     4. <b>Ordenar y resumir</b> millones de datos en segundos<br><br>
     Todo lo que usas diario tiene una base de datos atrás y usa SQL: Netflix, bancos, tiendas, juegos, hospitales, gobierno.<br><br>
-    <b>1. 🌍 APLICADO A ECONOMÍA / COMERCIO</b><br>
-    Una empresa guarda todas sus ventas en una base. Con SQL pregunta: ¿cuánto vendimos a cada país este mes?<br>
+    <b>1. 🌍 ECONOMÍA / COMERCIO</b><br>
+    ¿Cuánto vendimos a cada país este mes?<br>
     <code style="color:#00e5ff">SELECT pais, SUM(ventas) FROM ventas GROUP BY pais;</code><br><br>
-    <b>2. 🧬 APLICADO A BIOLOGÍA</b><br>
-    Un laboratorio guarda todos sus muestreos. Con SQL pregunta: ¿en qué zona hay más especies registradas?<br>
+    <b>2. 🧬 BIOLOGÍA</b><br>
+    ¿En qué zona hay más especies registradas?<br>
     <code style="color:#00e5ff">SELECT zona, COUNT(*) AS especies FROM muestreos GROUP BY zona ORDER BY especies DESC;</code><br><br>
-    <b>3. 🩺 APLICADO A MEDICINA</b><br>
-    Un hospital guarda todos sus pacientes. Con SQL pregunta: ¿cuántos pacientes hay por especialidad?<br>
+    <b>3. 🩺 MEDICINA</b><br>
+    ¿Cuántos pacientes hay por especialidad?<br>
     <code style="color:#00e5ff">SELECT especialidad, COUNT(*) AS pacientes FROM pacientes GROUP BY especialidad;</code><br><br>
     <b>🏢 EJEMPLO GENERAL - UNA EMPRESA</b><br>
-    Imagina una tienda en línea. Tiene miles de pedidos. El jefe no quiere revisar uno por uno, solo quiere saber: ¿cuáles son los 5 productos más vendidos?<br>
+    Una tienda en línea tiene miles de pedidos. El jefe quiere saber: ¿cuáles son los 5 productos más vendidos?<br>
     <code style="color:#00e5ff">SELECT producto, COUNT(*) AS ventas FROM pedidos GROUP BY producto ORDER BY ventas DESC LIMIT 5;</code><br>
-    En 1 segundo ya sabe qué pedir más y qué no. Eso es SQL: hacerle una pregunta a la base y que te conteste.<br><br>
+    En 1 segundo ya sabe qué pedir más. Eso es SQL: hacerle una pregunta a la base y que te conteste.<br><br>
     <button onclick="cerrarQueEsSQL()" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">ENTENDIDO, A JUGAR 🎮</button>
   </div>
 </div>
