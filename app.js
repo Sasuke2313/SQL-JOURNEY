@@ -178,7 +178,12 @@ function mostrarPrestigio(){var e = el('prestigioBox'); if(!e) return;var p = pr
 function mostrarExamenBox(){var eb=el('examenBox');if(!eb)return;eb.style.display='block';var deber=Math.floor(nivelesCompletados/3);var esPrest=(nivelesCompletados>0&&nivelesCompletados%5==0);var yaHecho=esPrest?(examenesPasados>deber):(examenesPasados>=deber&&nivelesCompletados>0);if(nivelesCompletados>0&&yaHecho){eb.innerHTML='✅ EXAMEN COMPLETADO - Ya pasaste este bloque.<br>📝 Siguiente examen: Completa hasta '+((examenesPasados+1)*3)+' niveles. Examenes: '+examenesPasados;return;}eb.innerHTML=nivelesCompletados>0&&nivelesCompletados%5==0?'🔥 EXAMEN DE PRESTIGIO DESBLOQUEADO - PROYECTO DINAMICO 15 pasos, necesitas 11/15':nivelesCompletados>0&&nivelesCompletados%3==0?'📝 EXAMEN DESBLOQUEADO - 10 preguntas, necesitas 7/10':'📝 Llevas '+nivelesCompletados+' niveles - Completa 3 para tu primer EXAMEN. Examenes: '+examenesPasados;}
 function rangoR(r){return r>=30?'👑 GOD MODE - 30':r>=20?'☠️ KERNEL PANIC - 20':r>=15?'🔥 ROOT ACCESS - 15':r>=10?'🚀 DEPLOY EXITOSO - 10':r>=8?'😈 MERGE SIN CONFLICTOS - 8':r>=5?'🔥 OVERKILL - 5':r>=4?'🎯 TRIPLE QUERY - 4':r>=3?'✌️ DOUBLE SELECT - 3':r>=2?'👊 PRIMERA SANGRE - 2':'>> PLAYER 1 - EMPIEZA_';}
 function guardar(){if(typeof idActual!=='undefined'&&idActual>=0){ejercicioActual=idActual;idActualGlobal=idActual;}else if(typeof idActualGlobal!=='undefined'){ejercicioActual=idActualGlobal;}lsSet('xp_sqljourney',xp);lsSet('racha_sqljourney',racha);lsSet('nivelesCompletados_sqljourney',nivelesCompletados);lsSet('examenesPasados_sqljourney',examenesPasados);lsSet('misionesDone_sqljourney',JSON.stringify(misionesHechas));lsSet('nivel_sqljourney',nivelActual);lsSet('tema_sqljourney',temaActual);lsSet('temas_sqljourney',JSON.stringify(temasComprados));lsSet('ejercicio_sqljourney',ejercicioActual);if(el('xp'))el('xp').textContent=xp;if(el('streak'))el('streak').textContent=racha;if(el('rango'))el('rango').textContent=rangoR(racha);if(el('numRacha'))el('numRacha').textContent=racha;if(el('wpm'))el('wpm').textContent=wpmActual;mostrarPrestigio();mostrarExamenBox();if(typeof mostrarMisionBox==='function')mostrarMisionBox();if(typeof mostrarDiariaBox==='function')mostrarDiariaBox();actualizarDesplegable();guardarEnNube();}
-function mez(a){return a.sort(()=>Math.random()-0.5);}
+function mez(a){
+  if(!a || a.length <= 10) return a;
+  var teoria = a.slice(0, 10);
+  var resto = a.slice(10).sort(()=>Math.random()-0.5);
+  return teoria.concat(resto);
+}
 function mostrarPista(){if(examenActivo||misionActiva||diariaActiva){el('msg').innerHTML='<span class="bad">🚫 EN EXAMEN / MISION / DIARIA NO HAY PISTA.</span>';return;}el('ayudaBox').style.display='block';el('btnPista').textContent='💡 PISTA ACTIVADA';el('btnPista').disabled=true;}
 var idActual=-1,forzado=null,respondido=false,resp='',respReal='',modo='type';
 var examenActivo=false,examenPreguntas=[],examenIdx=0,examenScore=0,examenTotal=10,examenEsPrestigio=false,examenNecesario=7;
@@ -1525,36 +1530,7 @@ try{
   }
 }catch(e){}
 
-// ===== TUTORIAL + BOTON ? - PEGALO HASTA EL FINAL DE app.js =====
-
-// --- 4. BOTON ? + MODAL - se crea solo, no necesitas tocar index.html ---
-(function(){
-  if(document.getElementById('btnQueEsSQL')) return;
-
-  // Boton ?
-  var btn = document.createElement('button');
-  btn.id = 'btnQueEsSQL';
-  btn.textContent = '?';
-  btn.style.cssText = 'position:fixed;top:12px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#00e5ff;color:#000;font-weight:900;font-size:20px;border:3px solid #ff00ff;box-shadow:4px 4px 0 #ff00ff;cursor:pointer';
-  btn.onclick = abrirQueEsSQL;
-  document.body.appendChild(btn);
-
-  // Modal ?
-  var modal = document.createElement('div');
-  modal.id = 'modalQueEsSQL';
-  modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px';
-  modal.onclick = function(e){ if(e.target === modal) cerrarQueEsSQL(); };
-  modal.innerHTML = '<div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;max-width:650px;width:100%;padding:16px;color:#fff;font-family:monospace;font-size:13px;line-height:1.6">'
-    + '<b>> ¿QUÉ ES SQL EN LA VIDA REAL?_</b><br><br>'
-    + 'SQL no es solo filtrar como en Excel. Excel es tu cuaderno, solo tú lo usas y se traba. SQL es el idioma para hablarle a la base de datos de toda una empresa. Te deja preguntar en segundos aunque sean millones de registros.<br><br>'
-    + '<b>🌍 COMERCIO:</b><br><code style="color:#00e5ff">SELECT pais, COUNT(*) FROM embarques WHERE estatus=\'Tarde\' GROUP BY pais;</code><br><br>'
-    + '<b>🐛 ENTOMOLOGÍA:</b><br><code style="color:#00e5ff">SELECT estado, COUNT(*) FROM colectas WHERE genero=\'Drosophila\' GROUP BY estado;</code><br><br>'
-    + '<b>🗳️ POLÍTICAS / INE PREP:</b><br>Los de casilla usan papel y pluma. El capturista teclea en un formulario. Ese formulario hace INSERT en SQL y la página hace SELECT SUM(votos) GROUP BY partido. Tú ves plantilla bonita, por abajo todo es SQL.<br><br>'
-    + 'Al final es lo mismo: <b>tú capturas en una plantilla, la plantilla se conecta a una base, y la base te da los resultados.</b><br><br>'
-    + '<button onclick="cerrarQueEsSQL()" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">ENTENDIDO, A JUGAR 🎮</button>'
-    + '</div>';
-  document.body.appendChild(modal);
-})();
+// ===== TUTORIAL + BOTON ? - PEGALO HASTA EL FINAL DE app.js - CORREGIDO =====
 
 function abrirQueEsSQL(){
   var m = document.getElementById('modalQueEsSQL');
@@ -1565,9 +1541,56 @@ function cerrarQueEsSQL(){
   if(m) m.style.display = 'none';
 }
 
-// --- 3. MINI TUTORIAL 3 PANTALLAS, solo 1ra vez ---
-function mostrarTutorial(){
-  if(localStorage.getItem('tutorial_sqljourney_visto')) return;
+// --- BOTONES ? + TUTORIAL + MODAL - se crean solos, no toques index.html ---
+(function(){
+  // Boton ? - si ya existe, no lo duplica, pero SI sigue creando lo demás
+  if(!document.getElementById('btnQueEsSQL')){
+    var btn = document.createElement('button');
+    btn.id = 'btnQueEsSQL';
+    btn.textContent = '?';
+    btn.style.cssText = 'position:fixed;top:12px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#00e5ff;color:#000;font-weight:900;font-size:20px;border:3px solid #ff00ff;box-shadow:4px 4px 0 #ff00ff;cursor:pointer';
+    btn.onclick = abrirQueEsSQL;
+    document.body.appendChild(btn);
+  }
+
+  // Boton TUTORIAL 📖 - justo abajo del ?, para verlo cuando quieras aunque ya estés logueado
+  if(!document.getElementById('btnTutorial')){
+    var btnTut = document.createElement('button');
+    btnTut.id = 'btnTutorial';
+    btnTut.textContent = '📖';
+    btnTut.title = 'Ver tutorial';
+    btnTut.style.cssText = 'position:fixed;top:64px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#ffcc00;color:#000;font-weight:900;font-size:20px;border:3px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer';
+    btnTut.onclick = function(){
+      mostrarTutorial(true);
+    };
+    document.body.appendChild(btnTut);
+  }
+
+  // Modal ? - si ya existe, no lo duplica
+  if(!document.getElementById('modalQueEsSQL')){
+    var modal = document.createElement('div');
+    modal.id = 'modalQueEsSQL';
+    modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px';
+    modal.onclick = function(e){ if(e.target === modal) cerrarQueEsSQL(); };
+    modal.innerHTML = '<div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;max-width:650px;width:100%;padding:16px;color:#fff;font-family:monospace;font-size:13px;line-height:1.6">'
+      + '<b>> ¿QUÉ ES SQL EN LA VIDA REAL?_</b><br><br>'
+      + 'SQL no es solo filtrar como en Excel. Excel es tu cuaderno, solo tú lo usas y se traba. SQL es el idioma para hablarle a la base de datos de toda una empresa. Te deja preguntar en segundos aunque sean millones de registros.<br><br>'
+      + '<b>🌍 COMERCIO:</b><br><code style="color:#00e5ff">SELECT pais, COUNT(*) FROM embarques WHERE estatus=\'Tarde\' GROUP BY pais;</code><br><br>'
+      + '<b>🐛 ENTOMOLOGÍA:</b><br><code style="color:#00e5ff">SELECT estado, COUNT(*) FROM colectas WHERE genero=\'Drosophila\' GROUP BY estado;</code><br><br>'
+      + '<b>🗳️ POLÍTICAS / INE PREP:</b><br>Los de casilla usan papel y pluma. El capturista teclea en un formulario. Ese formulario hace INSERT en SQL y la página hace SELECT SUM(votos) GROUP BY partido. Tú ves plantilla bonita, por abajo todo es SQL.<br><br>'
+      + 'Al final es lo mismo: <b>tú capturas en una plantilla, la plantilla se conecta a una base, y la base te da los resultados.</b><br><br>'
+      + '<button onclick="cerrarQueEsSQL()" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">ENTENDIDO, A JUGAR 🎮</button>'
+      + '</div>';
+    document.body.appendChild(modal);
+  }
+})();
+
+// --- MINI TUTORIAL 3 PANTALLAS ---
+// Si lo llamas sin nada, solo sale 1ra vez. Si lo llamas con (true), sale aunque ya lo hayas visto.
+function mostrarTutorial(forzado){
+  if(!forzado && localStorage.getItem('tutorial_sqljourney_visto')) return;
+  var viejo = document.getElementById('tutorialBox');
+  if(viejo) viejo.remove();
   var pasos = [
     '👋 PASO 1/3 - AQUÍ NO SE COPIA, SE TIPEA.<br><br>Tipea el SQL con tu teclado. Así lo aprendes de verdad.',
     '⌨️ PASO 2/3 - CONTROLES<br><br>1er ENTER = EJECUTAR<br>2do ENTER = SIGUIENTE<br>En cel: TAP en EJECUTAR y luego SIGUIENTE.',
@@ -1591,5 +1614,5 @@ function mostrarTutorial(){
   document.body.appendChild(box);
   pintar();
 }
-window.addEventListener('load', function(){ setTimeout(mostrarTutorial, 600); });
+window.addEventListener('load', function(){ setTimeout(function(){ mostrarTutorial(false); }, 600); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') cerrarQueEsSQL(); });
