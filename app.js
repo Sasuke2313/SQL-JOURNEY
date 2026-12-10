@@ -33,7 +33,28 @@ function comprarTema(){
 }
 // ===== REDENCIÓN =====
 var redencion={activa:false,usada:false,antes:0,pregunta:null};
-function mostrarRedencion(r){if(redencion.usada){racha=0;redencion.usada=false;guardar();return;}redencion.antes=r;redencion.activa=true;var hechos=getHechos().slice(-5);var nivelR=hechos[Math.floor(Math.random()*hechos.length)];var arr=PASOS_POR_NIVEL[nivelR]||PASOS_POR_NIVEL['intro'];redencion.pregunta=arr[Math.floor(Math.random()*arr.length)];el('redencionPregunta').innerHTML='Perdiste tu racha de '+r+' - Contesta para quedarte en '+Math.floor(r/2)+': '+redencion.pregunta.q;el('redencionInput').value='';el('redencionBox').style.display='block';el('redencionInput').focus();el('redencionInput').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();responderRedencion();}};}
+function mostrarRedencion(r){
+  if(redencion.usada){racha=0;redencion.usada=false;guardar();return;}
+  redencion.antes=r;
+  redencion.activa=true;
+
+  // CORREGIDO - Solo niveles hasta donde VAS, por progreso, no por hechos
+  // Si vas en 12, solo 1 al 12. Nunca ORDER BY del 18 si no has llegado.
+  var todos = (typeof ORDEN_NIVELES !== 'undefined' ? ORDEN_NIVELES : ['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas']);
+  var idxActual = todos.indexOf(nivelActual);
+  if(idxActual === -1) idxActual = 0;
+  var permitidos = todos.slice(0, idxActual + 1);
+
+  var nivelR = permitidos[Math.floor(Math.random()*permitidos.length)];
+  var arr = PASOS_POR_NIVEL[nivelR] || PASOS_POR_NIVEL['intro'];
+  redencion.pregunta = arr[Math.floor(Math.random()*arr.length)];
+
+  el('redencionPregunta').innerHTML = 'Perdiste tu racha de '+r+' - ['+nivelR.toUpperCase()+'] Contesta para quedarte en '+Math.floor(r/2)+': '+redencion.pregunta.q;
+  el('redencionInput').value='';
+  el('redencionBox').style.display='block';
+  el('redencionInput').focus();
+  el('redencionInput').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();responderRedencion();}};
+}
 function responderRedencion(){var ok=norm(el('redencionInput').value)===norm(redencion.pregunta.r);el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=true;if(ok){racha=Math.floor(redencion.antes/2);alert('🔥 REDENCIÓN LOGRADA! Te quedas en '+racha+' de '+redencion.antes);}else{racha=0;redencion.usada=false;alert('💀 REDENCIÓN FALLIDA. Racha a 0.');}guardar();}
 function cerrarRedencion(){el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=false;racha=0;guardar();}
 
@@ -853,16 +874,28 @@ var PASOS_POR_NIVEL = {
     {q:'Saca <b>level * 10 como score</b>', r:'SELECT level * 10 AS score FROM players', h:'Usa *'}
   ],
 round: [
-    {q:'Saca <b>ROUND(4.567, 1) como redondeo</b> de players', r:'SELECT ROUND(4.567, 1) AS redondeo FROM players', h:'ROUND(numero, decimales) + AS'},
-    {q:'Saca <b>ROUND(level / 2, 0)</b> de players', r:'SELECT ROUND(level / 2, 0) FROM players', h:'ROUND + division, ya sabes /'},
-    {q:'Saca <b>ROUND(level / 3, 2)</b> de players', r:'SELECT ROUND(level / 3, 2) FROM players', h:'ROUND con 2 decimales'},
-    {q:'Saca <b>ROUND(level * 1.5, 0) como level_final</b> de players', r:'SELECT ROUND(level * 1.5, 0) AS level_final FROM players', h:'ROUND + * + AS'},
-    {q:'Saca <b>ROUND(AVG(level), 0)</b> de players', r:'SELECT ROUND(AVG(level), 0) FROM players', h:'Primero AVG, luego ROUND'},
-    {q:'Saca <b>ROUND(AVG(power), 0)</b> de warriors', r:'SELECT ROUND(AVG(power), 0) FROM warriors', h:'ROUND(AVG()) combinado'},
-    {q:'Saca <b>ROUND(AVG(level), 2) como promedio</b> de players', r:'SELECT ROUND(AVG(level), 2) AS promedio FROM players', h:'ROUND + AVG + AS'},
-    {q:'Saca <b>ROUND(AVG(level), 0)</b> de players donde level > 10', r:'SELECT ROUND(AVG(level), 0) FROM players WHERE level > 10', h:'ROUND + AVG + WHERE'},
-    {q:'Saca <b>ROUND(power / 2, 1)</b> de warriors donde power > 100', r:'SELECT ROUND(power / 2, 1) FROM warriors WHERE power > 100', h:'ROUND + / + WHERE'},
-    {q:'Saca <b>ROUND(AVG(power), 1) como promedio</b> de warriors donde power > 50', r:'SELECT ROUND(AVG(power), 1) AS promedio FROM warriors WHERE power > 50', h:'Todo junto: ROUND + AVG + AS + WHERE'},
+  // ===== TEORÍA 1-10 - ROUND =====
+  {q:'TEORÍA 1/10 - ¿Qué hace ROUND? Redondea. Ej: ROUND(4.6) = 5', r:'SELECT ROUND(4.6);', h:'ROUND redondea al entero más cercano'},
+  {q:'TEORÍA 2/10 - ROUND(4.2) = 4, porque .2 baja', r:'SELECT ROUND(4.2);', h:'Si es menor a .5, baja'},
+  {q:'TEORÍA 3/10 - ROUND(4.567, 1) = 4.6, deja 1 decimal', r:'SELECT ROUND(4.567, 1);', h:'El 2do número = cuántos decimales quieres'},
+  {q:'TEORÍA 4/10 - ROUND(3.1416, 2) = 3.14, para precios y promedios', r:'SELECT ROUND(3.1416, 2);', h:'2 decimales = para dinero / promedios'},
+  {q:'TEORÍA 5/10 - Sintaxis: SELECT ROUND(columna, decimales) FROM tabla', r:'SELECT ROUND(power, 0) FROM warriors;', h:'ROUND va en el SELECT'},
+  {q:'TEORÍA 6/10 - ROUND(2.5) = 3 en SQL, .5 siempre sube', r:'SELECT ROUND(2.5);', h:'.5 sube'},
+  {q:'TEORÍA 7/10 - ROUND se combina con AVG: primero AVG, luego ROUND', r:'SELECT ROUND(AVG(power), 0) FROM warriors;', h:'Primero AVG, luego ROUND'},
+  {q:'TEORÍA 8/10 - ROUND(level / 2, 0) de players - redondea una división', r:'SELECT ROUND(level / 2, 0) FROM players;', h:'ROUND + división'},
+  {q:'TEORÍA 9/10 - ROUND con AS: ROUND(AVG(level), 2) AS promedio', r:'SELECT ROUND(AVG(level), 2) AS promedio FROM players;', h:'ROUND + AVG + AS'},
+  {q:'TEORÍA 10/10 - Listo. Ahora sí, a practicar ROUND de verdad', r:'SELECT ROUND(7.8);', h:'Ya entendiste ROUND, a practicar'},
+  // ===== PRÁCTICA =====
+  {q:'Saca <b>ROUND(4.567, 1) como redondeo</b> de players', r:'SELECT ROUND(4.567, 1) AS redondeo FROM players', h:'ROUND(numero, decimales) + AS'},
+  {q:'Saca <b>ROUND(level / 2, 0)</b> de players', r:'SELECT ROUND(level / 2, 0) FROM players', h:'ROUND + division, ya sabes /'},
+  {q:'Saca <b>ROUND(level / 3, 2)</b> de players', r:'SELECT ROUND(level / 3, 2) FROM players', h:'ROUND con 2 decimales'},
+  {q:'Saca <b>ROUND(level * 1.5, 0) como level_final</b> de players', r:'SELECT ROUND(level * 1.5, 0) AS level_final FROM players', h:'ROUND + * + AS'},
+  {q:'Saca <b>ROUND(AVG(level), 0)</b> de players', r:'SELECT ROUND(AVG(level), 0) FROM players', h:'Primero AVG, luego ROUND'},
+  {q:'Saca <b>ROUND(AVG(power), 0)</b> de warriors', r:'SELECT ROUND(AVG(power), 0) FROM warriors', h:'ROUND(AVG()) combinado'},
+  {q:'Saca <b>ROUND(AVG(level), 2) como promedio</b> de players', r:'SELECT ROUND(AVG(level), 2) AS promedio FROM players', h:'ROUND + AVG + AS'},
+  {q:'Saca <b>ROUND(AVG(level), 0)</b> de players donde level > 10', r:'SELECT ROUND(AVG(level), 0) FROM players WHERE level > 10', h:'ROUND + AVG + WHERE'},
+  {q:'Saca <b>ROUND(power / 2, 1)</b> de warriors donde power > 100', r:'SELECT ROUND(power / 2, 1) FROM warriors WHERE power > 100', h:'ROUND + / + WHERE'},
+  {q:'Saca <b>ROUND(AVG(power), 1) como promedio</b> de warriors donde power > 50', r:'SELECT ROUND(AVG(power), 1) AS promedio FROM warriors WHERE power > 50', h:'Todo junto: ROUND + AVG + AS + WHERE'},
 ],
   fechas: [
     {q:'Muestra matches donde <b>YEAR(fecha) = 2024</b>', r:'SELECT * FROM matches WHERE YEAR(fecha) = 2024', h:'Usa YEAR()'},
@@ -1491,3 +1524,72 @@ try{
     if(idx!==-1 && idx!==sel.options.length-1){ var opt=sel.options[idx]; sel.remove(idx); sel.appendChild(opt); }
   }
 }catch(e){}
+
+// ===== TUTORIAL + BOTON ? - PEGALO HASTA EL FINAL DE app.js =====
+
+// --- 4. BOTON ? + MODAL - se crea solo, no necesitas tocar index.html ---
+(function(){
+  if(document.getElementById('btnQueEsSQL')) return;
+
+  // Boton ?
+  var btn = document.createElement('button');
+  btn.id = 'btnQueEsSQL';
+  btn.textContent = '?';
+  btn.style.cssText = 'position:fixed;top:12px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#00e5ff;color:#000;font-weight:900;font-size:20px;border:3px solid #ff00ff;box-shadow:4px 4px 0 #ff00ff;cursor:pointer';
+  btn.onclick = abrirQueEsSQL;
+  document.body.appendChild(btn);
+
+  // Modal ?
+  var modal = document.createElement('div');
+  modal.id = 'modalQueEsSQL';
+  modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px';
+  modal.onclick = function(e){ if(e.target === modal) cerrarQueEsSQL(); };
+  modal.innerHTML = '<div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;max-width:650px;width:100%;padding:16px;color:#fff;font-family:monospace;font-size:13px;line-height:1.6">'
+    + '<b>> ¿QUÉ ES SQL EN LA VIDA REAL?_</b><br><br>'
+    + 'SQL no es solo filtrar como en Excel. Excel es tu cuaderno, solo tú lo usas y se traba. SQL es el idioma para hablarle a la base de datos de toda una empresa. Te deja preguntar en segundos aunque sean millones de registros.<br><br>'
+    + '<b>🌍 COMERCIO:</b><br><code style="color:#00e5ff">SELECT pais, COUNT(*) FROM embarques WHERE estatus=\'Tarde\' GROUP BY pais;</code><br><br>'
+    + '<b>🐛 ENTOMOLOGÍA:</b><br><code style="color:#00e5ff">SELECT estado, COUNT(*) FROM colectas WHERE genero=\'Drosophila\' GROUP BY estado;</code><br><br>'
+    + '<b>🗳️ POLÍTICAS / INE PREP:</b><br>Los de casilla usan papel y pluma. El capturista teclea en un formulario. Ese formulario hace INSERT en SQL y la página hace SELECT SUM(votos) GROUP BY partido. Tú ves plantilla bonita, por abajo todo es SQL.<br><br>'
+    + 'Al final es lo mismo: <b>tú capturas en una plantilla, la plantilla se conecta a una base, y la base te da los resultados.</b><br><br>'
+    + '<button onclick="cerrarQueEsSQL()" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">ENTENDIDO, A JUGAR 🎮</button>'
+    + '</div>';
+  document.body.appendChild(modal);
+})();
+
+function abrirQueEsSQL(){
+  var m = document.getElementById('modalQueEsSQL');
+  if(m) m.style.display = 'flex';
+}
+function cerrarQueEsSQL(){
+  var m = document.getElementById('modalQueEsSQL');
+  if(m) m.style.display = 'none';
+}
+
+// --- 3. MINI TUTORIAL 3 PANTALLAS, solo 1ra vez ---
+function mostrarTutorial(){
+  if(localStorage.getItem('tutorial_sqljourney_visto')) return;
+  var pasos = [
+    '👋 PASO 1/3 - AQUÍ NO SE COPIA, SE TIPEA.<br><br>Tipea el SQL con tu teclado. Así lo aprendes de verdad.',
+    '⌨️ PASO 2/3 - CONTROLES<br><br>1er ENTER = EJECUTAR<br>2do ENTER = SIGUIENTE<br>En cel: TAP en EJECUTAR y luego SIGUIENTE.',
+    '🔥 PASO 3/3 - RACHA Y REDENCIÓN<br><br>Si fallas, pierdes tu racha.<br>Pero si tienes racha 3+, te sale REDENCIÓN: 1 pregunta para quedarte con la mitad.'
+  ];
+  var i = 0;
+  var box = document.createElement('div');
+  box.id = 'tutorialBox';
+  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20000;display:flex;align-items:center;justify-content:center;padding:16px';
+  function pintar(){
+    box.innerHTML = '<div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;padding:18px;max-width:420px;width:100%;color:#fff;font-family:monospace;font-size:14px;line-height:1.6;text-align:center">'
+    + pasos[i]
+    + '<br><br><button id="btnTutSig" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">' + (i===2 ? 'YA ENTENDÍ, A JUGAR 🎮' : 'SIGUIENTE ➡️') + '</button>'
+    + '<br><br><span style="font-size:11px;color:#aaa;cursor:pointer;text-decoration:underline" id="btnTutSaltar">Saltar tutorial</span></div>';
+    document.getElementById('btnTutSig').onclick = function(){
+      if(i === 2){ localStorage.setItem('tutorial_sqljourney_visto','1'); box.remove(); }
+      else { i++; pintar(); }
+    };
+    document.getElementById('btnTutSaltar').onclick = function(){ localStorage.setItem('tutorial_sqljourney_visto','1'); box.remove(); };
+  }
+  document.body.appendChild(box);
+  pintar();
+}
+window.addEventListener('load', function(){ setTimeout(mostrarTutorial, 600); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') cerrarQueEsSQL(); });
