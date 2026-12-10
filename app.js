@@ -481,19 +481,31 @@ var MISIONES=[
 {q:'BOSS FINAL: Saca DISTINCT guild de warriors donde power > 50 ORDER BY guild ASC LIMIT 10. Tipea:',r:'SELECT DISTINCT guild FROM warriors WHERE power > 50 ORDER BY guild ASC LIMIT 10',usa:['DISTINCT','WHERE','ORDER BY','LIMIT']}]},
 ];
 var misionPaso = 0, misionScore = 0;
-function mostrarMisionBox(){var mb=el('misionBox'); if(!mb) return; mb.style.display='block';var hechas=misionesHechas.length;if(nivelesCompletados<10){mb.innerHTML='🎯 MISIONES 🔒 - Se desbloquean en Nivel 10. Llevas '+nivelesCompletados+'/10 niveles. Misiones: '+hechas+'/13';}else if(nivelesCompletados<15){mb.innerHTML='🎯 MISIONES - RECLUTA DESBLOQUEADO ✅ (5/5) - GREMIO en Nivel 15 - Misiones: '+hechas+'/13';}else if(nivelesCompletados<18){mb.innerHTML='🎯 MISIONES - RECLUTA + GREMIO DESBLOQUEADOS ✅ - JEFE FINAL en Nivel 18 - Misiones: '+hechas+'/13';}else{mb.innerHTML='🎯 MISIONES - TODO DESBLOQUEADO 🔥 - Misiones: '+hechas+'/13';}}
-function abrirMisiones(){if(examenActivo||misionActiva||diariaActiva) return alert('Termina lo que estas haciendo primero.');var html='<div style="text-align:left;line-height:1.8">';MISIONES.forEach(function(m,i){var desbloq=nivelesCompletados>=m.unlock;var hecha=misionesHechas.includes(m.id);html+='<div style="border:1px solid '+(hecha?'#00ff9d':desbloq?'#ffe600':'#333')+';padding:10px;margin:8px 0;background:#000"><b>'+(hecha?'✅ ':desbloq?'▶ ':'🔒 ')+m.titulo+' - 20 PASOS</b><br><span style="color:#ccc;font-size:12px">'+m.historia+'</span><br><button class="btnMision" '+(desbloq?'onclick="iniciarMision('+i+')"':'disabled')+'>'+(hecha?'REPETIR':'JUGAR')+' - '+(desbloq?'DESBLOQUEADO':'NIVEL '+m.unlock)+'</button></div>';});html+='<button class="btn" onclick="siguiente()">VOLVER A NIVELES</button></div>';el('tema').textContent='🎯 MISIONES - '+misionesHechas.length+'/13';el('pregunta').innerHTML='Elige tu mision. Son casos de vida real, tipo entrevista, pero con skin de juego. Cada una tiene 20 pasos.';el('opciones').innerHTML=html;el('msg').textContent='';}
+
+// Muestra estado de misiones
+function mostrarMisionBox(){var mb=el('misionBox'); if(!mb) return; mb.style.display='block';var hechas=misionesHechas.length;var total=MISIONES.length;if(nivelesCompletados<10){mb.innerHTML='🎯 MISIONES 🔒 - Se desbloquean en Nivel 10. Llevas '+nivelesCompletados+'/10 niveles. Misiones: '+hechas+'/'+total;}else if(nivelesCompletados<15){mb.innerHTML='🎯 MISIONES - RECLUTA DESBLOQUEADO ✅ (5/5) - GREMIO en Nivel 15 - Misiones: '+hechas+'/'+total;}else if(nivelesCompletados<18){mb.innerHTML='🎯 MISIONES - RECLUTA + GREMIO DESBLOQUEADOS ✅ - JEFE FINAL en Nivel 18 - Misiones: '+hechas+'/'+total;}else{mb.innerHTML='🎯 MISIONES - TODO DESBLOQUEADO 🔥 - Misiones: '+hechas+'/'+total;}}
+
+// Abre lista de misiones
+function abrirMisiones(){if(examenActivo||misionActiva||diariaActiva) return alert('Termina lo que estas haciendo primero.');var html='<div style="text-align:left;line-height:1.8">';MISIONES.forEach(function(m,i){var desbloq=nivelesCompletados>=m.unlock;var hecha=misionesHechas.includes(m.id);html+='<div style="border:1px solid '+(hecha?'#00ff9d':desbloq?'#ffe600':'#333')+';padding:10px;margin:8px 0;background:#000"><b>'+(hecha?'✅ ':desbloq?'▶ ':'🔒 ')+m.titulo+' - 20 PASOS</b><br><span style="color:#ccc;font-size:12px">'+m.historia+'</span><br><button class="btnMision" '+(desbloq?'onclick="iniciarMision('+i+')"':'disabled')+'>'+(hecha?'REPETIR':'JUGAR')+' - '+(desbloq?'DESBLOQUEADO':'NIVEL '+m.unlock)+'</button></div>';});html+='<button class="btn" onclick="siguiente()">VOLVER A NIVELES</button></div>';el('tema').textContent='🎯 MISIONES - '+misionesHechas.length+'/'+MISIONES.length;el('pregunta').innerHTML='Elige tu mision. Son casos de vida real, tipo entrevista, pero con skin de juego. Cada una tiene 20 pasos.';el('opciones').innerHTML=html;el('msg').textContent='';}
+
+// Muestra paso actual misión
 function mostrarPasoMision(){
   var m=MISIONES[misionIdx];
   var paso=m.pasos[misionPaso];
   el('tema').textContent='🎯 MISION '+m.tier+' - '+m.titulo+' - PASO '+(misionPaso+1)+'/20 - Aciertos: '+misionScore;
   el('pregunta').innerHTML=m.historia+'<br><br><b>PASO '+(misionPaso+1)+'/20:</b><br>'+paso.q;
   el('esquemaBox').style.display='block';
+  // Limpia caja Python de HTML
+  if(el('pythonBox')) el('pythonBox').style.display='none';
   resp=paso.r; respReal=paso.r; modo='type';
   window._lastOpts=null; renderOpciones(false);
   el('msg').innerHTML='';
 }
+
+// Inicia misión seleccionada
 function iniciarMision(i){var m=MISIONES[i];if(nivelesCompletados<m.unlock) return alert('🔒 Necesitas Nivel '+m.unlock+'. Llevas '+nivelesCompletados+'.');misionActiva=true; misionIdx=i; misionActual=m;misionPaso=0; misionScore=0; respondido=false;mostrarPasoMision();}
+
+// Revisa respuesta de misión
 function checarMision(val){
   if(respondido) return;
   var ok = norm(val || '') === norm(respReal);
@@ -507,6 +519,8 @@ function checarMision(val){
     el('msg').innerHTML = '<span class="bad">❌ NO JALO en paso ' + (misionPaso+1) + ' - Correcta era:<br><code>' + respReal + '</code></span>';
     sonidoGamer('mal');
   }
+  // Muestra Python en caja HTML
+  actualizarPythonBox();
 }
 function siguientePasoMision(){
   if(!misionActiva) return;
@@ -626,11 +640,14 @@ function iniciarDiaria(esReRoll){
   alert('🎯 MISIÓN DIARIA' + (diariaEsReRoll ? ' - RE-ROLL ' + diariaReRolls + '/2' : ' - MINI PROYECTO') + '\n\n7 pasos con solo tus niveles guardados: ' + nivelesHechos.join(', ') + '\nNecesitas 5/7 para pasar +50 XP.\nEres el admin del torneo, arma la lista paso a paso.');
   siguienteDiaria();
 }
+// Avanza a siguiente diaria
 function siguienteDiaria(){
   if(diariaIdx >= diariaTotal){ terminarDiaria(); return; }
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
+  // Limpia caja Python de HTML
+  if(el('pythonBox')) el('pythonBox').style.display = 'none';
   var cur = diariaPreguntas[diariaIdx];
   el('tema').textContent = '🎯 MISIÓN DIARIA ' + (diariaIdx+1) + '/7 - Score: ' + diariaScore + (diariaEsReRoll ? ' - RE-ROLL' : '');
   el('contador').textContent = 'DIARIA - Paso ' + (diariaIdx+1) + ' / 7';
@@ -641,6 +658,7 @@ function siguienteDiaria(){
   el('ayuda').textContent = '';
   renderOpciones(false);
 }
+// Revisa respuesta de diaria
 function checarDiaria(val){
   if(respondido) return;
   const ok = norm(val || '') === norm(respReal);
@@ -649,9 +667,13 @@ function checarDiaria(val){
   el('msg').innerHTML = ok
     ? `<span class="good">✅ CORRECTA - Llevas ${diariaScore}/${diariaIdx+1}</span>`
     : `<span class="bad">❌ INCORRECTA - Correcta era:<br><code>${respReal}</code></span>`;
+  // Muestra Python en caja HTML
+  actualizarPythonBox();
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
   if(ok) setTimeout(function(){ if(respondido) intentarSiguiente(); }, 900);
 }
+
+// Termina y premia diaria
 function terminarDiaria(){
   diariaActiva = false;
   var paso = diariaScore >= diariaNecesario;
@@ -680,6 +702,7 @@ function terminarDiaria(){
   actualizarBurbujaRacha();
 }
 var PRESTIGIO_DINAMICO = [];
+// Inicia examen o prestigio
 function iniciarExamen(){
   if(examenActivo){ siguienteExamen(); return; }
   if(diariaActiva) return alert('Termina tu misión diaria primero.');
@@ -731,15 +754,20 @@ function siguienteExamen(){
   el('ayuda').textContent = '';
   renderOpciones(true);
 }
+// Revisa respuesta de examen
 function checarExamen(val){
   if(respondido) return;
   var ok = modo == 'type' ? norm(val || '') === norm(respReal) : val === respReal;
   respondido = true;
   if(ok){ examenScore++; el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + examenScore + '/' + (examenIdx + 1) + '</span>'; }
   else { el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>'; }
+  // Muestra Python en caja HTML
+  actualizarPythonBox();
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
   if(ok) setTimeout(function(){ if(respondido) intentarSiguiente(); }, 900);
 }
+
+// Termina y premia examen
 function terminarExamen(){
   examenActivo = false;
   var paso = examenScore >= examenNecesario;
@@ -1512,12 +1540,17 @@ function renderOpciones(esExamen){
   box.appendChild(btn);
   setTimeout(() => { try{ inp.focus(); }catch(e){} }, 100);
 }
+// Saca ID numérico limpio
 function sacarId(x){
   if(typeof x === 'number') return x;
   if(x && typeof x === 'object') return x.id ?? x.ID ?? 0;
   return parseInt(String(x || '').replace(/\D/g, ''), 10) || 0;
 }
-function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';renderOpciones(false);guardar();}
+
+// Avanza a siguiente ejercicio
+function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';renderOpciones(false);guardar();}
+
+// Revisa respuesta de nivel
 function checar(val){
   if(redencion.activa) return;
   if(examenActivo){ checarExamen(val); return; }
@@ -1549,6 +1582,8 @@ function checar(val){
     tiempoInicio = null;
     sonidoGamer(racha == 30 ? 'fanfarria30' : racha == 25 ? 'boss25' : racha == 20 ? 'power15' : racha == 15 ? 'ring20' : racha == 10 ? 'racha10' : racha == 5 ? 'racha5' : racha >= 2 ? 'racha' : 'bien');
     el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP - ' + wpmActual + ' WPM - Siguiente...</span>';
+    // Muestra Python en caja HTML
+    actualizarPythonBox();
     // SIN BOTON SIGUIENTE: avanza solo
     setTimeout(function(){
       if(respondido) intentarSiguiente();
@@ -1558,6 +1593,8 @@ function checar(val){
     tiempoInicio = null;
     sonidoGamer('mal');
     el('msg').innerHTML = '<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Respuesta:<br><code>' + respReal + '</code><br>LEELA y VUELVE A TIPEARLA</span>';
+    // Muestra Python en caja HTML
+    actualizarPythonBox();
     if(rachaPerdida >= 3 && !redencion.usada){mostrarRedencion(rachaPerdida);} else {racha = 0;redencion.usada = false;}
     if(modo == 'type'){var inp = el('inpResp');if(inp){ inp.value = ''; setTimeout(() => { try{ inp.focus(); }catch(e){} }, 50); }}
   }
@@ -1689,7 +1726,7 @@ MISIONES.push(
 );
 }
 
-// 4. Fix select de niveles + fix misiones /13 -> /16 sin tocar HTML viejo
+// Arreglo select y contador misiones
 try{
   var sel=el('nivel'); if(sel){
     ORDEN_NIVELES.forEach(function(k){
@@ -1699,20 +1736,14 @@ try{
     for(var i=0;i<sel.options.length;i++){ var o=sel.options[i]; o.text=(nivelesHechos.includes(o.value)?'✅ ':'')+(NOMBRES[o.value]||o.text); }
   }
   var _mostrarMisionBoxOrig = mostrarMisionBox;
+  // Muestra contador real de misiones
   mostrarMisionBox = function(){
     _mostrarMisionBoxOrig();
     try{ var mb=el('misionBox'); if(mb) mb.innerHTML = mb.innerHTML.replace(/\/13/g, '/'+MISIONES.length); }catch(e){}
   };
-  // Boton Modo Libre - se crea solo una vez
-  if(!el('btnModoLibre')){
-    var b=document.createElement('button'); b.id='btnModoLibre'; b.className='btn'; b.textContent='🧪 MODO LIBRE - Practica sin calificacion';
-    b.style.cssText='margin-top:8px;width:100%';
-    b.onclick=function(){ abrirModoLibre(); };
-    var msg=el('msg'); if(msg && msg.parentNode) msg.parentNode.insertBefore(b, msg.nextSibling);
-  }
 }catch(e){}
 
-// 5. PYTHON - cajita abajo de la respuesta
+// 5. Convierte SQL a Python
 function pythonDe(sql){
   if(!sql) return '';
   var s=String(sql).trim();
@@ -1722,14 +1753,17 @@ function pythonDe(sql){
   if(/^WITH/i.test(s)) return "Python: df = pd.read_sql(\""+s.replace(/"/g,"'")+"\", conn) # CTE en Python igual";
   return "Python: df = pd.read_sql(\""+s.replace(/"/g,"'")+"\", conn)  # luego df.head()";
 }
-if(!window.__pythonBoxInterval){
-window.__pythonBoxInterval=true;
-setInterval(function(){
-  try{
-    var box=el('pythonBox'); if(!box){ box=document.createElement('div'); box.id='pythonBox'; box.style.cssText='margin-top:8px;padding:8px;background:#0a0a0a;border:1px solid #00ff9d;color:#00ff9d;font-size:12px;text-align:left;word-break:break-word;display:none'; var msg=el('msg'); if(msg && msg.parentNode) msg.parentNode.insertBefore(box, msg.nextSibling); }
-    if(typeof respReal!=='undefined' && respReal && el('msg') && el('msg').innerHTML!==''){ box.style.display='block'; box.textContent='🐍 '+pythonDe(respReal); }
-  }catch(e){}
-}, 800);
+
+// Muestra Python en caja HTML
+function actualizarPythonBox(){
+  var box = el('pythonBox');
+  if(!box) return;
+  if(typeof respReal !== 'undefined' && respReal && el('msg') && el('msg').innerHTML !== ''){
+    box.style.display = 'block';
+    box.textContent = '🐍 ' + pythonDe(respReal);
+  } else {
+    box.style.display = 'none';
+  }
 }
 
 // 6. SQL.JS - motor real, carga solo si hace falta, NO rompe si no hay internet
