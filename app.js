@@ -1042,7 +1042,7 @@ fechas: [
   {q:'TEORÍA 6/10 - ¿Cuál línea está CORRECTA para año 2024?', r:'SELECT * FROM matches WHERE YEAR(fecha) = 2024;', h:'YEAR() + ='},
   {q:'TEORÍA 7/10 - ¿Cuál línea está INCORRECTA?', r:"SELECT * FROM players WHERE created_at > 2024-01-01;", h:'A la fecha le faltan comillas'},
   {q:'TEORÍA 8/10 - ¿Cuál línea está CORRECTA con BETWEEN y fechas?', r:"SELECT * FROM matches WHERE fecha BETWEEN '2024-01-01' AND '2024-12-31';", h:'BETWEEN fechas con comillas'},
-  {q:'TEORÍA 9/10 - ¿Cuál línea está CORRECTA para ordenar por fecha?', r:'SELECT * FROM players ORDER BY created_at DESC;', h:'ORDER BY fecha'},
+  {q:'TEORÍA 9/10 - ¿Qué hace CURDATE()?', r:'Da solo la fecha de hoy, sin hora', h:'CURDATE = solo fecha'},
   {q:'TEORÍA 10/10 - ¿Cuál línea está INCORRECTA?', r:'SELECT YEAR FROM players;', h:'A YEAR le faltan paréntesis y la fecha'},
   {q:'Muestra matches donde <b>YEAR(fecha) = 2024</b>. Tipea:', r:'SELECT * FROM matches WHERE YEAR(fecha) = 2024', h:'Usa YEAR()'},
   {q:"Muestra players donde <b>created_at > 2024-01-01</b>. Tipea:", r:"SELECT * FROM players WHERE created_at > '2024-01-01'", h:'Fecha con comillas'},
@@ -1052,7 +1052,6 @@ fechas: [
   {q:'Muestra la fecha y hora actual con <b>NOW()</b>. Tipea:', r:'SELECT NOW()', h:'NOW() = fecha + hora actual'},
   {q:'Muestra solo la fecha de hoy con <b>CURDATE()</b>. Tipea:', r:'SELECT CURDATE()', h:'CURDATE() = solo fecha, sin hora'},
   {q:"Muestra matches donde <b>fecha BETWEEN 2024-01-01 AND 2024-12-31</b>. Tipea:", r:"SELECT * FROM matches WHERE fecha BETWEEN '2024-01-01' AND '2024-12-31'", h:'BETWEEN con fechas'},
-  {q:'Muestra players <b>ORDER BY created_at DESC</b>. Tipea:', r:'SELECT * FROM players ORDER BY created_at DESC', h:'ORDER BY fecha'},
   {q:"Muestra solo el año de created_at con <b>DATE_FORMAT(created_at, '%Y')</b> de players. Tipea:", r:"SELECT DATE_FORMAT(created_at, '%Y') FROM players", h:'DATE_FORMAT con %Y = año'},
 ],
 joins: [
