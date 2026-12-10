@@ -1541,60 +1541,31 @@ function cerrarQueEsSQL(){
   if(m) m.style.display = 'none';
 }
 
-// --- BOTONES ? + TUTORIAL + MODAL - se crean solos, no toques index.html ---
-(function(){
-  // Boton ? - si ya existe, no lo duplica, pero SI sigue creando lo demás
-  if(!document.getElementById('btnQueEsSQL')){
-    var btn = document.createElement('button');
-    btn.id = 'btnQueEsSQL';
-    btn.textContent = '?';
-    btn.style.cssText = 'position:fixed;top:12px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#00e5ff;color:#000;font-weight:900;font-size:20px;border:3px solid #ff00ff;box-shadow:4px 4px 0 #ff00ff;cursor:pointer';
-    btn.onclick = abrirQueEsSQL;
-    document.body.appendChild(btn);
-  }
+// ===== TUTORIAL + ? - SOLO FUNCIONES, NO CREA NADA =====
+// Los botones ? y 📖 y el modal ya van en el index.html, por eso aquí NO los creamos.
+// Así no se duplican.
 
-  // Boton TUTORIAL 📖 - justo abajo del ?, para verlo cuando quieras aunque ya estés logueado
-  if(!document.getElementById('btnTutorial')){
-    var btnTut = document.createElement('button');
-    btnTut.id = 'btnTutorial';
-    btnTut.textContent = '📖';
-    btnTut.title = 'Ver tutorial';
-    btnTut.style.cssText = 'position:fixed;top:64px;right:12px;z-index:9999;width:44px;height:44px;border-radius:50%;background:#ffcc00;color:#000;font-weight:900;font-size:20px;border:3px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer';
-    btnTut.onclick = function(){
-      mostrarTutorial(true);
-    };
-    document.body.appendChild(btnTut);
-  }
+function abrirQueEsSQL(){
+  var m = document.getElementById('modalQueEsSQL');
+  if(m) m.style.display = 'flex';
+}
+function cerrarQueEsSQL(){
+  var m = document.getElementById('modalQueEsSQL');
+  if(m) m.style.display = 'none';
+}
 
-  // Modal ? - si ya existe, no lo duplica
-  if(!document.getElementById('modalQueEsSQL')){
-    var modal = document.createElement('div');
-    modal.id = 'modalQueEsSQL';
-    modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px';
-    modal.onclick = function(e){ if(e.target === modal) cerrarQueEsSQL(); };
-    modal.innerHTML = '<div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;max-width:650px;width:100%;padding:16px;color:#fff;font-family:monospace;font-size:13px;line-height:1.6">'
-      + '<b>> ¿QUÉ ES SQL EN LA VIDA REAL?_</b><br><br>'
-      + 'SQL no es solo filtrar como en Excel. Excel es tu cuaderno, solo tú lo usas y se traba. SQL es el idioma para hablarle a la base de datos de toda una empresa. Te deja preguntar en segundos aunque sean millones de registros.<br><br>'
-      + '<b>🌍 COMERCIO:</b><br><code style="color:#00e5ff">SELECT pais, COUNT(*) FROM embarques WHERE estatus=\'Tarde\' GROUP BY pais;</code><br><br>'
-      + '<b>🐛 ENTOMOLOGÍA:</b><br><code style="color:#00e5ff">SELECT estado, COUNT(*) FROM colectas WHERE genero=\'Drosophila\' GROUP BY estado;</code><br><br>'
-      + '<b>🗳️ POLÍTICAS / INE PREP:</b><br>Los de casilla usan papel y pluma. El capturista teclea en un formulario. Ese formulario hace INSERT en SQL y la página hace SELECT SUM(votos) GROUP BY partido. Tú ves plantilla bonita, por abajo todo es SQL.<br><br>'
-      + 'Al final es lo mismo: <b>tú capturas en una plantilla, la plantilla se conecta a una base, y la base te da los resultados.</b><br><br>'
-      + '<button onclick="cerrarQueEsSQL()" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">ENTENDIDO, A JUGAR 🎮</button>'
-      + '</div>';
-    document.body.appendChild(modal);
-  }
-})();
-
-// --- MINI TUTORIAL 3 PANTALLAS ---
+// --- TUTORIAL 5 PASOS ---
 // Si lo llamas sin nada, solo sale 1ra vez. Si lo llamas con (true), sale aunque ya lo hayas visto.
 function mostrarTutorial(forzado){
   if(!forzado && localStorage.getItem('tutorial_sqljourney_visto')) return;
   var viejo = document.getElementById('tutorialBox');
   if(viejo) viejo.remove();
   var pasos = [
-    '👋 PASO 1/3 - AQUÍ NO SE COPIA, SE TIPEA.<br><br>Tipea el SQL con tu teclado. Así lo aprendes de verdad.',
-    '⌨️ PASO 2/3 - CONTROLES<br><br>1er ENTER = EJECUTAR<br>2do ENTER = SIGUIENTE<br>En cel: TAP en EJECUTAR y luego SIGUIENTE.',
-    '🔥 PASO 3/3 - RACHA Y REDENCIÓN<br><br>Si fallas, pierdes tu racha.<br>Pero si tienes racha 3+, te sale REDENCIÓN: 1 pregunta para quedarte con la mitad.'
+    '👋 PASO 1/5 - ¿CÓMO SE JUEGA?<br><br>Las primeras 10 preguntas de CADA nivel son TEORÍA, en orden.<br>Del 11 en adelante ya es PRÁCTICA para que tipees.',
+    '⌨️ PASO 2/5 - AQUÍ NO SE COPIA, SE TIPEA.<br><br>Tipea el SQL con tu teclado. Así lo aprendes de verdad.<br>Si lo copias, no lo aprendes.',
+    '🎮 PASO 3/5 - CONTROLES<br><br>1er ENTER = EJECUTAR<br>2do ENTER = SIGUIENTE<br>En cel: TAP en EJECUTAR y luego SIGUIENTE.<br>💡 Si te atoras, dale a VER PISTA.',
+    '🔥 PASO 4/5 - RACHA Y REDENCIÓN<br><br>Si aciertas varias seguidas, sube tu racha.<br>Si fallas, pierdes tu racha.<br>Pero si tienes racha 3+, te sale REDENCIÓN: 1 pregunta de tu progreso para quedarte con la mitad.',
+    '🏆 PASO 5/5 - EXÁMENES Y PRESTIGIO<br><br>Cada 3 niveles = EXAMEN.<br>Cada 5 niveles = PRESTIGIO.<br>Completa niveles, junta XP, compra temas y conviértete en DIOS DEL SQL.'
   ];
   var i = 0;
   var box = document.createElement('div');
@@ -1603,10 +1574,10 @@ function mostrarTutorial(forzado){
   function pintar(){
     box.innerHTML = '<div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;padding:18px;max-width:420px;width:100%;color:#fff;font-family:monospace;font-size:14px;line-height:1.6;text-align:center">'
     + pasos[i]
-    + '<br><br><button id="btnTutSig" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">' + (i===2 ? 'YA ENTENDÍ, A JUGAR 🎮' : 'SIGUIENTE ➡️') + '</button>'
+    + '<br><br><button id="btnTutSig" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">' + (i===4 ? 'YA ENTENDÍ, A JUGAR 🎮' : 'SIGUIENTE ➡️') + '</button>'
     + '<br><br><span style="font-size:11px;color:#aaa;cursor:pointer;text-decoration:underline" id="btnTutSaltar">Saltar tutorial</span></div>';
     document.getElementById('btnTutSig').onclick = function(){
-      if(i === 2){ localStorage.setItem('tutorial_sqljourney_visto','1'); box.remove(); }
+      if(i === 4){ localStorage.setItem('tutorial_sqljourney_visto','1'); box.remove(); }
       else { i++; pintar(); }
     };
     document.getElementById('btnTutSaltar').onclick = function(){ localStorage.setItem('tutorial_sqljourney_visto','1'); box.remove(); };
