@@ -1425,6 +1425,8 @@ var PASOS_POR_NIVEL = {
 ['limit','agregados','texto','case','nulos','cast','subquery','exists','cte','window','crud','proyecto'].forEach(function(k){ if(ORDEN_NIVELES.indexOf(k)===-1) ORDEN_NIVELES.push(k); });
 NOMBRES.limit='Nivel 19: LIMIT (50)'; NOMBRES.agregados='Nivel 20: COUNT SUM AVG (50)'; NOMBRES.texto='Nivel 21: Texto UPPER LOWER (50)'; NOMBRES.case='Nivel 22: CASE WHEN (50)'; NOMBRES.nulos='Nivel 23: NULL COALESCE (50)'; NOMBRES.cast='Nivel 24: CAST (50)'; NOMBRES.subquery='Nivel 25: Subqueries (50)'; NOMBRES.exists='Nivel 26: EXISTS (50)'; NOMBRES.cte='Nivel 27: WITH CTE (50)'; NOMBRES.window='Nivel 28: Window ROW_NUMBER (50)'; NOMBRES.crud='Nivel 29: INSERT UPDATE DELETE + Sucio (50)'; NOMBRES.proyecto='Nivel 30: PROYECTO FINAL (50)';
 NIV_TIT.limit='NIVEL 19 - LIMIT'; NIV_TIT.agregados='NIVEL 20 - AGREGADOS'; NIV_TIT.texto='NIVEL 21 - TEXTO'; NIV_TIT.case='NIVEL 22 - CASE WHEN'; NIV_TIT.nulos='NIVEL 23 - NULOS'; NIV_TIT.cast='NIVEL 24 - CAST'; NIV_TIT.subquery='NIVEL 25 - SUBQUERIES'; NIV_TIT.exists='NIVEL 26 - EXISTS'; NIV_TIT.cte='NIVEL 27 - CTE'; NIV_TIT.window='NIVEL 28 - WINDOW'; NIV_TIT.crud='NIVEL 29 - CRUD + SUCIO'; NIV_TIT.proyecto='NIVEL 30 - PROYECTO FINAL';
+
+// ===== GEN - Elige que pregunta sale =====
 function gen(nn, id){
   var arr = PASOS_POR_NIVEL[nn] || PASOS_POR_NIVEL['intro'];
   var idx = 0;
@@ -1434,9 +1436,28 @@ function gen(nn, id){
     idx = Math.floor(Math.random() * arr.length);
   }
   var p = arr[idx];
+  // TEORÍA = idx 0 al 9 = OPCIÓN MÚLTIPLE
+  if(idx < 10){
+    // Arma 4 opciones: la correcta + 3 de otros ejercicios del mismo nivel
+    var opts = [p.r];
+    var usados = [idx];
+    while(opts.length < 4 && usados.length < arr.length){
+      var j = Math.floor(Math.random() * arr.length);
+      if(usados.indexOf(j) === -1 && opts.indexOf(arr[j].r) === -1){
+        opts.push(arr[j].r);
+        usados.push(j);
+      }
+      if(usados.length > 20) break;
+    }
+    // Revuelve para que la correcta no siempre sea la A
+    opts.sort(function(){ return Math.random() - 0.5; });
+    return { q: p.q, h: p.h || '', resp: p.r, modo: 'mc', opts: opts };
+  }
+  // PRÁCTICA = del 11 en adelante = TIPEAR
   return { q: p.q, h: p.h || '', resp: p.r, modo: 'type', opts: null };
 }
 
+// ===== Opciones de Respuesta ====
 function renderOpciones(esExamen){
   const box = el('opciones');
   box.innerHTML = '';
@@ -1446,10 +1467,11 @@ function renderOpciones(esExamen){
     : checar(v);
   if(modo === 'mc'){
     const opcionesMostrar = window._lastOpts || [respReal];
-    opcionesMostrar.forEach(o => {
+    var letras = ['A','B','C','D'];
+    opcionesMostrar.forEach((o, i) => {
       const b = document.createElement('button');
       b.className = 'opt';
-      b.textContent = o;
+      b.textContent = (letras[i] || '') + ') ' + o;
       b.disabled = respondido;
       b.onclick = () => {
         if(respondido) return;
