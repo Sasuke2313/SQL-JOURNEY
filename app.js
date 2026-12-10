@@ -1554,7 +1554,6 @@ function gen(nn, id){
   };
   box.appendChild(btn);
 setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
-}
 // Saca ID numérico limpio
 function sacarId(x){
   if(typeof x === 'number') return x;
