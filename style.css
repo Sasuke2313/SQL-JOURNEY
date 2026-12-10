@@ -113,7 +113,7 @@ body[data-tema="cazador"] select{border-color:#ff1a1a;color:#ff6a00}
 .modalHr{border:1px dashed #555}
 .modalStats{overflow-y:auto}
 .modalBox{margin:auto;max-height:90vh;overflow-y:auto}
-.btn,.btnExamen,.btnMision,.btnDiaria,.btnRep,.btnReset,.statsBtn,.opt,.btnPista{touch-action:manipulation}
+.btn,.btnExamen,.btnMision,.btnDiaria,.btnRep,.btnReset,.statsBtn,.btnLibre,.opt,.btnPista{touch-action:manipulation}
 .opt:active{transform:scale(.98)}
 .redencion-box{display:none;text-align:center;background:#1a0000;border:2px solid #ff2e88;padding:15px;margin-top:10px;border-radius:12px}
 .redencion-box b{color:#ff2e88}
@@ -146,3 +146,6 @@ body[data-tema="cazador"] select{border-color:#ff1a1a;color:#ff6a00}
 .prestigioRow{display:flex !important;gap:8px !important;align-items:stretch !important;margin:8px 0 !important}
 .prestigioRow .prestigio{flex:1 !important;margin:0 !important;display:flex !important;align-items:center !important;justify-content:center !important}
 #btnLogin.btnRep{width:auto !important;align-self:stretch !important;display:flex !important;align-items:center !important;justify-content:center !important;margin:0 !important;padding:0 10px !important;font-size:10px !important}
+/* ===== MODO LIBRE + PYTHON - ACORDE A DEMAS BOTONES ===== */
+.btnLibre{width:100%;padding:14px;background:#00ff9d;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:11px;cursor:pointer;margin-top:10px}
+#pythonBox{display:none;margin-top:8px;padding:8px;background:#0a0a0a;border:1px solid #00ff9d;color:#00ff9d;font-size:12px;line-height:1.6;text-align:left;word-break:break-word}
