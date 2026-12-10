@@ -1553,7 +1553,7 @@ function gen(nn, id){
     checarActual(inp.value);
   };
   box.appendChild(btn);
-  setTimeout(() => { try{ inp.focus(); }catch(e){} }, 100);
+setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
 }
 // Saca ID numérico limpio
 function sacarId(x){
