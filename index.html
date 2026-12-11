@@ -52,6 +52,8 @@
     <div class="examenBox" id="examenBox" style="font-size:11px;padding:6px"></div>
     <div class="misionBox" id="misionBox" style="font-size:11px;padding:6px"></div>
     <div class="diariaBox" id="diariaBox" style="font-size:11px;padding:6px"></div>
+    <!-- CALENDARIO DE LA DIARIA: separado del diariaBox para que mostrarDiariaBox no lo borre -->
+    <div id="calendarioBox" style="font-size:11px;padding:6px;color:#fff"></div>
   </div>
 </details>
 
@@ -81,6 +83,8 @@
 <div id="ayudaBox" class="ayudaBox"><div class="formula nocopy" id="ayuda"></div></div>
 <div id="pythonBox" style="display:none"></div>
 <div id="opciones"></div><div id="msg"></div>
+<!-- TABLA DE RESULTADOS: aqui pinta mostrarResultado, faltaba en el HTML -->
+<div id="resultadoBox" style="display:none"></div>
 <div class="banco" id="contador">Ejercicio 1 / 50</div>
 <div class="bar"><div id="barra"></div></div>
 <button class="btnLibre" id="btnModoLibre" onclick="abrirModoLibre()">🧪 MODO LIBRE - Practica sin calificacion</button>
@@ -230,6 +234,54 @@ setTimeout(function(){
   }
 }, 5000);
 </script>
-<script defer src="app.js?v=7" onerror="document.getElementById('pregunta').textContent='⚠️ ERROR: No se encontró app.js - Revisa que el archivo exista y se llame app.js'"></script>
+<script defer src="app.js?v=8" onerror="document.getElementById('pregunta').textContent='⚠️ ERROR: No se encontró app.js - Revisa que el archivo exista y se llame app.js'"></script>
+<script>
+// ===== CALENDARIO DE LA MISIÓN DIARIA =====
+// Va DESPUES de app.js y espera a que cargue, porque app.js es defer
+window.addEventListener('load', function(){
+  // Historial de diarias por fecha
+  window.registrarDiariaHoy = function(score){
+    var h = {};
+    try{ h = JSON.parse(localStorage.getItem('diariaHistorial_sqljourney') || '{}'); }catch(e){}
+    var d = new Date();
+    var clave = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+    if(h[clave] === undefined || score > h[clave]) h[clave] = score;
+    try{ localStorage.setItem('diariaHistorial_sqljourney', JSON.stringify(h)); }catch(e){}
+  };
+  // Pinta el calendario del mes: palomita, tachita o dia sin jugar
+  window.pintarCalendario = function(){
+    var box = document.getElementById('calendarioBox');
+    if(!box) return;
+    var h = {};
+    try{ h = JSON.parse(localStorage.getItem('diariaHistorial_sqljourney') || '{}'); }catch(e){}
+    var hoy = new Date(), anio = hoy.getFullYear(), mes = hoy.getMonth();
+    var dias = new Date(anio, mes+1, 0).getDate();
+    var nombres = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+    var html = '📅 CALENDARIO DIARIA - ' + nombres[mes] + ' ' + anio
+      + '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px">';
+    for(var dia = 1; dia <= dias; dia++){
+      var clave = anio + '-' + (mes+1) + '-' + dia;
+      var marca = '·', color = '#333';
+      if(h[clave] !== undefined){ marca = h[clave] >= 5 ? '✅' : '❌'; color = h[clave] >= 5 ? '#00ff9d' : '#ff3860'; }
+      else if(dia < hoy.getDate()){ marca = '✖'; color = '#555'; }
+      if(dia === hoy.getDate()) color = '#ffe600';
+      html += '<div style="border:1px solid ' + color + ';padding:4px;text-align:center;font-size:12px">' + dia + '<br>' + marca + '</div>';
+    }
+    box.innerHTML = html + '</div>';
+  };
+  // Enganches: al terminar la diaria se registra y se repinta
+  if(typeof terminarDiaria === 'function' && !terminarDiaria._cal){
+    var _terminarDiariaOrig = terminarDiaria;
+    terminarDiaria = function(){ registrarDiariaHoy(diariaScore); _terminarDiariaOrig(); pintarCalendario(); };
+    terminarDiaria._cal = true;
+  }
+  if(typeof mostrarDiariaBox === 'function' && !mostrarDiariaBox._cal){
+    var _mostrarDiariaBoxOrig = mostrarDiariaBox;
+    mostrarDiariaBox = function(){ _mostrarDiariaBoxOrig(); pintarCalendario(); };
+    mostrarDiariaBox._cal = true;
+  }
+  pintarCalendario();
+});
+</script>
 </body>
 </html>
