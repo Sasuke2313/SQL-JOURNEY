@@ -610,6 +610,7 @@ function construirPrestigioDinamico(){
     p.q = 'PASO ' + (idx+1) + '/15 - ' + p.q; return p;
   });
   return PRESTIGIO_DINAMICO;
+}
 // Arma diaria como mini proyecto
 function construirDiaria(){
   var hechos = getHechos(), d = new Date();
