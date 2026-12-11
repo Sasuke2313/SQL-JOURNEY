@@ -1107,7 +1107,7 @@ joins: [
   {q:'Junta players con matches <b>LEFT JOIN</b> y muestra nickname, score y level. Tipea:', r:'SELECT players.nickname, matches.score, players.level FROM players LEFT JOIN matches ON players.id = matches.player_id', h:'LEFT JOIN + 3 columnas'},
   {q:'Junta players con matches <b>RIGHT JOIN</b> y muestra nickname, score y level. Tipea:', r:'SELECT players.nickname, matches.score, players.level FROM players RIGHT JOIN matches ON players.id = matches.player_id', h:'RIGHT JOIN + 3 columnas'},
   {q:'Junta players con matches <b>JOIN corto</b> donde score > 200. Tipea:', r:'SELECT players.nickname, matches.score FROM players JOIN matches ON players.id = matches.player_id WHERE matches.score > 200', h:'JOIN + WHERE'},
-]
+],
 union: [
   {q:'TEORÍA 1/10 - ¿Qué hace UNION?', r:'Pega 2 resultados y quita duplicados', h:'UNION = pega sin duplicados'},
   {q:'TEORÍA 2/10 - ¿Qué hace UNION ALL?', r:'Pega y SÍ deja duplicados', h:'UNION ALL = con duplicados'},
