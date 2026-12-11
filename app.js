@@ -2695,45 +2695,28 @@ function abrirModoLibre(){
   +'<div id="mlPy" style="font-size:12px;color:#00ff9d;word-break:break-word"></div></div>';
   document.body.appendChild(box);
 }
+// Ejecuta SQL real y devuelve texto
+function ejecutarReal(sql){
+  if(!dbReal) return 'ERROR: motor cargando, espera';
+  try{
+    var res = dbReal.exec(sql);
+    if(!res.length) return 'OK, sin filas. (INSERT/UPDATE/DELETE aplicado)';
+    var cols = res[0].columns;
+    var txt = cols.join(' | ') + '\n' + cols.map(function(){ return '---'; }).join(' | ');
+    res[0].values.forEach(function(f){
+      txt += '\n' + f.map(function(v){ return v === null ? 'NULL' : v; }).join(' | ');
+    });
+    return txt;
+  }catch(e){
+    return 'ERROR: ' + e.message;
+  }
+}
 function correrModoLibre(){
   var sql=el('mlInput').value||''; if(!sql.trim()) return;
   var out=ejecutarReal(sql);
   el('mlOut').textContent=out||'Sin resultado';
   el('mlPy').textContent='🐍 '+pythonDe(sql);
 }
-
-// ===== TODOS es 1500 - 30 niveles x 50 =====
-try{
-  var todosNiveles = ORDEN_NIVELES.slice();
-
-  // Normaliza el (50) en nombres
-  todosNiveles.forEach(function(k){
-    if(NOMBRES[k]){
-      NOMBRES[k] = NOMBRES[k].replace(/\(\d+\)/,' (50)').replace(' (50) (50)',' (50)');
-    }
-  });
-  NOMBRES.maestro = '👑 Maestro: 1500 - TODOS';
-
-  var sel = el('nivel');
-  if(sel){
-    // Quita opciones que ya no existen
-    for(var i=sel.options.length-1;i>=0;i--){
-      var v = sel.options[i].value;
-      if(v !== 'maestro' && todosNiveles.indexOf(v) === -1) sel.remove(i);
-    }
-
-    // Agrega niveles que falten en selector
-    todosNiveles.forEach(function(k){
-      var existe = false;
-      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value === k) existe = true; }
-      if(!existe){
-        var o = document.createElement('option');
-        o.value = k;
-        o.text = NOMBRES[k] || k;
-        sel.appendChild(o);
-      }
-    });
-
     // Ordena selector según ORDEN_NIVELES
     todosNiveles.forEach(function(k){
       for(var i=0;i<sel.options.length;i++){
