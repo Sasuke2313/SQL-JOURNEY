@@ -616,7 +616,6 @@ var PRESTIGIO_DINAMICO = [];
 function construirDiaria(){
   var hechos = getHechos(), d = new Date();
   var seedDia = d.getDate() + d.getMonth()*31 + d.getFullYear()*372;
-  // Mezcla sembrada por el dia: hoy A,B,C - manana D,E,F - otro dia A,F,E
   function randSemilla(s){ return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
   var rand = randSemilla(seedDia);
   var pool = [0,1,2,3,4,5];
@@ -626,11 +625,14 @@ function construirDiaria(){
   }
   var escenariosHoy = pool.slice(0,3);
   var escenario = escenariosHoy[diariaEsReRoll ? diariaReRolls : 0];
-  // Numeros segun dia + escenario: el mismo escenario otro dia trae otros numeros
   var seed = seedDia + escenario * 17;
-  var guild = 1 + (seed % 3);
-  var minNivel = [10,15,20][seed % 3];
-  var letra = ['A','K','R','S'][seed % 4];
+  // Pares seguros segun tu tabla real: [guild, nivelMinimo, letra]
+  // guild1: Nuevo 20, Luna 22, NULL 5, Ana 18 - guild2: Zoe 12 - guild3: Kai 8
+  var paresSeguros = [[1,10,'A'],[1,15,'L'],[1,20,'N'],[2,10,'Z'],[2,12,'Z'],[3,5,'K'],[3,8,'K']];
+  var par = paresSeguros[seed % paresSeguros.length];
+  var guild = par[0];
+  var minNivel = par[1];
+  var letra = par[2];
   function tiene(n){ return hechos.includes(n); }
   var historias = [
     {nombre:'TORNEO', ver:'Eres el admin del torneo. Primero ve todos los jugadores.', filtro:'Ahora filtra los que pueden entrar: nivel mayor o igual a ' + minNivel + '.', grupo:'El torneo es del guild ' + guild + '. Filtra solo ese guild.', cartel:'Muestra nickname como jugador y level como nivel, para el cartel.', conteo:'¿Cuántos jugadores tiene el guild ' + guild + '?'},
@@ -683,13 +685,13 @@ function hacerReRollDiaria(){
   resetReRollsSiEsNuevoDia();
   if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
   if(diariaReRolls >= 2) return alert('❌ Ya usaste tus 2 re-rolls de hoy. Vuelve mañana.');
-  if(xp < 50) return alert('😢 Te faltan XP. Tienes ' + xp + ' y el re-roll cuesta 50 XP.');
-  xp -= 50;
+  if(xp < 100) return alert('😢 Te faltan XP. Tienes ' + xp + ' y el re-roll cuesta 100 XP.');
+  xp -= 100;
   diariaReRolls++;
   localStorage.setItem('diaria_rerolls', String(diariaReRolls));
   localStorage.setItem('diaria_rerolls_fecha', hoyStr());
   guardar();
-  alert('🔄 Re-roll ' + diariaReRolls + '/2 usado. -50 XP. ¡Nuevo mini proyecto!');
+  alert('🔄 Re-roll ' + diariaReRolls + '/2 usado. -100 XP. ¡Nuevo mini proyecto!');
   iniciarDiaria(true);
 }
 // Inicia diaria o vuelve a niveles
@@ -705,7 +707,7 @@ function iniciarDiaria(esReRoll){
   if(!esReRoll && diariaHechaHoy()){
     el('diariaBox').style.display = 'block';
     el('diariaBox').innerHTML = '📅 DIARIA COMPLETADA HOY<br>Re-rolls usados: ' + diariaReRolls + '/2<br><br>' +
-      (diariaReRolls < 2 ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 50 XP (' + (2 - diariaReRolls) + ' restantes)</button>' : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');
+      (diariaReRolls < 2 ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 100 XP (' + (2 - diariaReRolls) + ' restantes)</button>' : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');
     return;
   }
   diariaEsReRoll = !!esReRoll;
@@ -735,12 +737,16 @@ function siguienteDiaria(){
   el('pregunta').innerHTML = cur.q;
   el('ayuda').textContent = '';
   renderOpciones(false);
+  var inpD = el('inpResp');
+  if(inpD) inpD.disabled = false;
 }
 // Revisa respuesta de diaria
 function checarDiaria(val){
   if(respondido) return;
   const ok = normJoin(val || '') === normJoin(respReal);
   respondido = true;
+  var inpD = el('inpResp');
+  if(inpD) inpD.disabled = true;
   if(ok) diariaScore++;
   el('msg').innerHTML = ok
     ? `<span class="good">✅ CORRECTA - Llevas ${diariaScore}/${diariaIdx+1}</span>`
@@ -806,7 +812,7 @@ function terminarDiaria(){
   if(!diariaEsReRoll){
     el('diariaBox').style.display = 'block';
     el('diariaBox').innerHTML = '📅 DIARIA COMPLETADA HOY<br>Re-rolls usados: ' + diariaReRolls + '/2<br><br>' +
-      (diariaReRolls < 2 ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 50 XP (' + (2 - diariaReRolls) + ' restantes)</button>' : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');
+      (diariaReRolls < 2 ? '<button onclick="hacerReRollDiaria()">🔄 OTRA DIARIA POR 100 XP (' + (2 - diariaReRolls) + ' restantes)</button>' : '❌ Ya usaste tus 2 re-rolls. Vuelve mañana.');
   }
   diariaEsReRoll = false;
   guardar();
