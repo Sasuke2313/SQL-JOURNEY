@@ -732,7 +732,8 @@ function siguienteDiaria(){
   el('tema').textContent = '🎯 MISIÓN DIARIA ' + (diariaIdx+1) + '/7 - Score: ' + diariaScore + (diariaEsReRoll ? ' - RE-ROLL' : '');
   el('contador').textContent = 'DIARIA - Paso ' + (diariaIdx+1) + ' / 7';
   el('barra').style.width = (diariaIdx / diariaTotal * 100) + '%';
-  el('esquemaBox').style.display = 'block';
+  el('esquemaBox').style.display = 'none';
+  mostrarTablasNivel('groupby');
   resp = cur.r; respReal = cur.r; modo = 'type'; window._lastOpts = null;
   el('pregunta').innerHTML = cur.q;
   el('ayuda').textContent = '';
@@ -788,6 +789,7 @@ function pintarCalendario(){
 // Termina y premia diaria
 function terminarDiaria(){
   diariaActiva = false;
+  if(el('tablasBox')) el('tablasBox').style.display = 'none';
   window._diariaTerminada = true;
   el('btnDiaria').textContent = '↩️ VOLVER A NIVELES';
   var paso = diariaScore >= diariaNecesario;
