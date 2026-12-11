@@ -2719,6 +2719,7 @@ function ejecutarReal(sql){
     return 'ERROR: ' + e.message;
   }
 }
+// Corre query del modo libre
 function correrModoLibre(){
   var sql=el('mlInput').value||''; if(!sql.trim()) return;
   var out=ejecutarReal(sql);
@@ -2746,6 +2747,9 @@ function correrModoLibre(){
       if(sel.options[j].value === 'maestro'){ sel.appendChild(sel.options[j]); break; }
     }
 
+    // Migra nivel viejo crud a insert
+    if(nivelActual === 'crud') nivelActual = 'insert';
+
     // Restaura nivel guardado si existe
     if(todosNiveles.indexOf(nivelActual) !== -1 || nivelActual === 'maestro') sel.value = nivelActual;
   }
@@ -2753,20 +2757,23 @@ function correrModoLibre(){
 
 // ===== TUTORIAL + ? =====
 
+// Abre modal qué es SQL
 function abrirQueEsSQL(){
   var m = document.getElementById('modalQueEsSQL');
   if(m) m.style.display = 'flex';
 }
+// Cierra modal qué es SQL
 function cerrarQueEsSQL(){
   var m = document.getElementById('modalQueEsSQL');
   if(m) m.style.display = 'none';
 }
 
 // --- TUTORIAL 5 PASOS ---
+// Muestra tutorial usando cascarón HTML
 function mostrarTutorial(forzado){
   if(!forzado && localStorage.getItem('tutorial_sqljourney_visto')) return;
-  var viejo = document.getElementById('tutorialBox');
-  if(viejo) viejo.remove();
+  var box = document.getElementById('tutorialBox');
+  if(!box) return;
   var pasos = [
     '👋 PASO 1/5 - ¿CÓMO SE JUEGA?<br><br>Las primeras 10 preguntas de CADA nivel son TEORÍA, en orden.<br>Del 11 en adelante ya es PRÁCTICA para que tipees.',
     '⌨️ PASO 2/5 - AQUÍ NO SE COPIA, SE TIPEA.<br><br>Tipea el SQL con tu teclado. Así lo aprendes de verdad.<br>Si lo copias, no lo aprendes.',
@@ -2775,21 +2782,22 @@ function mostrarTutorial(forzado){
     '🏆 PASO 5/5 - EXÁMENES Y PRESTIGIO<br><br>Cada 3 niveles = EXAMEN.<br>Cada 5 niveles = PRESTIGIO.<br>Completa niveles, junta XP, compra temas y conviértete en DIOS DEL SQL.'
   ];
   var i = 0;
-  var box = document.createElement('div');
-  box.id = 'tutorialBox';
-  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20000;display:flex;align-items:center;justify-content:center;padding:16px';
+  // Pinta paso actual del tutorial
   function pintar(){
-    box.innerHTML = '<div style="background:#000;border:3px solid #00e5ff;box-shadow:6px 6px 0 #ff00ff;padding:18px;max-width:420px;width:100%;color:#fff;font-family:monospace;font-size:14px;line-height:1.6;text-align:center">'
-    + pasos[i]
-    + '<br><br><button id="btnTutSig" style="width:100%;padding:12px;background:#00e5ff;font-weight:900;cursor:pointer">' + (i===4 ? 'YA ENTENDÍ, A JUGAR 🎮' : 'SIGUIENTE ➡️') + '</button>'
-    + '<br><br><span style="font-size:11px;color:#aaa;cursor:pointer;text-decoration:underline" id="btnTutSaltar">Saltar tutorial</span></div>';
-    document.getElementById('btnTutSig').onclick = function(){
-      if(i === 4){ localStorage.setItem('tutorial_sqljourney_visto','1'); box.remove(); }
-      else { i++; pintar(); }
-    };
-    document.getElementById('btnTutSaltar').onclick = function(){ localStorage.setItem('tutorial_sqljourney_visto','1'); box.remove(); };
+    document.getElementById('tutorialTexto').innerHTML = pasos[i];
+    document.getElementById('btnTutSig').textContent = (i === 4 ? 'YA ENTENDÍ, A JUGAR 🎮' : 'SIGUIENTE ➡️');
   }
-  document.body.appendChild(box);
+  // Cierra tutorial y marca visto
+  function cerrarTutorial(){
+    localStorage.setItem('tutorial_sqljourney_visto','1');
+    box.style.display = 'none';
+  }
+  document.getElementById('btnTutSig').onclick = function(){
+    if(i === 4) cerrarTutorial();
+    else { i++; pintar(); }
+  };
+  document.getElementById('btnTutSaltar').onclick = cerrarTutorial;
+  box.style.display = 'flex';
   pintar();
 }
 window.addEventListener('load', function(){ setTimeout(function(){ mostrarTutorial(false); }, 600); });
