@@ -612,12 +612,12 @@ function construirPrestigioDinamico(){
   return PRESTIGIO_DINAMICO;
 }
 var PRESTIGIO_DINAMICO = [];
-// Arma diaria como mini proyecto: pool de 6 escenarios, la fecha escoge 3
+// Arma diaria como mini proyecto: 7 pasos revueltos de TODOS tus niveles hechos
 function construirDiaria(){
   var hechos = getHechos(), d = new Date();
   var seedDia = d.getDate() + d.getMonth()*31 + d.getFullYear()*372;
   function randSemilla(s){ return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
-  var rand = randSemilla(seedDia);
+  var rand = randSemilla(seedDia + (diariaEsReRoll ? diariaReRolls * 131 : 0));
   var pool = [0,1,2,3,4,5];
   for(var i = pool.length - 1; i > 0; i--){
     var j = Math.floor(rand() * (i + 1));
@@ -625,43 +625,68 @@ function construirDiaria(){
   }
   var escenariosHoy = pool.slice(0,3);
   var escenario = escenariosHoy[diariaEsReRoll ? diariaReRolls : 0];
-  var seed = seedDia + escenario * 17;
+  var seed = seedDia + escenario * 17 + (diariaEsReRoll ? diariaReRolls * 7 : 0);
   // Pares seguros segun tu tabla real: [guild, nivelMinimo, letra]
   // guild1: Nuevo 20, Luna 22, NULL 5, Ana 18 - guild2: Zoe 12 - guild3: Kai 8
   var paresSeguros = [[1,10,'A'],[1,15,'L'],[1,20,'N'],[2,10,'Z'],[2,12,'Z'],[3,5,'K'],[3,8,'K']];
   var par = paresSeguros[seed % paresSeguros.length];
-  var guild = par[0];
-  var minNivel = par[1];
-  var letra = par[2];
+  var guild = par[0], minNivel = par[1], letra = par[2];
   function tiene(n){ return hechos.includes(n); }
   var historias = [
-    {nombre:'TORNEO', ver:'Eres el admin del torneo. Primero ve todos los jugadores.', filtro:'Ahora filtra los que pueden entrar: nivel mayor o igual a ' + minNivel + '.', grupo:'El torneo es del guild ' + guild + '. Filtra solo ese guild.', cartel:'Muestra nickname como jugador y level como nivel, para el cartel.', conteo:'¿Cuántos jugadores tiene el guild ' + guild + '?'},
-    {nombre:'AUDITORÍA', ver:'El jefe quiere auditar la base. Primero ve todos los jugadores.', filtro:'Busca jugadores fuertes: nivel mayor o igual a ' + minNivel + '.', grupo:'La auditoría es del guild ' + guild + '. Filtra solo ese guild.', cartel:'Muestra nickname como jugador y level como nivel, para el reporte.', conteo:'¿Cuántos jugadores tiene el guild ' + guild + '?'},
-    {nombre:'CAZA DE INACTIVOS', ver:'Hay que limpiar cuentas viejas. Primero ve todos los jugadores.', filtro:'Marca los veteranos: nivel mayor o igual a ' + minNivel + '.', grupo:'La limpieza empieza en el guild ' + guild + '. Filtra solo ese guild.', cartel:'Muestra nickname como jugador y level como nivel, para la lista de limpieza.', conteo:'¿Cuántos jugadores tiene el guild ' + guild + '?'},
-    {nombre:'RECLUTAMIENTO', ver:'Tu guild busca gente nueva. Primero ve todos los jugadores.', filtro:'Solo te sirven los de nivel mayor o igual a ' + minNivel + '. Fíltralos.', grupo:'Revisa quién ya está en el guild ' + guild + '. Filtra solo ese guild.', cartel:'Muestra nickname como jugador y level como nivel, para la lista de candidatos.', conteo:'¿Cuántos jugadores tiene el guild ' + guild + '?'},
-    {nombre:'EVENTO DE GUILD', ver:'Se viene el evento del servidor. Primero ve todos los jugadores.', filtro:'Al evento entran los de nivel mayor o igual a ' + minNivel + '. Fíltralos.', grupo:'El evento lo organiza el guild ' + guild + '. Filtra solo ese guild.', cartel:'Muestra nickname como jugador y level como nivel, para el anuncio del evento.', conteo:'¿Cuántos jugadores tiene el guild ' + guild + '?'},
-    {nombre:'REPORTE PARA EL JEFE', ver:'El jefe pidió un reporte urgente. Primero ve todos los jugadores.', filtro:'Quiere a los de nivel mayor o igual a ' + minNivel + '. Fíltralos.', grupo:'El reporte es del guild ' + guild + '. Filtra solo ese guild.', cartel:'Muestra nickname como jugador y level como nivel, para entregar el reporte.', conteo:'¿Cuántos jugadores tiene el guild ' + guild + '?'}
+    {nombre:'TORNEO', ver:'Eres el admin del torneo. Primero ve todos los jugadores.'},
+    {nombre:'AUDITORÍA', ver:'El jefe quiere auditar la base. Primero ve todos los jugadores.'},
+    {nombre:'CAZA DE INACTIVOS', ver:'Hay que limpiar cuentas viejas. Primero ve todos los jugadores.'},
+    {nombre:'RECLUTAMIENTO', ver:'Tu guild busca gente nueva. Primero ve todos los jugadores.'},
+    {nombre:'EVENTO DE GUILD', ver:'Se viene el evento del servidor. Primero ve todos los jugadores.'},
+    {nombre:'REPORTE PARA EL JEFE', ver:'El jefe pidió un reporte urgente. Primero ve todos los jugadores.'}
   ];
   var h = historias[escenario];
-  var pasos = [];
-  pasos.push({q:'[' + h.nombre + '] ' + h.ver, r:'SELECT * FROM players;'});
-  if(tiene('where')) pasos.push({q:h.filtro, r:'SELECT * FROM players WHERE level >= ' + minNivel + ';'});
-  if(tiene('where')) pasos.push({q:h.grupo, r:'SELECT * FROM players WHERE guild_id = ' + guild + ';'});
-  if(tiene('combo')) pasos.push({q:'Junta las dos reglas: guild ' + guild + ' Y nivel mayor o igual a ' + minNivel + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level >= ' + minNivel + ';'});
-  if(tiene('like')) pasos.push({q:'Busca a los del guild ' + guild + ' cuyo nickname empieza con ' + letra + '.', r:"SELECT * FROM players WHERE guild_id = " + guild + " AND nickname LIKE '" + letra + "%';"});
-  if(tiene('distinct')) pasos.push({q:'¿Qué guilds hay en la base? Sin repetidos.', r:'SELECT DISTINCT guild_id FROM players;'});
-  if(tiene('alias')) pasos.push({q:h.cartel, r:'SELECT nickname AS jugador, level AS nivel FROM players;'});
-  if(tiene('orderby')) pasos.push({q:'Ordena el guild ' + guild + ' de mayor a menor nivel.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' ORDER BY level DESC;'});
-  if(tiene('agregados')) pasos.push({q:h.conteo, r:'SELECT COUNT(*) FROM players WHERE guild_id = ' + guild + ';'});
-  if(tiene('groupby')) pasos.push({q:'Cuenta cuántos jugadores hay por guild.', r:'SELECT guild_id, COUNT(*) FROM players GROUP BY guild_id;'});
-  if(tiene('joins')) pasos.push({q:'Muestra nickname del jugador y nombre de su guild.', r:'SELECT players.nickname, guilds.name FROM players JOIN guilds ON players.guild_id = guilds.id;'});
+  // Un paso por cada nivel, todos con filas seguras en tu tabla real
+  var pasosNivel = {
+    distinct: {q:'En players, ¿qué guild_id hay? Sin repetidos.', r:'SELECT DISTINCT guild_id FROM players;'},
+    where: {q:'Filtra los del guild ' + guild + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ';'},
+    combo: {q:'Junta las dos reglas: guild ' + guild + ' Y nivel mayor o igual a ' + minNivel + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level >= ' + minNivel + ';'},
+    paren: {q:'Trae a los del guild 1 con nivel 15 o más, O a los del guild 2. Usa paréntesis.', r:'SELECT * FROM players WHERE (guild_id = 1 AND level >= 15) OR guild_id = 2;'},
+    in: {q:'Trae a los de los guilds 1 y 3 usando IN.', r:'SELECT * FROM players WHERE guild_id IN (1, 3);'},
+    between: {q:'Trae a los de nivel entre 10 y 20 usando BETWEEN.', r:'SELECT * FROM players WHERE level BETWEEN 10 AND 20;'},
+    like: {q:'Busca a los del guild ' + guild + ' cuyo nickname empieza con ' + letra + '.', r:"SELECT * FROM players WHERE guild_id = " + guild + " AND nickname LIKE '" + letra + "%';"},
+    alias: {q:'Muestra nickname como jugador y level como nivel, para el cartel.', r:'SELECT nickname AS jugador, level AS nivel FROM players;'},
+    math: {q:'Muestra nickname y el nivel con bono: level + 5 como nivel_bono.', r:'SELECT nickname, level + 5 AS nivel_bono FROM players;'},
+    round: {q:'Muestra nickname y ROUND(level * 1.5) como poder.', r:'SELECT nickname, ROUND(level * 1.5) AS poder FROM players;'},
+    fechas: {q:"Trae a los creados desde el 2024-01-01. Filtra created_at >= '2024-01-01'.", r:"SELECT * FROM players WHERE created_at >= '2024-01-01';"},
+    orderby: {q:'Ordena el guild ' + guild + ' de mayor a menor nivel.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' ORDER BY level DESC;'},
+    agregados: {q:'¿Cuántos jugadores tiene el guild ' + guild + '?', r:'SELECT COUNT(*) FROM players WHERE guild_id = ' + guild + ';'},
+    groupby: {q:'Cuenta cuántos jugadores hay por guild.', r:'SELECT guild_id, COUNT(*) FROM players GROUP BY guild_id;'},
+    having: {q:'Guilds con más de 1 jugador: GROUP BY guild_id HAVING COUNT(*) > 1.', r:'SELECT guild_id, COUNT(*) FROM players GROUP BY guild_id HAVING COUNT(*) > 1;'},
+    texto: {q:'Muestra los nicknames en mayúsculas con UPPER.', r:'SELECT UPPER(nickname) FROM players;'},
+    case: {q:"Muestra nickname y CASE WHEN level >= 20 THEN 'PRO' ELSE 'NOOB' END como rango.", r:"SELECT nickname, CASE WHEN level >= 20 THEN 'PRO' ELSE 'NOOB' END AS rango FROM players;"},
+    cast: {q:'Trae a los que sí tienen nivel: level IS NOT NULL.', r:'SELECT * FROM players WHERE level IS NOT NULL;'},
+    joins: {q:'Muestra nickname del jugador y nombre de su guild.', r:'SELECT players.nickname, guilds.name FROM players JOIN guilds ON players.guild_id = guilds.id;'},
+    autojoin: {q:'Muestra cada assassin y su mentor: assassins a JOIN assassins m ON a.mentor_id = m.id, columnas a.nickname y m.nickname.', r:'SELECT a.nickname, m.nickname FROM assassins a JOIN assassins m ON a.mentor_id = m.id;'},
+    union: {q:'Junta nicknames de gods y champions con UNION.', r:'SELECT nickname FROM gods UNION SELECT nickname FROM champions;'},
+    subquery: {q:'Trae a los de nivel mayor al promedio: level > (SELECT AVG(level) FROM players).', r:'SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players);'},
+    cte: {q:'Con WITH fuertes AS (SELECT * FROM players WHERE level >= 15) muestra todo de fuertes.', r:'WITH fuertes AS (SELECT * FROM players WHERE level >= 15) SELECT * FROM fuertes;'},
+    window: {q:'Muestra nickname y ROW_NUMBER() OVER (ORDER BY level DESC) como puesto.', r:'SELECT nickname, ROW_NUMBER() OVER (ORDER BY level DESC) AS puesto FROM players;'},
+    insert: {q:"Mete un player nuevo: nickname 'Diario', level 1, guild_id 1.", r:"INSERT INTO players (nickname, level, guild_id) VALUES ('Diario', 1, 1);"},
+    update: {q:'Sube a nivel 21 al player con id 1.', r:'UPDATE players SET level = 21 WHERE id = 1;'},
+    delete: {q:'Borra al player con id 5, el que no tiene nivel.', r:'DELETE FROM players WHERE id = 5;'},
+    sucios: {q:'Datos sucios: trae a los que no tienen nickname o no tienen nivel. nickname IS NULL OR level IS NULL.', r:'SELECT * FROM players WHERE nickname IS NULL OR level IS NULL;'},
+    proyecto: {q:'Reporte final: guild_id y COUNT(*) de players, agrupado, solo guilds con más de 1.', r:'SELECT guild_id, COUNT(*) FROM players GROUP BY guild_id HAVING COUNT(*) > 1;'}
+  };
+  // Bolsa: solo niveles que ya hiciste y que tienen paso
+  var bolsa = Object.keys(pasosNivel).filter(function(n){ return tiene(n); });
+  for(var a = bolsa.length - 1; a > 0; a--){
+    var b = Math.floor(rand() * (a + 1));
+    var t2 = bolsa[a]; bolsa[a] = bolsa[b]; bolsa[b] = t2;
+  }
+  var pasos = [{q:'[' + h.nombre + '] ' + h.ver, r:'SELECT * FROM players;'}];
+  bolsa.slice(0,5).forEach(function(n){ pasos.push(pasosNivel[n]); });
+  while(pasos.length < 6) pasos.push({q:'Repaso: muestra nickname y level de players.', r:'SELECT nickname, level FROM players;'});
   var jefe;
   if(tiene('joins') && tiene('orderby')) jefe = {q:'MINI JEFE 🔥 [' + h.nombre + '] Lista final: nickname y nombre de guild, solo guild ' + guild + ', nivel mayor o igual a ' + minNivel + ', ordenados por nivel descendente.', r:'SELECT players.nickname, guilds.name FROM players JOIN guilds ON players.guild_id = guilds.id WHERE players.guild_id = ' + guild + ' AND players.level >= ' + minNivel + ' ORDER BY players.level DESC;'};
-  else if(tiene('orderby')) jefe = {q:'MINI JEFE 🔥 [' + h.nombre + '] Lista final: guild ' + guild + ', nivel mayor o igual a ' + minNivel + ', ordenados por nivel descendente, top 5.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level >= ' + minNivel + ' ORDER BY level DESC LIMIT 5;'};
+  else if(tiene('between') && tiene('orderby')) jefe = {q:'MINI JEFE 🔥 [' + h.nombre + '] Lista final: guild ' + guild + ', nivel entre ' + minNivel + ' y 25, ordenados de mayor a menor.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level BETWEEN ' + minNivel + ' AND 25 ORDER BY level DESC;'};
   else if(tiene('combo')) jefe = {q:'MINI JEFE 🔥 [' + h.nombre + '] Lista final: guild ' + guild + ' y nivel mayor o igual a ' + minNivel + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level >= ' + minNivel + ';'};
   else jefe = {q:'MINI JEFE 🔥 [' + h.nombre + '] Muestra todos los jugadores del guild ' + guild + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ';'};
-  pasos = pasos.slice(0,6);
-  while(pasos.length < 6) pasos.push({q:'Repaso: muestra nickname y level de players.', r:'SELECT nickname, level FROM players;'});
   pasos.push(jefe);
   return pasos.map(function(p,i){
     return { q:'PASO ' + (i+1) + '/7 - ' + p.q, r:p.r, nivel:'diaria' };
