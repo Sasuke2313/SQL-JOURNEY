@@ -2203,6 +2203,15 @@ function sacarId(x){
 }
 // Avanza a siguiente ejercicio
 function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';mostrarTablasNivel(nn);if(el('resultadoBox')) el('resultadoBox').style.display='none';renderOpciones(false);guardar();}
+// JOIN e INNER JOIN valen igual
+function normJoin(s){
+  return norm(s || '')
+    .replace(/\binner\s+join\b/g, 'join')
+    .replace(/\bleft\s+outer\s+join\b/g, 'left join')
+    .replace(/\bright\s+outer\s+join\b/g, 'right join')
+    .replace(/\bfull\s+outer\s+join\b/g, 'full join');
+}
+
 // Revisa respuesta de nivel
 function checar(val){
   if(redencion.activa) return;
@@ -2210,7 +2219,7 @@ function checar(val){
   if(diariaActiva){ checarDiaria(val); return; }
   if(misionActiva){ checarMision(val); return; }
   if(respondido) return;
-  var ok = modo == 'type' ? norm(val || '') === norm(respReal) : val === respReal;
+  var ok = modo == 'type' ? normJoin(val || '') === normJoin(respReal) : val === respReal;
   if(ok){
     respondido = true;
     var gano = modo == 'type' ? 15 : 10;
@@ -2234,10 +2243,10 @@ function checar(val){
     if(racha === 30) stats.combo30++;
     tiempoInicio = null;
     sonidoGamer(racha == 30 ? 'fanfarria30' : racha == 25 ? 'boss25' : racha == 20 ? 'power15' : racha == 15 ? 'ring20' : racha == 10 ? 'racha10' : racha == 5 ? 'racha5' : racha >= 2 ? 'racha' : 'bien');
-    el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP - ' + wpmActual + ' WPM - Siguiente...</span>';
+    el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP - ' + wpmActual + ' WPM</span>';
     // Muestra Python en caja HTML
     actualizarPythonBox();
-     // Muestra resultado y espera tu clic
+    // Muestra resultado y espera tu clic
     mostrarResultado(val);
     el('msg').innerHTML += '<br><button class="btn" onclick="intentarSiguiente()" style="background:#00ff9d;color:#000;margin-top:8px">▶ SIGUIENTE</button>';
   } else {
