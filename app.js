@@ -80,16 +80,20 @@ var NOMBRES = {intro:'Nivel 1: Introduccion (50)',distinct:'Nivel 2: DISTINCT (5
 var NIV_TIT = {intro:'NIVEL 1 - INTRODUCCION',distinct:'NIVEL 2 - DISTINCT',where:'NIVEL 3 - WHERE',combo:'NIVEL 4 - AND OR NOT',paren:'NIVEL 5 - PARENTESIS',in:'NIVEL 6 - IN / NOT IN',between:'NIVEL 7 - BETWEEN / NOT BETWEEN',like:'NIVEL 8 - LIKE / NOT LIKE',alias:'NIVEL 9 - AS ALIAS',math:'NIVEL 10 - OPERADORES',round:'NIVEL 11 - ROUND',fechas:'NIVEL 12 - FECHAS',joins:'NIVEL 13 - JOINS',union:'NIVEL 14 - UNION',autojoin:'NIVEL 15 - AUTOJOIN',groupby:'NIVEL 16 - GROUP BY',having:'NIVEL 17 - HAVING',orderby:'NIVEL 18 - ORDER BY'};
 var stats = {comandosCompletos:0,examenesPrestigio:0,mejorRacha:0,combo5:0,combo10:0,combo15:0,combo20:0,combo25:0,combo30:0,mejorWPM:0,diariaHechas:0};
 var tiempoInicio = null, wpmActual = 0;
+// Arranca cronómetro de tecleo
 function empezarWPM(){ if(!tiempoInicio) tiempoInicio = Date.now(); }
+// Calcula palabras por minuto
 function calcularWPM(texto){ if(!tiempoInicio) return 0; var min = (Date.now()-tiempoInicio)/60000; if(min <= 0) return 0; return Math.round((texto.length/5)/min); }
+// Devuelve prestigio actual topado
 function prestigioActual(){ return Math.min(12, examenesPasados); }
-function cambiarNivel(){nivelActual = el('nivel').value;nivel = nivelActual;lsSet('nivel_sqljourney', nivelActual);guardar();}
+// Pinta estadísticas en modal
 function actualizarStatsUI(){
+  // Pone texto si existe elemento
   var set = function(id, val){ var n = el(id); if(n) n.textContent = val; };
-  set('s-comandos', stats.comandosCompos || 0);
+  set('s-comandos', stats.comandosCompletos || 0);
   set('s-examenes', examenesPasados || 0);
   set('s-prestigioEx', stats.examenesPrestigio || 0);
-  set('s-misiones', (misionesHechas.length || 0) + '/13');
+  set('s-misiones', (misionesHechas.length || 0) + '/' + (typeof MISIONES !== 'undefined' ? MISIONES.length : 16));
   set('s-diaria', stats.diariaHechas || 0);
   set('s-prestigio', prestigioActual());
   set('s-mejorRacha', stats.mejorRacha || 0);
@@ -2036,33 +2040,42 @@ sucios: [
   {q:"CTE <b>ranked</b> con <b>a.nickname AS assassin, b.nickname AS mentor, a.level, ROW_NUMBER() OVER (PARTITION BY a.mentor_id ORDER BY a.level DESC) AS rn</b> assassins a LEFT JOIN assassins b pegando <b>a.mentor_id = b.id</b>, luego muestra * de ranked donde <b>rn = 1</b> ORDER BY <b>level DESC</b>. Tipea:",r:"WITH ranked AS (SELECT a.nickname AS assassin, b.nickname AS mentor, a.level, ROW_NUMBER() OVER (PARTITION BY a.mentor_id ORDER BY a.level DESC) AS rn FROM assassins a LEFT JOIN assassins b ON a.mentor_id = b.id) SELECT * FROM ranked WHERE rn = 1 ORDER BY level DESC",h:"AUTOJOIN window final"},
   {q:"BOSS FINAL: CTE <b>resumen</b> con <b>player_id, SUM(score) AS total</b> de matches GROUP BY <b>player_id</b>, CTE <b>ranked</b> con <b>players.nickname, guilds.name AS gremio, resumen.total, ROW_NUMBER() OVER (PARTITION BY players.guild_id ORDER BY resumen.total DESC) AS rn</b> de players INNER JOIN resumen pegando <b>resumen.player_id = players.id</b> LEFT JOIN guilds pegando <b>players.guild_id = guilds.id</b>, luego muestra <b>nickname, gremio, total</b> de ranked donde <b>rn = 1</b> ORDER BY <b>total DESC</b>. Tipea:",r:"WITH resumen AS (SELECT player_id, SUM(score) AS total FROM matches GROUP BY player_id), ranked AS (SELECT players.nickname, guilds.name AS gremio, resumen.total, ROW_NUMBER() OVER (PARTITION BY players.guild_id ORDER BY resumen.total DESC) AS rn FROM players INNER JOIN resumen ON resumen.player_id = players.id LEFT JOIN guilds ON players.guild_id = guilds.id) SELECT nickname, gremio, total FROM ranked WHERE rn = 1 ORDER BY total DESC",h:"BOSS FINAL"}
 ],
+};
 
 // ===== TABLITAS VISUALES DESDE JOINS =====
-// Dibuja una tablita con nombre arriba
+// Dibuja tablita con nombre arriba
 function _tabla(nombre, cols, filas){
   var h = '<div style="display:inline-block;vertical-align:top;margin:0 8px 8px 0"><b>' + nombre + '</b><table style="border-collapse:collapse;font-size:12px"><tr>';
+  // Pinta encabezados de columnas
   cols.forEach(function(c){ h += '<th style="border:1px solid #00e5ff;padding:2px 6px;text-align:left">' + c + '</th>'; });
   h += '</tr>';
+  // Pinta cada fila de datos
   filas.forEach(function(f){
     h += '<tr>';
+    // Pinta cada celda de fila
     f.forEach(function(v){ h += '<td style="border:1px solid #555;padding:2px 6px">' + v + '</td>'; });
     h += '</tr>';
   });
   return h + '</table></div>';
 }
 // Mismos datos que la base real
-var _T_PLAYERS = _tabla('players', ['id','nickname','level','guild_id'], [[1,'Nuevo',20,1],[2,'Pro',15,'NULL'],[3,'Kai',8,3],[4,'Luna',22,1],[6,'Zoe',12,2],[8,'Ana',18,1]]);
-var _T_MATCHES = _tabla('matches', ['id','player_id','score'], [[1,1,100],[2,1,200],[3,3,80],[4,4,200],[5,6,90]]);
+var _T_PLAYERS = _tabla('players', ['id','nickname','level','guild_id','referido_id'], [[1,'Nuevo',20,1,'NULL'],[2,'Pro',15,'NULL',1],[3,'Kai',8,3,1],[4,'Luna',22,1,'NULL'],[6,'Zoe',12,2,4],[8,'Ana',18,1,4]]);
+var _T_MATCHES = _tabla('matches', ['id','player_id','score','fecha'], [[1,1,100,'2024-01-01'],[2,1,200,'2024-02-01'],[3,3,80,'2024-03-01'],[4,4,200,'2024-04-01'],[5,6,90,'2024-05-01']]);
 var _T_GUILDS  = _tabla('guilds', ['id','name'], [[1,'Nova'],[2,'Rex'],[3,'Kai'],[4,'Dragon'],[5,'Vacio']]);
 var _T_WARRIORS = _tabla('warriors', ['id','nickname','level','power','guild_id'], [[1,'Tanque',10,80,1],[4,'Luna',22,110,1],[6,'Boss',20,100,'NULL']]);
 var _T_ASSASSINS = _tabla('assassins', ['id','nickname','level','mentor_id','guild_id'], [[1,'Maestro',30,'NULL',1],[2,'Sombra',18,1,1],[3,'Novato',5,1,'NULL']]);
 var _T_GODS = _tabla('gods', ['id','nickname','level'], [[1,'Zeus',99],[2,'Hades',95],[3,'Nuevo',50]]);
 var _T_CHAMPIONS = _tabla('champions', ['id','nickname','level'], [[1,'Campeon',30],[2,'Leyenda',25],[3,'Nuevo',20],[4,'Luna',22]]);
+var _T_TODAS = _T_PLAYERS + _T_MATCHES + _T_GUILDS + _T_WARRIORS + _T_ASSASSINS + _T_GODS + _T_CHAMPIONS;
 var TABLAS_NIVEL = {
-  joins: _T_PLAYERS + _T_MATCHES + _T_GUILDS,
-  union: _T_GODS + _T_CHAMPIONS + _T_PLAYERS,
-  autojoin: _T_ASSASSINS + _T_PLAYERS
+  joins: _T_PLAYERS + _T_GUILDS + _T_MATCHES,
+  autojoin: _T_ASSASSINS + _T_PLAYERS,
+  union: _T_GODS + _T_CHAMPIONS + _T_PLAYERS + _T_WARRIORS
 };
+// Asigna todas las tablas restantes
+['groupby','having','orderby','limit','agregados','texto','nulos','subquery','cte','window','insert','update','delete','sucios','proyecto'].forEach(function(k){
+  TABLAS_NIVEL[k] = _T_TODAS;
+});
 ['groupby','having','orderby','limit','insert','update','delete','texto','case','sucio1','cast','subquery','exists','cte_window','proyecto'].forEach(function(k){ TABLAS_NIVEL[k] = _T_PLAYERS + _T_MATCHES + _T_GUILDS + _T_WARRIORS + _T_ASSASSINS + _T_GODS + _T_CHAMPIONS; });
 // Muestra el botón VER TABLAS
 function mostrarTablasNivel(nn){
@@ -2144,11 +2157,13 @@ function gen(nn, id){
  // PRÁCTICA = del 11 en adelante = TIPEAR
   return { q: p.q, h: p.h || '', resp: p.r, modo: 'type', opts: null };
 }
-
 // ===== Opciones de Respuesta ====
+// Pinta opciones o input según modo
 function renderOpciones(esExamen){
   const box = el('opciones');
+  if(!box) return;
   box.innerHTML = '';
+  // Manda respuesta al modo activo
   const checarActual = (v) => esExamen ? checarExamen(v)
     : diariaActiva ? checarDiaria(v)
     : misionActiva ? checarMision(v)
@@ -2156,13 +2171,16 @@ function renderOpciones(esExamen){
   if(modo === 'mc'){
     const opcionesMostrar = window._lastOpts || [respReal];
     var letras = ['A','B','C','D'];
+    // Crea botón por cada opción
     opcionesMostrar.forEach((o, i) => {
       const b = document.createElement('button');
       b.className = 'opt';
       b.textContent = (letras[i] || '') + ') ' + o;
       b.disabled = respondido;
+      // Checa opción y bloquea botones
       b.onclick = () => {
         if(respondido) return;
+        box.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; });
         checarActual(o);
       };
       box.appendChild(b);
@@ -2179,14 +2197,17 @@ function renderOpciones(esExamen){
   inp.autocapitalize = 'off';
   inp.autocorrect = 'off';
   inp.spellcheck = false;
+  // Bloquea pegar, obliga a tipear
   inp.onpaste = e => e.preventDefault();
+  // Arranca cronómetro al teclear
   inp.oninput = () => empezarWPM();
-  // Enter checa, no avanza doble
+  // Enter checa o avanza
   inp.onkeydown = e => {
     if(e.key !== 'Enter') return;
     e.preventDefault();
     e.stopPropagation();
     if(respondido) return intentarSiguiente();
+    if(!inp.value.trim()) return;
     checarActual(inp.value);
   };
   box.appendChild(inp);
@@ -2197,13 +2218,16 @@ function renderOpciones(esExamen){
   btn.textContent = esExamen ? '▶ RESPONDER EXAMEN'
     : diariaActiva ? '▶ RESPONDER DIARIA'
     : '▶ EJECUTAR QUERY';
+  // Botón checa o avanza
   btn.onclick = () => {
     if(respondido) return intentarSiguiente();
+    if(!inp.value.trim()){ inp.focus(); return; }
     checarActual(inp.value);
   };
   box.appendChild(btn);
+  // Enfoca input al pintar
   setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
-} 
+}
 
 // Saca ID numérico limpio
 function sacarId(x){
@@ -2211,8 +2235,46 @@ function sacarId(x){
   if(x && typeof x === 'object') return x.id ?? x.ID ?? 0;
   return parseInt(String(x || '').replace(/\D/g, ''), 10) || 0;
 }
+
 // Avanza a siguiente ejercicio
-function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';mostrarTablasNivel(nn);if(el('resultadoBox')) el('resultadoBox').style.display='none';renderOpciones(false);guardar();}
+function siguiente(){
+  if(examenActivo) return siguienteExamen();
+  if(diariaActiva) return siguienteDiaria();
+  if(misionActiva) return siguientePasoMision();
+  respondido = false;
+  tiempoInicio = null;
+  el('msg').textContent = '';
+  el('ayudaBox').style.display = 'none';
+  el('esquemaBox').style.display = 'none';
+  if(el('pythonBox')) el('pythonBox').style.display = 'none';
+  const btnPista = el('btnPista');
+  btnPista.disabled = false;
+  btnPista.textContent = '💡 VER PISTA';
+  const cur = nivelActual;
+  const nn = cur === 'maestro'
+    ? ORDEN_NIVELES[Math.floor(Math.random() * ORDEN_NIVELES.length)]
+    : cur;
+  window._nivelPregunta = nn;
+  var total = (PASOS_POR_NIVEL[nn] || []).length || 50;
+  var llevo = progresoNivel[nn] || 0;
+  el('tema').textContent = (cur === 'maestro' ? '👑 MAESTRO - ' + (NIV_TIT[nn] || nn) : (NIV_TIT[cur] || cur)) + ' - Llevas ' + llevo + '/' + total;
+  el('contador').textContent = 'Ejercicio ' + (llevo + 1) + ' / ' + total;
+  el('barra').style.width = (llevo / total * 100) + '%';
+  idActual = llevo;
+  idActualGlobal = idActual;
+  ejercicioActual = idActual;
+  const g = gen(nn, idActual);
+  resp = respReal = g.resp;
+  modo = g.modo;
+  window._lastOpts = g.opts || null;
+  el('pregunta').innerHTML = g.q;
+  el('ayuda').textContent = g.h || '';
+  mostrarTablasNivel(nn);
+  if(el('resultadoBox')) el('resultadoBox').style.display = 'none';
+  renderOpciones(false);
+  guardar();
+}
+
 // JOIN e INNER JOIN valen igual
 function normJoin(s){
   return norm(s || '')
@@ -2229,20 +2291,22 @@ function checar(val){
   if(diariaActiva){ checarDiaria(val); return; }
   if(misionActiva){ checarMision(val); return; }
   if(respondido) return;
-  var ok = modo == 'type' ? normJoin(val || '') === normJoin(respReal) : val === respReal;
+  var ok = modo == 'type' ? normJoin(val || '') === normJoin(respReal) : norm(val || '') === norm(respReal);
   if(ok){
     respondido = true;
     var gano = modo == 'type' ? 15 : 10;
     xp += gano; racha++;
-    var curN = nivelActual === 'maestro' ? 'intro' : nivelActual;
-    progresoNivel[curN] = (progresoNivel[curN]||0) + 1;
-    if(progresoNivel[curN] >= 50){
+    var curN = window._nivelPregunta || (nivelActual === 'maestro' ? 'intro' : nivelActual);
+    var total = (PASOS_POR_NIVEL[curN] || []).length || 50;
+    progresoNivel[curN] = (progresoNivel[curN] || 0) + 1;
+    if(progresoNivel[curN] >= total){
       progresoNivel[curN] = 0;
       if(!nivelesHechos.includes(curN)){ nivelesHechos.push(curN); guardarNivelesHechos(); }
       nivelesCompletados = nivelesHechos.length;
-      alert('🎉 NIVEL COMPLETADO! ' + NIV_TIT[curN] + ' - Ya llevas ' + nivelesCompletados + ' niveles. ¡Sigue!');
+      alert('🎉 NIVEL COMPLETADO! ' + (NIV_TIT[curN] || curN) + ' - Ya llevas ' + nivelesCompletados + ' niveles. ¡Sigue!');
     }
-    if(modo == 'type'){wpmActual = calcularWPM(val || '');if(wpmActual > stats.mejorWPM) stats.mejorWPM = wpmActual;}
+    wpmActual = modo == 'type' ? calcularWPM(val || '') : 0;
+    if(wpmActual > stats.mejorWPM) stats.mejorWPM = wpmActual;
     stats.comandosCompletos++;
     if(racha > stats.mejorRacha) stats.mejorRacha = racha;
     if(racha === 5) stats.combo5++;
@@ -2253,21 +2317,26 @@ function checar(val){
     if(racha === 30) stats.combo30++;
     tiempoInicio = null;
     sonidoGamer(racha == 30 ? 'fanfarria30' : racha == 25 ? 'boss25' : racha == 20 ? 'power15' : racha == 15 ? 'ring20' : racha == 10 ? 'racha10' : racha == 5 ? 'racha5' : racha >= 2 ? 'racha' : 'bien');
-    el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP - ' + wpmActual + ' WPM</span>';
-    // Muestra Python en caja HTML
+    el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP' + (modo == 'type' ? ' - ' + wpmActual + ' WPM' : '') + '</span>';
     actualizarPythonBox();
-    // Muestra resultado y espera tu clic
     mostrarResultado(val);
     el('msg').innerHTML += '<br><button class="btn" onclick="intentarSiguiente()" style="background:#00ff9d;color:#000;margin-top:8px">▶ SIGUIENTE</button>';
   } else {
     var rachaPerdida = racha;
     tiempoInicio = null;
     sonidoGamer('mal');
-    el('msg').innerHTML = '<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Respuesta:<br><code>' + respReal + '</code><br>LEELA y VUELVE A TIPEARLA</span>';
-    // Muestra Python en caja HTML
+    el('msg').innerHTML = '<span class="bad">❌ ERROR 404: TU QUERY NO JALÓ - Respuesta:<br><code>' + String(respReal).replace(/</g,'&lt;') + '</code><br>LEELA y VUELVE A TIPEARLA</span>';
     actualizarPythonBox();
-    if(rachaPerdida >= 3 && !redencion.usada){mostrarRedencion(rachaPerdida);} else {racha = 0;redencion.usada = false;}
-    if(modo == 'type'){var inp = el('inpResp');if(inp){ inp.value = ''; setTimeout(() => { try{ inp.focus(); }catch(e){} }, 50); }}
+    if(rachaPerdida >= 3 && !redencion.usada){ mostrarRedencion(rachaPerdida); }
+    else { racha = 0; redencion.usada = false; }
+    if(modo == 'type'){
+      var inp = el('inpResp');
+      if(inp){
+        inp.value = '';
+        // Regresa foco al input
+        setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 50);
+      }
+    }
   }
   guardar();
   actualizarBurbujaRacha();
@@ -2628,23 +2697,59 @@ function correrModoLibre(){
 
 // ===== TODOS es 1500 - 30 niveles x 50 =====
 try{
-  var todosNiveles = ['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby','limit','agregados','texto','case','nulos','cast','subquery','exists','cte','window','crud','proyecto'];
+  var todosNiveles = ORDEN_NIVELES.slice();
+
+  // Normaliza el (50) en nombres
   todosNiveles.forEach(function(k){
     if(NOMBRES[k]){
       NOMBRES[k] = NOMBRES[k].replace(/\(\d+\)/,' (50)').replace(' (50) (50)',' (50)');
     }
   });
   NOMBRES.maestro = '👑 Maestro: 1500 - TODOS';
+
   var sel = el('nivel');
   if(sel){
+    // Quita opciones que ya no existen
+    for(var i=sel.options.length-1;i>=0;i--){
+      var v = sel.options[i].value;
+      if(v !== 'maestro' && todosNiveles.indexOf(v) === -1) sel.remove(i);
+    }
+
+    // Agrega niveles que falten en selector
+    todosNiveles.forEach(function(k){
+      var existe = false;
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value === k) existe = true; }
+      if(!existe){
+        var o = document.createElement('option');
+        o.value = k;
+        o.text = NOMBRES[k] || k;
+        sel.appendChild(o);
+      }
+    });
+
+    // Ordena selector según ORDEN_NIVELES
+    todosNiveles.forEach(function(k){
+      for(var i=0;i<sel.options.length;i++){
+        if(sel.options[i].value === k){ sel.appendChild(sel.options[i]); break; }
+      }
+    });
+
+    // Pinta palomita en niveles hechos
     for(var i=0;i<sel.options.length;i++){
       var o = sel.options[i];
-      if(o.value==='maestro'){ o.text='👑 Maestro: 1500 - TODOS'; }
-      else if(NOMBRES[o.value]){ o.text=(typeof nivelesHechos !== 'undefined' && nivelesHechos.includes(o.value)?'✅ ':'')+NOMBRES[o.value]; }
+      if(o.value === 'maestro'){ o.text = '👑 Maestro: 1500 - TODOS'; }
+      else if(NOMBRES[o.value]){
+        o.text = (typeof nivelesHechos !== 'undefined' && nivelesHechos.includes(o.value) ? '✅ ' : '') + NOMBRES[o.value];
+      }
     }
+
     // Maestro siempre al final
-    var idx=-1; for(var j=0;j<sel.options.length;j++){ if(sel.options[j].value==='maestro'){ idx=j; break; } }
-    if(idx!==-1 && idx!==sel.options.length-1){ var opt=sel.options[idx]; sel.remove(idx); sel.appendChild(opt); }
+    for(var j=0;j<sel.options.length;j++){
+      if(sel.options[j].value === 'maestro'){ sel.appendChild(sel.options[j]); break; }
+    }
+
+    // Restaura nivel guardado si existe
+    if(todosNiveles.indexOf(nivelActual) !== -1 || nivelActual === 'maestro') sel.value = nivelActual;
   }
 }catch(e){}
 
