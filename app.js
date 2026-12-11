@@ -2026,7 +2026,9 @@ cte_window: [
 ['limit','insert','update','delete','texto','case','sucio1','cast','subquery','exists','cte_window','proyecto'].forEach(function(k){ if(ORDEN_NIVELES.indexOf(k)===-1) ORDEN_NIVELES.push(k); });
 NOMBRES.limit='Nivel 19: LIMIT (50)'; NOMBRES.insert='Nivel 20: INSERT (50)'; NOMBRES.update='Nivel 21: UPDATE (50)'; NOMBRES.delete='Nivel 22: DELETE (50)'; NOMBRES.texto='Nivel 23: Texto UPPER LOWER (50)'; NOMBRES.case='Nivel 24: CASE WHEN (50)'; NOMBRES.sucio1='Nivel 25: Datos Sucios (50)'; NOMBRES.cast='Nivel 26: CAST + COALESCE (50)'; NOMBRES.subquery='Nivel 27: Subqueries (50)'; NOMBRES.exists='Nivel 28: EXISTS (50)'; NOMBRES.cte_window='Nivel 29: CTE + Window (50)'; NOMBRES.proyecto='Nivel 30: PROYECTO FINAL (50)';
 NIV_TIT.limit='NIVEL 19 - LIMIT'; NIV_TIT.insert='NIVEL 20 - INSERT'; NIV_TIT.update='NIVEL 21 - UPDATE'; NIV_TIT.delete='NIVEL 22 - DELETE'; NIV_TIT.texto='NIVEL 23 - TEXTO'; NIV_TIT.case='NIVEL 24 - CASE WHEN'; NIV_TIT.sucio1='NIVEL 25 - DATOS SUCIOS'; NIV_TIT.cast='NIVEL 26 - CAST + COALESCE'; NIV_TIT.subquery='NIVEL 27 - SUBQUERIES'; NIV_TIT.exists='NIVEL 28 - EXISTS'; NIV_TIT.cte_window='NIVEL 29 - CTE + WINDOW'; NIV_TIT.proyecto='NIVEL 30 - PROYECTO FINAL';
+
 // ===== TABLITAS VISUALES DESDE JOINS =====
+// Dibuja una tablita con nombre arriba
 function _tabla(nombre, cols, filas){
   var h = '<div style="display:inline-block;vertical-align:top;margin:0 8px 8px 0"><b>' + nombre + '</b><table style="border-collapse:collapse;font-size:12px"><tr>';
   cols.forEach(function(c){ h += '<th style="border:1px solid #00e5ff;padding:2px 6px;text-align:left">' + c + '</th>'; });
@@ -2038,16 +2040,21 @@ function _tabla(nombre, cols, filas){
   });
   return h + '</table></div>';
 }
-var _T_PLAYERS = _tabla('players', ['id','nickname','guild_id'], [[1,'Nuevo',1],[2,'Pro','NULL']]);
-var _T_MATCHES = _tabla('matches', ['player_id','score'], [[1,100],[1,200]]);
-var _T_GUILDS  = _tabla('guilds', ['id','name'], [[1,'Dragon']]);
-var _T_ASSASSINS = _tabla('assassins', ['id','nickname','mentor_id'], [[1,'Maestro','NULL'],[2,'Sombra',1],[3,'Novato',1]]);
+// Mismos datos que la base real
+var _T_PLAYERS = _tabla('players', ['id','nickname','level','guild_id'], [[1,'Nuevo',20,1],[2,'Pro',15,'NULL'],[3,'Kai',8,3],[4,'Luna',22,1],[6,'Zoe',12,2],[8,'Ana',18,1]]);
+var _T_MATCHES = _tabla('matches', ['id','player_id','score'], [[1,1,100],[2,1,200],[3,3,80],[4,4,200],[5,6,90]]);
+var _T_GUILDS  = _tabla('guilds', ['id','name'], [[1,'Nova'],[2,'Rex'],[3,'Kai'],[4,'Dragon'],[5,'Vacio']]);
+var _T_WARRIORS = _tabla('warriors', ['id','nickname','level','power','guild_id'], [[1,'Tanque',10,80,1],[4,'Luna',22,110,1],[6,'Boss',20,100,'NULL']]);
+var _T_ASSASSINS = _tabla('assassins', ['id','nickname','level','mentor_id','guild_id'], [[1,'Maestro',30,'NULL',1],[2,'Sombra',18,1,1],[3,'Novato',5,1,'NULL']]);
+var _T_GODS = _tabla('gods', ['id','nickname','level'], [[1,'Zeus',99],[2,'Hades',95],[3,'Nuevo',50]]);
+var _T_CHAMPIONS = _tabla('champions', ['id','nickname','level'], [[1,'Campeon',30],[2,'Leyenda',25],[3,'Nuevo',20],[4,'Luna',22]]);
 var TABLAS_NIVEL = {
   joins: _T_PLAYERS + _T_MATCHES + _T_GUILDS,
-  union: _tabla('gods', ['nickname','level'], [['Zeus',99]]) + _tabla('champions', ['nickname','level'], [['Campeon',30]]),
-  autojoin: _T_ASSASSINS
+  union: _T_GODS + _T_CHAMPIONS + _T_PLAYERS,
+  autojoin: _T_ASSASSINS + _T_PLAYERS
 };
-['groupby','having','orderby','limit','insert','update','delete','texto','case','sucio1','cast','subquery','exists','cte_window','proyecto'].forEach(function(k){ TABLAS_NIVEL[k] = _T_PLAYERS + _T_MATCHES + _T_GUILDS + _T_ASSASSINS; });
+['groupby','having','orderby','limit','insert','update','delete','texto','case','sucio1','cast','subquery','exists','cte_window','proyecto'].forEach(function(k){ TABLAS_NIVEL[k] = _T_PLAYERS + _T_MATCHES + _T_GUILDS + _T_WARRIORS + _T_ASSASSINS + _T_GODS + _T_CHAMPIONS; });
+// Muestra el botón VER TABLAS
 function mostrarTablasNivel(nn){
   var box = el('tablasBox');
   if(!box){
@@ -2059,7 +2066,7 @@ function mostrarTablasNivel(nn){
   }
   if(!TABLAS_NIVEL[nn]){ box.style.display = 'none'; return; }
   box.style.display = 'block';
-  box.innerHTML = '<button onclick="var d=document.getElementById(\'tablasDetalle\');d.style.display=d.style.display===\'none\'?\'block\':\'none\'" style="background:#00e5ff;border:0;padding:4px 8px;font-family:monospace">📋 VER TABLAS</button><div id="tablasDetalle" style="display:none;margin-top:6px;overflow-x:auto">' + TABLAS_NIVEL[nn] + '</div>';
+  box.innerHTML = '<button onclick="var d=document.getElementById(\'tablasDetalle\');d.style.display=d.style.display===\'none\'?\'block\':\'none\'" style="background:#00e5ff;border:0;padding:4px 8px;font-family:monospace">📋 VER TABLAS</button><div id="tablasDetalle" style="display:none;margin-top:6px;overflow-x:auto;white-space:nowrap">' + TABLAS_NIVEL[nn] + '</div>';
 }
 // ===== GEN - Elige que pregunta sale =====
 function gen(nn, id){
@@ -2193,8 +2200,7 @@ function sacarId(x){
   return parseInt(String(x || '').replace(/\D/g, ''), 10) || 0;
 }
 // Avanza a siguiente ejercicio
-function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';mostrarTablasNivel(nn);renderOpciones(false);guardar();}
-
+function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';mostrarTablasNivel(nn);if(el('resultadoBox')) el('resultadoBox').style.display='none';renderOpciones(false);guardar();}
 // Revisa respuesta de nivel
 function checar(val){
   if(redencion.activa) return;
@@ -2229,10 +2235,9 @@ function checar(val){
     el('msg').innerHTML = '<span class="good">✅ ¡COMPILÓ! +' + gano + ' XP - ' + wpmActual + ' WPM - Siguiente...</span>';
     // Muestra Python en caja HTML
     actualizarPythonBox();
-    // SIN BOTON SIGUIENTE: avanza solo
-    setTimeout(function(){
-      if(respondido) intentarSiguiente();
-    }, 900);
+     // Muestra resultado y espera tu clic
+    mostrarResultado(val);
+    el('msg').innerHTML += '<br><button class="btn" onclick="intentarSiguiente()" style="background:#00ff9d;color:#000;margin-top:8px">▶ SIGUIENTE</button>';
   } else {
     var rachaPerdida = racha;
     tiempoInicio = null;
@@ -2246,6 +2251,7 @@ function checar(val){
   guardar();
   actualizarBurbujaRacha();
 }
+
 function intentarSiguiente(){
   if(redencion.activa) return;
   if(!respondido) return;
@@ -2417,6 +2423,7 @@ function cargarScriptSQLJS(cb){
   if(typeof initSqlJs!=='undefined') return cb();
   var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js'; s.onload=function(){cb();}; s.onerror=function(){cb();}; document.head.appendChild(s);
 }
+// Crear base SQL Real
 function iniciarSQLReal(){
   if(sqlListo || window.__sqlIniciando) return; window.__sqlIniciando=true;
   cargarScriptSQLJS(function(){
@@ -2424,25 +2431,65 @@ function iniciarSQLReal(){
     initSqlJs({locateFile:function(f){return 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/'+f;}}).then(function(SQL){
       try{
         dbReal=new SQL.Database();
-        dbReal.run("CREATE TABLE players (id INTEGER, nickname TEXT, level INTEGER, guild TEXT);");
-        dbReal.run("INSERT INTO players VALUES (1,'Nova',20,'Nova'),(2,'Rex',15,'Rex'),(3,'Kai',8,'Kai'),(4,'Luna',22,'Nova'),(5,'Max',NULL,NULL),(6,'Zoe',12,'Rex'),(7,NULL,5,'Nova'),(8,'Ana',18,'Nova');");
-        dbReal.run("CREATE TABLE warriors (id INTEGER, nickname TEXT, power INTEGER, guild TEXT, level INTEGER);");
-        dbReal.run("INSERT INTO warriors VALUES (1,'Nova',95,'Nova',20),(2,'Rex',80,'Rex',15),(3,'Kai',40,'Kai',8),(4,'Luna',110,'Nova',22),(5,'Max',NULL,NULL,5),(6,'Zoe',65,'Rex',12);");
-        dbReal.run("CREATE TABLE matches (id INTEGER, player_id INTEGER, score INTEGER);");
-        dbReal.run("INSERT INTO matches VALUES (1,1,150),(2,1,120),(3,2,80),(4,4,200),(5,2,90);");
         dbReal.run("CREATE TABLE guilds (id INTEGER, name TEXT);");
-        dbReal.run("INSERT INTO guilds VALUES (1,'Nova'),(2,'Rex'),(3,'Kai');");
-        dbReal.run("CREATE TABLE assassins (id INTEGER, nickname TEXT, level INTEGER, mentor_id INTEGER);");
-        dbReal.run("INSERT INTO assassins VALUES (1,'Shadow',20,NULL),(2,'Ghost',15,1),(3,'Blade',12,1);");
+        dbReal.run("INSERT INTO guilds VALUES (1,'Nova'),(2,'Rex'),(3,'Kai'),(4,'Dragon'),(5,'Vacio');");
+        dbReal.run("CREATE TABLE players (id INTEGER, nickname TEXT, level INTEGER, guild TEXT, guild_id INTEGER, referido_id INTEGER, created_at TEXT);");
+        dbReal.run("INSERT INTO players VALUES (1,'Nuevo',20,'Nova',1,NULL,'2024-01-01'),(2,'Pro',15,NULL,NULL,1,'2024-02-01'),(3,'Kai',8,'Kai',3,1,'2024-03-01'),(4,'Luna',22,'Nova',1,1,'2024-01-15'),(5,'Max',NULL,NULL,NULL,NULL,NULL),(6,'Zoe',12,'Rex',2,4,'2024-04-01'),(7,NULL,5,'Nova',1,NULL,'2024-05-01'),(8,'Ana',18,'Nova',1,4,'2023-12-01');");
+        dbReal.run("CREATE TABLE matches (id INTEGER, player_id INTEGER, score INTEGER, fecha TEXT);");
+        dbReal.run("INSERT INTO matches VALUES (1,1,100,'2024-01-15'),(2,1,200,'2024-02-15'),(3,3,80,'2024-03-15'),(4,4,200,'2024-01-20'),(5,6,90,'2024-04-20');");
+        dbReal.run("CREATE TABLE warriors (id INTEGER, nickname TEXT, level INTEGER, power INTEGER, guild_id INTEGER);");
+        dbReal.run("INSERT INTO warriors VALUES (1,'Tanque',10,80,1),(2,'Rex',15,80,2),(3,'Kai',8,40,3),(4,'Luna',22,110,1),(5,'Max',5,NULL,NULL),(6,'Boss',20,100,NULL);");
+        dbReal.run("CREATE TABLE assassins (id INTEGER, nickname TEXT, level INTEGER, mentor_id INTEGER, guild_id INTEGER);");
+        dbReal.run("INSERT INTO assassins VALUES (1,'Maestro',30,NULL,1),(2,'Sombra',18,1,1),(3,'Novato',5,1,NULL),(4,'Ghost',15,1,2);");
+        dbReal.run("CREATE TABLE gods (id INTEGER, nickname TEXT, level INTEGER);");
+        dbReal.run("INSERT INTO gods VALUES (1,'Zeus',99),(2,'Hades',95),(3,'Nuevo',50);");
+        dbReal.run("CREATE TABLE champions (id INTEGER, nickname TEXT, level INTEGER);");
+        dbReal.run("INSERT INTO champions VALUES (1,'Campeon',30),(2,'Leyenda',25),(3,'Nuevo',20),(4,'Luna',22);");
         sqlListo=true;
       }catch(e){}
     }).catch(function(){ window.__sqlIniciando=false; });
   });
 }
 iniciarSQLReal();
-function ejecutarReal(sql){
-  if(!dbReal) return null;
-  try{ var res=dbReal.exec(sql); if(!res.length) return 'OK - sin tabla (INSERT/UPDATE/DELETE)'; return JSON.stringify(res[0].values); }catch(e){ return 'ERROR: '+e.message; }
+
+// Dibuja el resultado de tu query
+function mostrarResultado(sql){
+  var box = el('resultadoBox');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'resultadoBox';
+    box.style.cssText = 'background:#000;border:1px solid #00ff9d;color:#fff;font-family:monospace;font-size:12px;padding:8px;margin:8px 0;overflow-x:auto;text-align:left';
+    el('msg').parentNode.insertBefore(box, el('msg').nextSibling);
+  }
+  if(!dbReal || !/^\s*(SELECT|WITH)\s/i.test(sql || '')){
+    box.style.display = 'none';
+    return;
+  }
+  try{
+    var res = dbReal.exec(sql);
+    if(!res.length){
+      box.innerHTML = '<b>RESULTADO</b><br>Sin filas';
+      box.style.display = 'block';
+      return;
+    }
+    var h = '<b>RESULTADO</b><table style="border-collapse:collapse;margin-top:6px"><tr>';
+    res[0].columns.forEach(function(c){
+      h += '<th style="border:1px solid #00ff9d;padding:2px 6px;text-align:left">' + c + '</th>';
+    });
+    h += '</tr>';
+    res[0].values.forEach(function(f){
+      h += '<tr>';
+      f.forEach(function(v){
+        h += '<td style="border:1px solid #555;padding:2px 6px">' + (v === null ? 'NULL' : v) + '</td>';
+      });
+      h += '</tr>';
+    });
+    box.innerHTML = h + '</table>';
+    box.style.display = 'block';
+  }catch(e){
+    box.innerHTML = '<b>RESULTADO</b><br>ERROR: ' + e.message;
+    box.style.display = 'block';
+  }
 }
 function compararReal(userSQL, correctaSQL){
   if(!sqlListo || !dbReal) return null;
