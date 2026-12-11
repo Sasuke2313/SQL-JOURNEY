@@ -2294,6 +2294,47 @@ function sacarId(x){
   return parseInt(String(x || '').replace(/\D/g, ''), 10) || 0;
 }
 
+// Historial de diarias por fecha
+function registrarDiariaHoy(score){
+  var h = {};
+  try{ h = JSON.parse(localStorage.getItem('diariaHistorial_sqljourney') || '{}'); }catch(e){}
+  var d = new Date();
+  var clave = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+  if(!h[clave] || score > h[clave]) h[clave] = score;
+  localStorage.setItem('diariaHistorial_sqljourney', JSON.stringify(h));
+}
+// Pinta el calendario del mes
+function pintarCalendario(){
+  var box = el('calendarioBox');
+  if(!box) return;
+  var h = {};
+  try{ h = JSON.parse(localStorage.getItem('diariaHistorial_sqljourney') || '{}'); }catch(e){}
+  var hoy = new Date(), anio = hoy.getFullYear(), mes = hoy.getMonth();
+  var dias = new Date(anio, mes+1, 0).getDate();
+  var nombres = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  var html = '<div style="margin-top:10px">📅 ' + nombres[mes] + ' ' + anio + '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px">';
+  for(var dia = 1; dia <= dias; dia++){
+    var clave = anio + '-' + (mes+1) + '-' + dia;
+    var marca = '·', color = '#333';
+    if(h[clave] !== undefined){ marca = h[clave] >= 5 ? '✅' : '❌'; color = h[clave] >= 5 ? '#00ff9d' : '#ff3860'; }
+    else if(dia < hoy.getDate()){ marca = '✖'; color = '#555'; }
+    if(dia === hoy.getDate()) color = '#ffe600';
+    html += '<div style="border:1px solid ' + color + ';padding:4px;text-align:center;font-size:12px">' + dia + '<br>' + marca + '</div>';
+  }
+  box.innerHTML = html + '</div></div>';
+}
+// Enganches del calendario, no tocar
+if(typeof terminarDiaria === 'function' && !terminarDiaria._cal){
+  var _terminarDiariaOrig = terminarDiaria;
+  terminarDiaria = function(){ registrarDiariaHoy(diariaScore); _terminarDiariaOrig(); pintarCalendario(); };
+  terminarDiaria._cal = true;
+}
+if(typeof mostrarDiariaBox === 'function' && !mostrarDiariaBox._cal){
+  var _mostrarDiariaBoxOrig = mostrarDiariaBox;
+  mostrarDiariaBox = function(){ _mostrarDiariaBoxOrig(); pintarCalendario(); };
+  mostrarDiariaBox._cal = true;
+}
+
 // Avanza a siguiente ejercicio
 function siguiente(){
   if(examenActivo) return siguienteExamen();
@@ -2391,7 +2432,6 @@ function checar(val){
       var inp = el('inpResp');
       if(inp){
         inp.value = '';
-        // Regresa foco al input
         setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 50);
       }
     }
@@ -2400,11 +2440,12 @@ function checar(val){
   actualizarBurbujaRacha();
 }
 
+// Avanza segun modo activo
 function intentarSiguiente(){
   if(redencion.activa) return;
   if(!respondido) return;
   if(examenActivo){ siguienteExamen(); return; }
-  if(diariaActiva){ siguienteDiaria(); return; }
+  if(diariaActiva){ diariaIdx++; siguienteDiaria(); return; }
   if(misionActiva){ siguientePasoMision(); return; }
   siguiente();
 }
@@ -2430,6 +2471,7 @@ function repetirEjercicio(){
   forzado = idActual;
   siguiente();
 }
+pintarCalendario();
 // Disclaimers por brinco de concepto
 var DISCLAIMERS = {
   joins: {
