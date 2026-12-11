@@ -729,8 +729,14 @@ function terminarDiaria(){
 }
 var PRESTIGIO_DINAMICO = [];
 
-// Inicia examen o prestigio
+// Inicia examen o prestigio, o vuelve a niveles
 function iniciarExamen(){
+  if(window._examenTerminado){
+    window._examenTerminado = false;
+    el('btnExamen').textContent = '📝 INICIAR EXAMEN';
+    siguiente();
+    return;
+  }
   if(examenActivo){ siguienteExamen(); return; }
   if(diariaActiva) return alert('Termina tu misión diaria primero.');
   var deber = Math.floor(nivelesCompletados / 3);
@@ -813,11 +819,12 @@ function checarExamen(val){
 // Termina y premia examen
 function terminarExamen(){
   examenActivo = false;
+  window._examenTerminado = true;
   var paso = examenScore >= examenNecesario;
   el('tema').textContent = '📝 EXAMEN TERMINADO';
   el('pregunta').innerHTML = paso ? '🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: ' + examenScore + '/' + examenTotal : '😢 REPROBASTE<br>Score: ' + examenScore + '/' + examenTotal;
   el('opciones').innerHTML = '<div style="text-align:center;padding:14px;color:#fff">' + (paso ? '¡Eres un monstruo!' : 'Repasalo y vuelve a intentarlo.') + '</div>';
-  el('btnExamen').textContent = '📝 INICIAR EXAMEN';
+  el('btnExamen').textContent = '↩️ VOLVER A NIVELES';
   el('btnPista').disabled = false;
   el('btnPista').textContent = '💡 VER PISTA';
   el('contador').textContent = 'Examen terminado';
