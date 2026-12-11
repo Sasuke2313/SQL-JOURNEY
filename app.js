@@ -2026,6 +2026,26 @@ cte_window: [
 ['limit','insert','update','delete','texto','case','sucio1','cast','subquery','exists','cte_window','proyecto'].forEach(function(k){ if(ORDEN_NIVELES.indexOf(k)===-1) ORDEN_NIVELES.push(k); });
 NOMBRES.limit='Nivel 19: LIMIT (50)'; NOMBRES.insert='Nivel 20: INSERT (50)'; NOMBRES.update='Nivel 21: UPDATE (50)'; NOMBRES.delete='Nivel 22: DELETE (50)'; NOMBRES.texto='Nivel 23: Texto UPPER LOWER (50)'; NOMBRES.case='Nivel 24: CASE WHEN (50)'; NOMBRES.sucio1='Nivel 25: Datos Sucios (50)'; NOMBRES.cast='Nivel 26: CAST + COALESCE (50)'; NOMBRES.subquery='Nivel 27: Subqueries (50)'; NOMBRES.exists='Nivel 28: EXISTS (50)'; NOMBRES.cte_window='Nivel 29: CTE + Window (50)'; NOMBRES.proyecto='Nivel 30: PROYECTO FINAL (50)';
 NIV_TIT.limit='NIVEL 19 - LIMIT'; NIV_TIT.insert='NIVEL 20 - INSERT'; NIV_TIT.update='NIVEL 21 - UPDATE'; NIV_TIT.delete='NIVEL 22 - DELETE'; NIV_TIT.texto='NIVEL 23 - TEXTO'; NIV_TIT.case='NIVEL 24 - CASE WHEN'; NIV_TIT.sucio1='NIVEL 25 - DATOS SUCIOS'; NIV_TIT.cast='NIVEL 26 - CAST + COALESCE'; NIV_TIT.subquery='NIVEL 27 - SUBQUERIES'; NIV_TIT.exists='NIVEL 28 - EXISTS'; NIV_TIT.cte_window='NIVEL 29 - CTE + WINDOW'; NIV_TIT.proyecto='NIVEL 30 - PROYECTO FINAL';
+// ===== TABLITAS VISUALES DESDE JOINS =====
+var TABLAS_NIVEL = {
+  joins:'<b>players</b> id|nickname|guild_id<br>1|Nuevo|1<br>2|Pro|NULL<br><b>matches</b> player_id|score<br>1|100<br>1|200<br><b>guilds</b> id|name<br>1|Dragon<br><i>matches.player_id apunta a players.id<br>players.guild_id apunta a guilds.id<br>INNER: Pro desaparece. LEFT: Pro se queda con NULL.</i>',
+  union:'<b>gods</b> nickname|level<br>Zeus|99<br><b>champions</b> nickname|level<br>Campeon|30<br><i>UNION apila una tabla abajo de la otra.<br>Las columnas tienen que coincidir.</i>',
+  autojoin:'<b>assassins</b> id|nickname|mentor_id<br>1|Maestro|NULL<br>2|Sombra|1<br>3|Novato|1<br><i>mentor_id apunta a id de la misma tabla.<br>a = el asesino, b = su mentor.</i>'
+};
+['groupby','having','orderby','limit','insert','update','delete','texto','case','sucio1','cast','subquery','exists','cte_window','proyecto'].forEach(function(k){ TABLAS_NIVEL[k] = TABLAS_NIVEL.joins + '<br><b>assassins</b> id|nickname|mentor_id<br>1|Maestro|NULL<br>2|Sombra|1'; });
+function mostrarTablasNivel(nn){
+  var box = el('tablasBox');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'tablasBox';
+    box.style.cssText = 'background:#000;border:1px solid #00e5ff;color:#fff;font-family:monospace;font-size:12px;line-height:1.5;padding:8px;margin:8px 0;text-align:left;white-space:pre-wrap';
+    var preg = el('pregunta');
+    preg.parentNode.insertBefore(box, preg);
+  }
+  if(!TABLAS_NIVEL[nn]){ box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  box.innerHTML = '<button onclick="var d=document.getElementById(\'tablasDetalle\');d.style.display=d.style.display===\'none\'?\'block\':\'none\'" style="background:#00e5ff;border:0;padding:4px 8px;font-family:monospace">📋 VER TABLAS</button><div id="tablasDetalle" style="display:none;margin-top:6px">' + TABLAS_NIVEL[nn] + '</div>';
+}
 // ===== GEN - Elige que pregunta sale =====
 function gen(nn, id){
   var arr = PASOS_POR_NIVEL[nn] || PASOS_POR_NIVEL['intro'];
@@ -2158,7 +2178,7 @@ function sacarId(x){
   return parseInt(String(x || '').replace(/\D/g, ''), 10) || 0;
 }
 // Avanza a siguiente ejercicio
-function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';renderOpciones(false);guardar();}
+function siguiente(){if(examenActivo)return siguienteExamen();if(diariaActiva)return siguienteDiaria();if(misionActiva)return siguientePasoMision();respondido=false;el('msg').textContent='';el('ayudaBox').style.display='none';el('esquemaBox').style.display='none';if(el('pythonBox')) el('pythonBox').style.display='none';const btnPista=el('btnPista');btnPista.disabled=false;btnPista.textContent='💡 VER PISTA';const cur=nivelActual;const nn=cur==='maestro'?Object.keys(NIV_TIT)[Math.floor(Math.random()*Object.keys(NIV_TIT).length)]:cur;el('tema').textContent=(cur==='maestro'?'👑 MAESTRO - '+NIV_TIT[nn]:NIV_TIT[cur])+' - Llevas '+(progresoNivel[nn]||0)+'/50';el('contador').textContent='Ejercicio '+((progresoNivel[nn]||0)+1)+' / 50';el('barra').style.width=((progresoNivel[nn]||0)/50*100)+'%';idActual=(progresoNivel[nn]||0);idActualGlobal=idActual;ejercicioActual=idActual;const g=gen(nn,idActual);resp=respReal=g.resp;modo=g.modo;window._lastOpts=g.opts||null;el('pregunta').innerHTML=g.q;el('ayuda').textContent=g.h||'';mostrarTablasNivel(nn);renderOpciones(false);guardar();}
 
 // Revisa respuesta de nivel
 function checar(val){
