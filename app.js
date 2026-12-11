@@ -2188,10 +2188,10 @@ function renderOpciones(esExamen){
       b.className = 'opt';
       b.textContent = (letras[i] || '') + ') ' + o;
       b.disabled = respondido;
-      // Checa opción y bloquea botones
+      // Checa opción, bloquea solo errada
       b.onclick = () => {
         if(respondido) return;
-        box.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; });
+        if(norm(o) !== norm(respReal)) b.disabled = true;
         checarActual(o);
       };
       box.appendChild(b);
@@ -2239,7 +2239,6 @@ function renderOpciones(esExamen){
   // Enfoca input al pintar
   setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
 }
-
 // Saca ID numérico limpio
 function sacarId(x){
   if(typeof x === 'number') return x;
