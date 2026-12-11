@@ -90,7 +90,7 @@
 <button class="btnDiaria" id="btnDiaria" onclick="iniciarDiaria()">📅 MISIÓN DIARIA</button>
 <button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
 
-<!-- SELECTOR CORREGIDO: 30 niveles, JOIN en el 20 -->
+<!-- SELECTOR CORREGIDO: 30 niveles reales, igual que los bancos -->
 <select id="nivel" onchange="cambiarNivel()">
 <option value="intro">Nivel 1: Introducción (50)</option>
 <option value="distinct">Nivel 2: DISTINCT (50)</option>
@@ -104,13 +104,13 @@
 <option value="math">Nivel 10: Operadores (50)</option>
 <option value="round">Nivel 11: ROUND (50)</option>
 <option value="fechas">Nivel 12: Fechas (50)</option>
-<option value="limit">Nivel 13: LIMIT / OFFSET (50)</option>
+<option value="orderby">Nivel 13: ORDER BY + LIMIT (50)</option>
 <option value="agregados">Nivel 14: COUNT SUM AVG (50)</option>
 <option value="groupby">Nivel 15: GROUP BY (50)</option>
 <option value="having">Nivel 16: HAVING (50)</option>
-<option value="orderby">Nivel 17: ORDER BY (50)</option>
-<option value="texto">Nivel 18: Texto y CASE (50)</option>
-<option value="nulos">Nivel 19: NULL y CAST (50)</option>
+<option value="texto">Nivel 17: Texto (50)</option>
+<option value="case">Nivel 18: CASE (50)</option>
+<option value="cast">Nivel 19: NULL y CAST (50)</option>
 <option value="joins">Nivel 20: JOINs (50)</option>
 <option value="autojoin">Nivel 21: AUTOJOIN (50)</option>
 <option value="union">Nivel 22: UNION (50)</option>
@@ -230,6 +230,6 @@ setTimeout(function(){
   }
 }, 5000);
 </script>
-<script defer src="app.js?v=6" onerror="document.getElementById('pregunta').textContent='⚠️ ERROR: No se encontró app.js - Revisa que el archivo exista y se llame app.js'"></script>
+<script defer src="app.js?v=7" onerror="document.getElementById('pregunta').textContent='⚠️ ERROR: No se encontró app.js - Revisa que el archivo exista y se llame app.js'"></script>
 </body>
 </html>
