@@ -2690,18 +2690,14 @@ function envolverChecar(nombre){
 setTimeout(function(){ envolverChecar('checar'); envolverChecar('checarMision'); envolverChecar('checarExamen'); envolverChecar('checarDiaria'); }, 500);
 
 // 7. MODO LIBRE
+// Abre modo libre usando cascarón HTML
 function abrirModoLibre(){
   if(!sqlListo){ iniciarSQLReal(); return alert('🧪 MODO LIBRE esta cargando sql.js, espera 2 seg y dale otra vez.'); }
-  var viejo=el('modoLibreBox'); if(viejo) viejo.remove();
-  var box=document.createElement('div'); box.id='modoLibreBox';
-  box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10000;display:flex;align-items:center;justify-content:center;padding:12px';
-  box.innerHTML='<div style="background:#111;border:2px solid #00ff9d;padding:16px;width:100%;max-width:520px;border-radius:12px;color:#fff;text-align:left">'
-  +'<b>🧪 MODO LIBRE - Motor real sql.js</b><br><span style="font-size:12px;color:#ccc">Escribe lo que quieras, sin calificacion. Prueba, rompe, aprende.</span><br><br>'
-  +'<textarea id="mlInput" rows="3" style="width:100%;background:#000;color:#00ff9d;padding:10px;border:1px solid #333" placeholder="Ej: SELECT * FROM players WHERE guild IS NULL">SELECT * FROM players WHERE guild IS NULL</textarea><br><br>'
-  +'<button class="btn" onclick="correrModoLibre()">▶ CORRER</button> <button class="btn" onclick="document.getElementById(\'modoLibreBox\').remove()">✖ CERRAR</button><br><br>'
-  +'<div id="mlOut" style="background:#000;padding:10px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;border:1px solid #333">Resultado aqui...</div><br>'
-  +'<div id="mlPy" style="font-size:12px;color:#00ff9d;word-break:break-word"></div></div>';
-  document.body.appendChild(box);
+  el('modoLibreBox').style.display = 'flex';
+}
+// Cierra modo libre
+function cerrarModoLibre(){
+  el('modoLibreBox').style.display = 'none';
 }
 // Ejecuta SQL real y devuelve texto
 function ejecutarReal(sql){
@@ -2726,6 +2722,39 @@ function correrModoLibre(){
   el('mlOut').textContent=out||'Sin resultado';
   el('mlPy').textContent='🐍 '+pythonDe(sql);
 }
+
+// ===== TODOS es 1500 - 30 niveles x 50 =====
+try{
+  var todosNiveles = ORDEN_NIVELES.slice();
+
+  // Normaliza el (50) en nombres
+  todosNiveles.forEach(function(k){
+    if(NOMBRES[k]){
+      NOMBRES[k] = NOMBRES[k].replace(/\(\d+\)/,' (50)').replace(' (50) (50)',' (50)');
+    }
+  });
+  NOMBRES.maestro = '👑 Maestro: 1500 - TODOS';
+
+  var sel = el('nivel');
+  if(sel){
+    // Quita opciones que ya no existen
+    for(var i=sel.options.length-1;i>=0;i--){
+      var v = sel.options[i].value;
+      if(v !== 'maestro' && todosNiveles.indexOf(v) === -1) sel.remove(i);
+    }
+
+    // Agrega niveles que falten en selector
+    todosNiveles.forEach(function(k){
+      var existe = false;
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value === k) existe = true; }
+      if(!existe){
+        var o = document.createElement('option');
+        o.value = k;
+        o.text = NOMBRES[k] || k;
+        sel.appendChild(o);
+      }
+    });
+
     // Ordena selector según ORDEN_NIVELES
     todosNiveles.forEach(function(k){
       for(var i=0;i<sel.options.length;i++){
@@ -2767,7 +2796,6 @@ function cerrarQueEsSQL(){
   var m = document.getElementById('modalQueEsSQL');
   if(m) m.style.display = 'none';
 }
-
 // --- TUTORIAL 5 PASOS ---
 // Muestra tutorial usando cascarón HTML
 function mostrarTutorial(forzado){
