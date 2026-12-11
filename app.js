@@ -2178,15 +2178,16 @@ function _tabla(nombre, cols, filas){
   return h + '</table></div>';
 }
 // Mismos datos que la base real
-var _T_PLAYERS = _tabla('players', ['id','nickname','level','guild_id','referido_id'], [[1,'Nuevo',20,1,'NULL'],[2,'Pro',15,'NULL',1],[3,'Kai',8,3,1],[4,'Luna',22,1,'NULL'],[6,'Zoe',12,2,4],[8,'Ana',18,1,4]]);
-var _T_MATCHES = _tabla('matches', ['id','player_id','score','fecha'], [[1,1,100,'2024-01-01'],[2,1,200,'2024-02-01'],[3,3,80,'2024-03-01'],[4,4,200,'2024-04-01'],[5,6,90,'2024-05-01']]);
+var _T_PLAYERS = _tabla('players', ['id','nickname','level','guild_id','referido_id','created_at'], [[1,'Nuevo',20,1,'NULL','2024-01-01'],[2,'Pro',15,'NULL',1,'2024-02-01'],[3,'Kai',8,3,1,'2024-03-01'],[4,'Luna',22,1,'NULL','2024-01-15'],[5,'Max','NULL','NULL','NULL','NULL'],[6,'Zoe',12,2,4,'2024-04-01'],[7,'NULL',5,1,'NULL','2024-05-01'],[8,'Ana',18,1,4,'2023-12-01']]);
+var _T_MATCHES = _tabla('matches', ['id','player_id','score','fecha'], [[1,1,100,'2024-01-15'],[2,1,200,'2024-02-15'],[3,3,80,'2024-03-15'],[4,4,200,'2024-01-20'],[5,6,90,'2024-04-20']]);
 var _T_GUILDS  = _tabla('guilds', ['id','name'], [[1,'Nova'],[2,'Rex'],[3,'Kai'],[4,'Dragon'],[5,'Vacio']]);
-var _T_WARRIORS = _tabla('warriors', ['id','nickname','level','power','guild_id'], [[1,'Tanque',10,80,1],[4,'Luna',22,110,1],[6,'Boss',20,100,'NULL']]);
-var _T_ASSASSINS = _tabla('assassins', ['id','nickname','level','mentor_id','guild_id'], [[1,'Maestro',30,'NULL',1],[2,'Sombra',18,1,1],[3,'Novato',5,1,'NULL']]);
+var _T_WARRIORS = _tabla('warriors', ['id','nickname','level','power','guild_id'], [[1,'Tanque',10,80,1],[2,'Rex',15,80,2],[3,'Kai',8,40,3],[4,'Luna',22,110,1],[5,'Max',5,'NULL','NULL'],[6,'Boss',20,100,'NULL']]);
+var _T_ASSASSINS = _tabla('assassins', ['id','nickname','level','mentor_id','guild_id'], [[1,'Maestro',30,'NULL',1],[2,'Sombra',18,1,1],[3,'Novato',5,1,'NULL'],[4,'Ghost',15,1,2]]);
 var _T_GODS = _tabla('gods', ['id','nickname','level'], [[1,'Zeus',99],[2,'Hades',95],[3,'Nuevo',50]]);
 var _T_CHAMPIONS = _tabla('champions', ['id','nickname','level'], [[1,'Campeon',30],[2,'Leyenda',25],[3,'Nuevo',20],[4,'Luna',22]]);
 var _T_TODAS = _T_PLAYERS + _T_MATCHES + _T_GUILDS + _T_WARRIORS + _T_ASSASSINS + _T_GODS + _T_CHAMPIONS;
 var TABLAS_NIVEL = {
+  diaria: _T_PLAYERS + _T_GUILDS,
   joins: _T_PLAYERS + _T_GUILDS + _T_MATCHES,
   autojoin: _T_ASSASSINS + _T_PLAYERS,
   union: _T_GODS + _T_CHAMPIONS + _T_PLAYERS + _T_WARRIORS
