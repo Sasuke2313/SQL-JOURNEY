@@ -65,17 +65,15 @@
   <br><small>Si la pasas te quedas con la mitad de tu racha. Si la fallas, a 0. Solo 1 vez por racha.</small>
 </div>
 
+<!-- ESQUEMA CORREGIDO: el real de los bancos -->
 <div class="esquema" id="esquemaBox">📂 <b>TU BASE DE DATOS</b><br>
-<span>players</span> (id, nickname, level, xp, created_at)<br>
-<span>warriors</span> (id, nickname, power, guild)<br>
-<span>weapons</span> (id, name, damage, rarity)<br>
-<span>matches</span> (id, player_id, score, result, played_at)<br>
-<span>gods</span> (id, nickname, pantheon, power)<br>
-<span>champions</span> (id, nickname, role, power)<br>
-<span>heroes</span> (id, nickname, class, level)<br>
-<span>assassins</span> (id, nickname, mentor_id, stealth)<br>
-<span>bosses</span> (id, name, hp, dungeon)<br>
-<span>quests</span> (id, title, reward, difficulty)</div>
+<span>players</span> (id, nickname, level, guild_id, referido_id, created_at)<br>
+<span>warriors</span> (id, nickname, level, power, guild_id)<br>
+<span>assassins</span> (id, nickname, level, mentor_id, guild_id)<br>
+<span>guilds</span> (id, name)<br>
+<span>matches</span> (id, player_id, score, fecha)<br>
+<span>champions</span> (id, nickname, level)<br>
+<span>gods</span> (id, nickname, level)</div>
 
 <!-- CARD CORREGIDA: PYTHON ARRIBA, BARRITA 8/50 ARRIBA DEL MODO LIBRE, MODO LIBRE ABAJO - SOLO 1 BOTON -->
 <div class="card"><span class="tag" id="tema">NIVEL 1</span><h2 class="nocopy" id="pregunta">CARGANDO JUEGO...</h2>
@@ -92,12 +90,13 @@
 <button class="btnDiaria" id="btnDiaria" onclick="iniciarDiaria()">📅 MISIÓN DIARIA</button>
 <button class="btnReset" onclick="resetear()">🔄 RESETEAR MAZO</button></div>
 
+<!-- SELECTOR CORREGIDO: 30 niveles, JOIN en el 20 -->
 <select id="nivel" onchange="cambiarNivel()">
-<option value="intro">Nivel 1: Introduccion (50)</option>
+<option value="intro">Nivel 1: Introducción (50)</option>
 <option value="distinct">Nivel 2: DISTINCT (50)</option>
 <option value="where">Nivel 3: WHERE (50)</option>
 <option value="combo">Nivel 4: AND OR NOT (50)</option>
-<option value="paren">Nivel 5: Parentesis (50)</option>
+<option value="paren">Nivel 5: Paréntesis (50)</option>
 <option value="in">Nivel 6: IN / NOT IN (50)</option>
 <option value="between">Nivel 7: BETWEEN / NOT BETWEEN (50)</option>
 <option value="like">Nivel 8: LIKE / NOT LIKE (50)</option>
@@ -105,28 +104,28 @@
 <option value="math">Nivel 10: Operadores (50)</option>
 <option value="round">Nivel 11: ROUND (50)</option>
 <option value="fechas">Nivel 12: Fechas (50)</option>
-<option value="joins">Nivel 13: JOINs (50)</option>
-<option value="union">Nivel 14: UNION (50)</option>
-<option value="autojoin">Nivel 15: AUTOJOIN (50)</option>
-<option value="groupby">Nivel 16: GROUP BY (50)</option>
-<option value="having">Nivel 17: HAVING (50)</option>
-<option value="orderby">Nivel 18: ORDER BY (50)</option>
-<option value="limit">Nivel 19: LIMIT (50)</option>
-<option value="agregados">Nivel 20: COUNT SUM AVG (50)</option>
-<option value="texto">Nivel 21: Texto UPPER LOWER (50)</option>
-<option value="case">Nivel 22: CASE WHEN (50)</option>
-<option value="nulos">Nivel 23: NULL COALESCE (50)</option>
-<option value="cast">Nivel 24: CAST (50)</option>
-<option value="subquery">Nivel 25: Subqueries (50)</option>
-<option value="exists">Nivel 26: EXISTS (50)</option>
-<option value="cte">Nivel 27: WITH CTE (50)</option>
-<option value="window">Nivel 28: Window ROW_NUMBER (50)</option>
-<option value="crud">Nivel 29: INSERT UPDATE DELETE + Sucio (50)</option>
+<option value="limit">Nivel 13: LIMIT / OFFSET (50)</option>
+<option value="agregados">Nivel 14: COUNT SUM AVG (50)</option>
+<option value="groupby">Nivel 15: GROUP BY (50)</option>
+<option value="having">Nivel 16: HAVING (50)</option>
+<option value="orderby">Nivel 17: ORDER BY (50)</option>
+<option value="texto">Nivel 18: Texto y CASE (50)</option>
+<option value="nulos">Nivel 19: NULL y CAST (50)</option>
+<option value="joins">Nivel 20: JOINs (50)</option>
+<option value="autojoin">Nivel 21: AUTOJOIN (50)</option>
+<option value="union">Nivel 22: UNION (50)</option>
+<option value="subquery">Nivel 23: Subqueries + EXISTS (50)</option>
+<option value="cte">Nivel 24: WITH CTE (50)</option>
+<option value="window">Nivel 25: Window ROW_NUMBER (50)</option>
+<option value="insert">Nivel 26: INSERT (50)</option>
+<option value="update">Nivel 27: UPDATE (50)</option>
+<option value="delete">Nivel 28: DELETE (50)</option>
+<option value="sucios">Nivel 29: Datos Sucios (50)</option>
 <option value="proyecto">Nivel 30: PROYECTO FINAL (50)</option>
 <option value="maestro">👑 Maestro: 1500 - TODOS</option></select>
 
 <!-- SEO ACHICADO: SIN COMO JUGAR Y SIN REDENCION, YA ESTAN EN EL TUTORIAL -->
-<div class="seo nocopy"><b>>> GUÍA RÁPIDA:</b><br><b>EXAMEN:</b> 10 preguntas, 7/10 para pasar. <b>PRESTIGIO:</b> Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos.<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18) + 1 LEGEND (Nivel 19) + 1 DBA (Nivel 27) + 1 ROOT (Nivel 29) = 16 MISIONES. Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. 1 gratis al día. ¿Quieres otra el mismo día? Max 2 re-rolls, 50 XP cada uno, con preguntas nuevas. Los re-rolls SÍ dan +50 XP si pasas, pero NO cuentan en el contador de diarias.<br><br><b>ORDEN:</b> SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🎨 TEMAS:</b> 12 temas, 200 XP a 1200 XP. Se compran una vez y quedan tuyos para siempre.</div>
+<div class="seo nocopy"><b>>> GUÍA RÁPIDA:</b><br><b>EXAMEN:</b> 10 preguntas, 7/10 para pasar. <b>PRESTIGIO:</b> Proyecto de 15 pasos solo con los 5 niveles que hiciste, 11/15. En PRESTIGIO se muestra tu base de datos.<br><br><b>MISIONES:</b> 5 RECLUTA (Nivel 10) + 5 GREMIO (Nivel 15) + 3 JEFE FINAL (Nivel 18) + 1 LEGEND (Nivel 19) + 1 DBA (Nivel 27) + 1 ROOT (Nivel 29) = 16 MISIONES. Casos de vida real con skin de juego. Te preparan para entrevistas.<br><br><b>MISIÓN DIARIA:</b> 7 pasos, 5/7 para pasar, +50 XP. Solo usa tus niveles guardados. 1 gratis al día. ¿Quieres otra el mismo día? Max 2 re-rolls, 50 XP cada uno, con preguntas nuevas. Los re-rolls SÍ dan +50 XP si pasas, pero NO cuentan en el contador de diarias.<br><br><b>ORDEN:</b> SELECT - FROM - JOIN - WHERE - GROUP BY - HAVING - ORDER BY - LIMIT<br><br><b>PRESTIGIOS:</b> 1=HELLO WORLD | 2=PRIMER COMMIT | 3=SELECT SUPREMO | 4=WHERE LEGENDARIO | 5=INDEX INDESTRUCTIBLE | 6=PRIMARY KEY | 7=FOREIGN KEY MASTER | 8=INNER JOIN ELITE | 9=DBA | 10=ROOT ACCESS ETERNO | 11=KERNEL OVERLORD | 12=DIOS DEL SQL<br><br><b>🎨 TEMAS:</b> 12 temas, 200 XP a 1200 XP. Se compran una vez y quedan tuyos para siempre.</div>
 <div class="footer"><b>Hecho por Christian Lagunes</b><br>© 2026 Christian Lagunes - SQL Journey Arcade<br><small>Licencia CC BY-NC-ND 4.0 - Prohibido copiar, vender o modificar sin permiso.</small></div>
 
 <div id="statsModal" class="modalStats" onclick="if(event.target===this) cerrarStats()">
@@ -207,6 +206,6 @@ setTimeout(function(){
   }
 }, 5000);
 </script>
-<script defer src="app.js?v=3" onerror="document.getElementById('pregunta').textContent='⚠️ ERROR: No se encontró app.js - Revisa que el archivo exista y se llame app.js'"></script>
+<script defer src="app.js?v=4" onerror="document.getElementById('pregunta').textContent='⚠️ ERROR: No se encontró app.js - Revisa que el archivo exista y se llame app.js'"></script>
 </body>
 </html>
