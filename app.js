@@ -2406,7 +2406,7 @@ var DISCLAIMERS = {
       '<p>Regla: los dos SELECT deben traer el mismo número de columnas.</p>' +
       '<p>UNION quita repetidos. UNION ALL los deja.</p>'
   },
-  cast: {
+  nulos: {
     titulo: '⚠️ Antes de convertir, conoce los tipos.',
     cuerpo: '<p>Cada dato tiene tipo. En SQLite son 5: <b>NULL</b> vacío, <b>INTEGER</b> entero, <b>REAL</b> decimal, <b>TEXT</b> texto y <b>BLOB</b> binario.</p>' +
       '<p><code>CAST(level AS TEXT)</code> lo vuelve texto. <code>CAST(score AS REAL)</code> lo vuelve decimal.</p>' +
