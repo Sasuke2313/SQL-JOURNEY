@@ -1,11 +1,11 @@
-// ===== SQL JOURNEY - PARTE 1/4 =====
 function norm(s){
   if(!s) return '';
   return String(s).toLowerCase().replace(/;/g,'').replace(/"/g,"'").replace(/\s+/g,' ').replace(/\s*([(),=<>!]+)\s*/g,'$1').trim();
 }
 // Normaliza SQL para comparar
 function normalizarSQL(s){ return norm(s); }
-var ORDEN_NIVELES=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','limit','agregados','groupby','having','orderby','texto','nulos','joins','autojoin','union','subquery','cte','window','insert','update','delete','sucios','proyecto'];
+// Orden real de niveles, igual que los bancos
+var ORDEN_NIVELES=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','orderby','agregados','groupby','having','texto','case','cast','joins','autojoin','union','subquery','cte','window','insert','update','delete','sucios','proyecto'];
 var progresoNivel={};
 try{ progresoNivel=JSON.parse(localStorage.getItem('progresoNivel_sqljourney')||'{}')||{}; }catch(e){ progresoNivel={}; }
 var idActualGlobal=parseInt(lsGet('ejercicio_sqljourney'))||0;
@@ -14,12 +14,19 @@ let temasComprados=['base'];
 try{ temasComprados=JSON.parse(localStorage.getItem('temas_sqljourney')||'["base"]')||['base']; }catch(e){ temasComprados=['base']; }
 let temaPendiente=null;
 let nivelActual=localStorage.getItem('nivel_sqljourney')||'intro';
+// Migra niveles viejos que ya no existen
+if(nivelActual==='limit') nivelActual='orderby';
+if(nivelActual==='nulos') nivelActual='cast';
+if(nivelActual==='crud') nivelActual='insert';
 if(ORDEN_NIVELES.indexOf(nivelActual)===-1 && nivelActual!=='maestro') nivelActual='intro';
 let nivel=nivelActual;
 const PRECIOS_TEMA = { base:0, matrix:200, gameboy:300, fontanero:400, erizo:500, castillo:600, comepuntos:700, invasor:800, burbuja:900, bloques:1000, leyenda:1100, cazador:1200 };
+// Aplica tema guardado al body
 function aplicarTema(){document.body.setAttribute('data-tema', temaActual);let sel = document.getElementById('selectorTema');
   if(sel) sel.value = temaActual;}
+// Cambia tema si ya lo compró
 function cambiarTema(nuevo){if(!temasComprados.includes(nuevo)){temaPendiente = nuevo;alert('🔒 Ese tema cuesta ' + PRECIOS_TEMA[nuevo] + ' XP. Dale al botón 🛒 para comprarlo.');return;}temaPendiente = null;temaActual = nuevo;localStorage.setItem('tema_sqljourney', temaActual);aplicarTema();}
+// Compra tema con XP
 function comprarTema(){
   let sel = temaPendiente || document.getElementById('selectorTema').value;
   if(temasComprados.includes(sel)) return alert('✅ Ya tienes ese tema, solo selecciónalo.');
