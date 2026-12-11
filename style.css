@@ -149,3 +149,16 @@ body[data-tema="cazador"] select{border-color:#ff1a1a;color:#ff6a00}
 /* ===== MODO LIBRE + PYTHON - ACORDE A DEMAS BOTONES ===== */
 .btnLibre{width:100%;padding:14px;background:#00ff9d;color:#000;border:none;font-family:'Press Start 2P',cursive;font-size:11px;cursor:pointer;margin-top:10px}
 #pythonBox{display:none;margin-top:8px;padding:8px;background:#0a0a0a;border:1px solid #00ff9d;color:#00ff9d;font-size:12px;line-height:1.6;text-align:left;word-break:break-word}
+/* ===== CALENDARIO DE LA DIARIA ===== */
+.calendarioBox{font-size:11px;padding:6px;color:#fff}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.calDia{border:1px solid #333;padding:4px;text-align:center;font-size:12px}
+.calOk{border-color:#00ff9d}
+.calMal{border-color:#ff3860}
+.calFalta{border-color:#555}
+.calHoy{border-color:#ffe600}
+/* ===== TABLA DE RESULTADOS: CAJA NEGRA IGUAL QUE VER TABLAS, CENTRADA ===== */
+.resultadoBox{display:none;background:#000;border:3px solid #00e5ff;box-shadow:4px 4px 0 #ff00ff;padding:10px;margin:10px auto;overflow-x:auto;max-width:100%;text-align:center;color:#fff}
+.resultadoBox table{border-collapse:collapse;white-space:nowrap;font-size:12px;margin:0 auto}
+.resultadoBox th,.resultadoBox td{border:1px solid #00e5ff;padding:4px 6px;text-align:left}
+.resultadoBox th{color:#00e5ff}
