@@ -2036,15 +2036,6 @@ sucios: [
   {q:"CTE <b>ranked</b> con <b>a.nickname AS assassin, b.nickname AS mentor, a.level, ROW_NUMBER() OVER (PARTITION BY a.mentor_id ORDER BY a.level DESC) AS rn</b> assassins a LEFT JOIN assassins b pegando <b>a.mentor_id = b.id</b>, luego muestra * de ranked donde <b>rn = 1</b> ORDER BY <b>level DESC</b>. Tipea:",r:"WITH ranked AS (SELECT a.nickname AS assassin, b.nickname AS mentor, a.level, ROW_NUMBER() OVER (PARTITION BY a.mentor_id ORDER BY a.level DESC) AS rn FROM assassins a LEFT JOIN assassins b ON a.mentor_id = b.id) SELECT * FROM ranked WHERE rn = 1 ORDER BY level DESC",h:"AUTOJOIN window final"},
   {q:"BOSS FINAL: CTE <b>resumen</b> con <b>player_id, SUM(score) AS total</b> de matches GROUP BY <b>player_id</b>, CTE <b>ranked</b> con <b>players.nickname, guilds.name AS gremio, resumen.total, ROW_NUMBER() OVER (PARTITION BY players.guild_id ORDER BY resumen.total DESC) AS rn</b> de players INNER JOIN resumen pegando <b>resumen.player_id = players.id</b> LEFT JOIN guilds pegando <b>players.guild_id = guilds.id</b>, luego muestra <b>nickname, gremio, total</b> de ranked donde <b>rn = 1</b> ORDER BY <b>total DESC</b>. Tipea:",r:"WITH resumen AS (SELECT player_id, SUM(score) AS total FROM matches GROUP BY player_id), ranked AS (SELECT players.nickname, guilds.name AS gremio, resumen.total, ROW_NUMBER() OVER (PARTITION BY players.guild_id ORDER BY resumen.total DESC) AS rn FROM players INNER JOIN resumen ON resumen.player_id = players.id LEFT JOIN guilds ON players.guild_id = guilds.id) SELECT nickname, gremio, total FROM ranked WHERE rn = 1 ORDER BY total DESC",h:"BOSS FINAL"}
 ],
-};
-// Nombres del 19 al 30
-['agregados','nulos','cte','window','crud'].forEach(function(k){
-  var i = ORDEN_NIVELES.indexOf(k);
-  if(i !== -1) ORDEN_NIVELES.splice(i, 1);
-});
-['limit','insert','update','delete','texto','case','sucio1','cast','subquery','exists','cte_window','proyecto'].forEach(function(k){ if(ORDEN_NIVELES.indexOf(k)===-1) ORDEN_NIVELES.push(k); });
-NOMBRES.limit='Nivel 19: LIMIT (50)'; NOMBRES.insert='Nivel 20: INSERT (50)'; NOMBRES.update='Nivel 21: UPDATE (50)'; NOMBRES.delete='Nivel 22: DELETE (50)'; NOMBRES.texto='Nivel 23: Texto UPPER LOWER (50)'; NOMBRES.case='Nivel 24: CASE WHEN (50)'; NOMBRES.sucio1='Nivel 25: Datos Sucios (50)'; NOMBRES.cast='Nivel 26: CAST + COALESCE (50)'; NOMBRES.subquery='Nivel 27: Subqueries (50)'; NOMBRES.exists='Nivel 28: EXISTS (50)'; NOMBRES.cte_window='Nivel 29: CTE + Window (50)'; NOMBRES.proyecto='Nivel 30: PROYECTO FINAL (50)';
-NIV_TIT.limit='NIVEL 19 - LIMIT'; NIV_TIT.insert='NIVEL 20 - INSERT'; NIV_TIT.update='NIVEL 21 - UPDATE'; NIV_TIT.delete='NIVEL 22 - DELETE'; NIV_TIT.texto='NIVEL 23 - TEXTO'; NIV_TIT.case='NIVEL 24 - CASE WHEN'; NIV_TIT.sucio1='NIVEL 25 - DATOS SUCIOS'; NIV_TIT.cast='NIVEL 26 - CAST + COALESCE'; NIV_TIT.subquery='NIVEL 27 - SUBQUERIES'; NIV_TIT.exists='NIVEL 28 - EXISTS'; NIV_TIT.cte_window='NIVEL 29 - CTE + WINDOW'; NIV_TIT.proyecto='NIVEL 30 - PROYECTO FINAL';
 
 // ===== TABLITAS VISUALES DESDE JOINS =====
 // Dibuja una tablita con nombre arriba
