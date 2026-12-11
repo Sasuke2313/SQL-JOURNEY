@@ -728,7 +728,7 @@ function checarDiaria(val){
     : `<span class="bad">❌ INCORRECTA - Correcta era:<br><code>${respReal}</code></span>`;
   actualizarPythonBox();
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
-  if(ok) setTimeout(function(){ if(respondido) intentarSiguiente(); }, 900);
+  setTimeout(function(){ diariaIdx++; siguienteDiaria(); }, 1400);
 }
 // Termina y premia diaria
 function terminarDiaria(){
