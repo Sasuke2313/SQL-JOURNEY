@@ -3,14 +3,18 @@ function norm(s){
   if(!s) return '';
   return String(s).toLowerCase().replace(/;/g,'').replace(/"/g,"'").replace(/\s+/g,' ').replace(/\s*([(),=<>!]+)\s*/g,'$1').trim();
 }
-function normalizarSQL(s){return norm(s);}
-var ORDEN_NIVELES=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','joins','union','autojoin','groupby','having','orderby'];
-var progresoNivel=JSON.parse(localStorage.getItem('progresoNivel_sqljourney')||'{}');
+// Normaliza SQL para comparar
+function normalizarSQL(s){ return norm(s); }
+var ORDEN_NIVELES=['intro','distinct','where','combo','paren','in','between','like','alias','math','round','fechas','limit','agregados','groupby','having','orderby','texto','nulos','joins','autojoin','union','subquery','cte','window','insert','update','delete','sucios','proyecto'];
+var progresoNivel={};
+try{ progresoNivel=JSON.parse(localStorage.getItem('progresoNivel_sqljourney')||'{}')||{}; }catch(e){ progresoNivel={}; }
 var idActualGlobal=parseInt(lsGet('ejercicio_sqljourney'))||0;
 let temaActual=localStorage.getItem('tema_sqljourney')||'base';
-let temasComprados=JSON.parse(localStorage.getItem('temas_sqljourney')||'["base"]');
+let temasComprados=['base'];
+try{ temasComprados=JSON.parse(localStorage.getItem('temas_sqljourney')||'["base"]')||['base']; }catch(e){ temasComprados=['base']; }
 let temaPendiente=null;
 let nivelActual=localStorage.getItem('nivel_sqljourney')||'intro';
+if(ORDEN_NIVELES.indexOf(nivelActual)===-1 && nivelActual!=='maestro') nivelActual='intro';
 let nivel=nivelActual;
 const PRECIOS_TEMA = { base:0, matrix:200, gameboy:300, fontanero:400, erizo:500, castillo:600, comepuntos:700, invasor:800, burbuja:900, bloques:1000, leyenda:1100, cazador:1200 };
 function aplicarTema(){document.body.setAttribute('data-tema', temaActual);let sel = document.getElementById('selectorTema');
@@ -63,17 +67,23 @@ function mostrarRedencion(r){
 function responderRedencion(){var ok=norm(el('redencionInput').value)===norm(redencion.pregunta.r);el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=true;if(ok){racha=Math.floor(redencion.antes/2);alert('🔥 REDENCIÓN LOGRADA! Te quedas en '+racha+' de '+redencion.antes);}else{racha=0;redencion.usada=false;alert('💀 REDENCIÓN FALLIDA. Racha a 0.');}guardar();}
 function cerrarRedencion(){el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=false;racha=0;guardar();}
 
-function el(i){ return document.getElementById(i) }
-function lsGet(k,d){ try{ var v = localStorage.getItem(k); return v === null ? d : v }catch(e){ return d } }
-function lsSet(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+// Busca elemento por id
+function el(i){ return document.getElementById(i); }
+// Lee localStorage con respaldo
+function lsGet(k,d){ try{ var v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }
+// Guarda en localStorage seguro
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 var xp = +lsGet('xp_sqljourney','0') || 0, racha = +lsGet('racha_sqljourney','0') || 0;
 var nivelesCompletados = +lsGet('nivelesCompletados_sqljourney','0') || 0, examenesPasados = +lsGet('examenesPasados_sqljourney','0') || 0;
-var nivelesHechos = []; try{ nivelesHechos = JSON.parse(lsGet('levelsDone_sqljourney','[]')) || [] }catch(e){ nivelesHechos = [] }
-if (nivelesHechos.length !== nivelesCompletados) {
-  nivelesCompletados = nivelesHechos.length;
-  lsSet('nivelesCompletados_sqljourney', nivelesCompletados);
-}
-lsSet('progresoNivel_sqljourney', JSON.stringify(progresoNivel));
+var nivelesHechos = [];
+try{ nivelesHechos = JSON.parse(lsGet('levelsDone_sqljourney','[]')) || []; }catch(e){ nivelesHechos = []; }
+if(!Array.isArray(nivelesHechos)) nivelesHechos = [];
+nivelesHechos = nivelesHechos.filter(function(k, i){
+  return ORDEN_NIVELES.indexOf(k) !== -1 && nivelesHechos.indexOf(k) === i;
+});
+nivelesCompletados = nivelesHechos.length;
+lsSet('levelsDone_sqljourney', JSON.stringify(nivelesHechos));
+lsSet('nivelesCompletados_sqljourney', nivelesCompletados);
 var misionesHechas = []; try{ misionesHechas = JSON.parse(lsGet('misionesDone_sqljourney','[]')) || [] }catch(e){ misionesHechas = [] }
 var PRESTIGIOS = ['SIN PRESTIGIO','1 - HELLO WORLD','2 - PRIMER COMMIT','3 - SELECT SUPREMO','4 - WHERE LEGENDARIO','5 - INDEX INDESTRUCTIBLE','6 - PRIMARY KEY','7 - FOREIGN KEY MASTER','8 - INNER JOIN ELITE','9 - DBA','10 - ROOT ACCESS ETERNO','11 - KERNEL OVERLORD','12 - DIOS DEL SQL'];
 var NOMBRES = {intro:'Nivel 1: Introduccion (50)',distinct:'Nivel 2: DISTINCT (50)',where:'Nivel 3: WHERE (50)',combo:'Nivel 4: AND OR NOT (50)',paren:'Nivel 5: Parentesis (50)',in:'Nivel 6: IN / NOT IN (50)',between:'Nivel 7: BETWEEN / NOT BETWEEN (50)',like:'Nivel 8: LIKE / NOT LIKE (50)',alias:'Nivel 9: AS - Alias (50)',math:'Nivel 10: Operadores (50)',round:'Nivel 11: ROUND (50)',fechas:'Nivel 12: Fechas (50)',joins:'Nivel 13: JOINs (50)',union:'Nivel 14: UNION (50)',autojoin:'Nivel 15: AUTOJOIN (50)',groupby:'Nivel 16: GROUP BY (50)',having:'Nivel 17: HAVING (50)',orderby:'Nivel 18: ORDER BY (50)',maestro:'👑 Maestro: 1500- TODOS'};
@@ -1157,7 +1167,7 @@ orderby: [
   {q:"Muestra * de players LIMIT <b>10</b>. Tipea:",r:"SELECT * FROM players LIMIT 10",h:"LIMIT solo"},
   {q:"BOSS: Muestra <b>nickname, julianday('now') - julianday(created_at) AS dias</b> de players donde <b>level > 10</b> ORDER BY <b>dias DESC</b> LIMIT <b>5</b>. Tipea:",r:"SELECT nickname, julianday('now') - julianday(created_at) AS dias FROM players WHERE level > 10 ORDER BY dias DESC LIMIT 5",h:"BOSS ORDERBY"}
 ],
-  count: [
+  agregados: [
   {q:"TEORÍA 1/10 - Tablas: players(id, nickname, level, guild_id, created_at), warriors(id, nickname, level, power, guild_id), assassins(id, nickname, level, mentor_id, guild_id), champions(id, nickname, level), gods(id, nickname, level), matches(id, player_id, score, fecha). ¿Qué hace COUNT(*)?",r:"Cuenta cuántas filas hay",h:"COUNT cuenta filas"},
   {q:"TEORÍA 2/10 - ¿Qué hace SUM(score)?",r:"Suma todos los valores de score",h:"SUM suma"},
   {q:"TEORÍA 3/10 - ¿Qué hace AVG(score)?",r:"Saca el promedio de score",h:"AVG promedio"},
@@ -1830,56 +1840,57 @@ insert: [
   {q:"Copia a warriors <b>nickname, level, guild_id</b> de assassins donde <b>level > 15</b>. Tipea:",r:"INSERT INTO warriors (nickname, level, guild_id) SELECT nickname, level, guild_id FROM assassins WHERE level > 15",h:"INSERT SELECT"},
   {q:"BOSS: Mete assassin con <b>nickname 'Maestro', level 30, mentor_id NULL, guild_id 1</b> RETURNING <b>id</b>. Tipea:",r:"INSERT INTO assassins (nickname, level, mentor_id, guild_id) VALUES ('Maestro', 30, NULL, 1) RETURNING id",h:"BOSS INSERT"}
 ],
-  insert: [
-  {q:"TEORÍA 1/10 - Tablas: players(id, nickname, level, guild_id, referido_id, created_at), warriors(id, nickname, level, power, guild_id), assassins(id, nickname, level, mentor_id, guild_id), champions(id, nickname, level), gods(id, nickname, level), guilds(id, name), matches(id, player_id, score, fecha). ¿Qué hace INSERT?",r:"Mete un dato nuevo",h:"INSERT mete"},
-  {q:"TEORÍA 2/10 - ¿Cómo es la estructura de INSERT?",r:"INSERT INTO tabla (columnas) VALUES (valores)",h:"INSERT INTO - VALUES"},
-  {q:"TEORÍA 3/10 - ¿Las columnas y valores tienen que coincidir?",r:"Sí, mismo número y mismo orden",h:"Mismo número"},
-  {q:"TEORÍA 4/10 - ¿Texto, números y NULL en VALUES?",r:"Texto con comillas simples, números y NULL sin comillas",h:"'Nuevo', 1, NULL"},
-  {q:"TEORÍA 5/10 - ¿Cómo metes varios de golpe?",r:"VALUES ('Uno', 1), ('Dos', 2)",h:"Varios VALUES"},
-  {q:"TEORÍA 6/10 - ¿Cuál está CORRECTA?",r:"INSERT INTO players (nickname, level) VALUES ('Nuevo', 1);",h:"2 columnas 2 valores"},
-  {q:"TEORÍA 7/10 - ¿Cuál está INCORRECTA?",r:"INSERT INTO players (nickname, level) VALUES ('Nuevo');",h:"Falta un valor"},
-  {q:"TEORÍA 8/10 - ¿Cuál está CORRECTA copiando con SELECT?",r:"INSERT INTO champions (nickname, level) SELECT nickname, level FROM players WHERE level > 20;",h:"INSERT SELECT"},
-  {q:"TEORÍA 9/10 - ¿Cuál está INCORRECTA?",r:"INSERT players (nickname, level) VALUES ('Nuevo', 1);",h:"Falta INTO"},
-  {q:"TEORÍA 10/10 - ¿Cuál está INCORRECTA?",r:"INSERT INTO players (nickname, level) VALUE ('Nuevo', 1);",h:"Es VALUES con S"},
-  {q:"Mete player con <b>nickname 'Nuevo', level 1</b>. Tipea:",r:"INSERT INTO players (nickname, level) VALUES ('Nuevo', 1)",h:"INSERT players"},
-  {q:"Mete player con <b>nickname 'Limpio', level 5, guild_id 1</b>. Tipea:",r:"INSERT INTO players (nickname, level, guild_id) VALUES ('Limpio', 5, 1)",h:"3 columnas"},
-  {q:"Mete player con <b>nickname 'Referido', level 1, referido_id 1</b>. Tipea:",r:"INSERT INTO players (nickname, level, referido_id) VALUES ('Referido', 1, 1)",h:"Con referido"},
-  {q:"Mete warrior con <b>nickname 'Boss', power 999</b>. Tipea:",r:"INSERT INTO warriors (nickname, power) VALUES ('Boss', 999)",h:"INSERT warriors"},
-  {q:"Mete warrior con <b>nickname 'Tanque', level 10, power 80, guild_id 1</b>. Tipea:",r:"INSERT INTO warriors (nickname, level, power, guild_id) VALUES ('Tanque', 10, 80, 1)",h:"4 columnas"},
-  {q:"Mete assassin con <b>nickname 'Sombra', level 1</b>. Tipea:",r:"INSERT INTO assassins (nickname, level) VALUES ('Sombra', 1)",h:"INSERT assassins"},
-  {q:"Mete assassin con <b>nickname 'Sombra', level 5, guild_id 1</b>. Tipea:",r:"INSERT INTO assassins (nickname, level, guild_id) VALUES ('Sombra', 5, 1)",h:"3 columnas"},
-  {q:"Mete assassin con <b>nickname 'Novato', level 1, mentor_id 1, guild_id 1</b>. Tipea:",r:"INSERT INTO assassins (nickname, level, mentor_id, guild_id) VALUES ('Novato', 1, 1, 1)",h:"Con mentor"},
-  {q:"Mete champion con <b>nickname 'Campeon', level 20</b>. Tipea:",r:"INSERT INTO champions (nickname, level) VALUES ('Campeon', 20)",h:"INSERT champions"},
-  {q:"Mete god con <b>nickname 'Zeus', level 99</b>. Tipea:",r:"INSERT INTO gods (nickname, level) VALUES ('Zeus', 99)",h:"INSERT gods"},
-  {q:"Mete guild con <b>name 'Dragon'</b>. Tipea:",r:"INSERT INTO guilds (name) VALUES ('Dragon')",h:"INSERT guilds"},
-  {q:"Mete guild con <b>name 'Nova'</b>. Tipea:",r:"INSERT INTO guilds (name) VALUES ('Nova')",h:"INSERT guilds"},
-  {q:"Mete match con <b>player_id 1, score 100</b>. Tipea:",r:"INSERT INTO matches (player_id, score) VALUES (1, 100)",h:"INSERT matches"},
-  {q:"Mete match con <b>player_id 1, score 100, fecha '2024-01-01'</b>. Tipea:",r:"INSERT INTO matches (player_id, score, fecha) VALUES (1, 100, '2024-01-01')",h:"Con fecha"},
-  {q:"Mete player con <b>nickname 'Pro', level 20</b>. Tipea:",r:"INSERT INTO players (nickname, level) VALUES ('Pro', 20)",h:"INSERT players"},
-  {q:"Mete player con <b>nickname 'Noob', level 1, guild_id 2</b>. Tipea:",r:"INSERT INTO players (nickname, level, guild_id) VALUES ('Noob', 1, 2)",h:"3 columnas"},
-  {q:"Mete warrior con <b>nickname 'Fuerte', power 100</b>. Tipea:",r:"INSERT INTO warriors (nickname, power) VALUES ('Fuerte', 100)",h:"INSERT warriors"},
-  {q:"Mete assassin con <b>nickname 'Silencioso', level 15</b>. Tipea:",r:"INSERT INTO assassins (nickname, level) VALUES ('Silencioso', 15)",h:"INSERT assassins"},
-  {q:"Mete player con <b>nickname 'Nuevo', level 1, created_at '2024-01-01'</b>. Tipea:",r:"INSERT INTO players (nickname, level, created_at) VALUES ('Nuevo', 1, '2024-01-01')",h:"Con created_at"},
-  {q:"Mete dos players: <b>('Uno', 1) y ('Dos', 2)</b> en nickname, level. Tipea:",r:"INSERT INTO players (nickname, level) VALUES ('Uno', 1), ('Dos', 2)",h:"Doble INSERT"},
-  {q:"Mete dos assassins: <b>('Uno', 1) y ('Dos', 2)</b> en nickname, level. Tipea:",r:"INSERT INTO assassins (nickname, level) VALUES ('Uno', 1), ('Dos', 2)",h:"Doble INSERT"},
-  {q:"Mete dos guilds: <b>('Dragon') y ('Nova')</b> en name. Tipea:",r:"INSERT INTO guilds (name) VALUES ('Dragon'), ('Nova')",h:"Doble INSERT"},
-  {q:"Mete tres players: <b>('Uno', 1), ('Dos', 2) y ('Tres', 3)</b> en nickname, level. Tipea:",r:"INSERT INTO players (nickname, level) VALUES ('Uno', 1), ('Dos', 2), ('Tres', 3)",h:"Triple INSERT"},
-  {q:"Mete player con <b>level 1, nickname 'Nuevo'</b> en ese orden de columnas. Tipea:",r:"INSERT INTO players (level, nickname) VALUES (1, 'Nuevo')",h:"Orden importa"},
-  {q:"Mete warrior con <b>power 80, nickname 'Tanque'</b> en ese orden. Tipea:",r:"INSERT INTO warriors (power, nickname) VALUES (80, 'Tanque')",h:"Orden importa"},
-  {q:"Mete player con <b>nickname 'SinGuild', level 3, guild_id NULL</b>. Tipea:",r:"INSERT INTO players (nickname, level, guild_id) VALUES ('SinGuild', 3, NULL)",h:"NULL sin comillas"},
-  {q:"Mete assassin con <b>nickname 'SinMentor', level 3, mentor_id NULL</b>. Tipea:",r:"INSERT INTO assassins (nickname, level, mentor_id) VALUES ('SinMentor', 3, NULL)",h:"NULL sin comillas"},
-  {q:"Copia a champions <b>nickname, level</b> de players donde <b>level > 20</b>. Tipea:",r:"INSERT INTO champions (nickname, level) SELECT nickname, level FROM players WHERE level > 20",h:"INSERT SELECT"},
-  {q:"Copia a gods <b>nickname, level</b> de champions donde <b>level > 25</b>. Tipea:",r:"INSERT INTO gods (nickname, level) SELECT nickname, level FROM champions WHERE level > 25",h:"INSERT SELECT"},
-  {q:"Copia a assassins <b>nickname, level, guild_id</b> de players donde <b>guild_id = 1</b>. Tipea:",r:"INSERT INTO assassins (nickname, level, guild_id) SELECT nickname, level, guild_id FROM players WHERE guild_id = 1",h:"INSERT SELECT 3 col"},
-  {q:"Mete player con <b>nickname 'Nuevo', level 1</b> RETURNING <b>id</b>. Tipea:",r:"INSERT INTO players (nickname, level) VALUES ('Nuevo', 1) RETURNING id",h:"RETURNING"},
-  {q:"Mete guild con <b>name 'Dragon'</b> RETURNING <b>id, name</b>. Tipea:",r:"INSERT INTO guilds (name) VALUES ('Dragon') RETURNING id, name",h:"RETURNING"},
-  {q:"Mete assassin con <b>nickname 'Aprendiz', level 2, mentor_id 1</b>. Tipea:",r:"INSERT INTO assassins (nickname, level, mentor_id) VALUES ('Aprendiz', 2, 1)",h:"Con mentor"},
-  {q:"Mete player con <b>nickname 'Veterano', level 25, guild_id 1</b>. Tipea:",r:"INSERT INTO players (nickname, level, guild_id) VALUES ('Veterano', 25, 1)",h:"3 columnas"},
-  {q:"Mete match con <b>player_id 2, score 200, fecha '2024-06-01'</b>. Tipea:",r:"INSERT INTO matches (player_id, score, fecha) VALUES (2, 200, '2024-06-01')",h:"Con fecha"},
-  {q:"Mete dos warriors: <b>('Uno', 50) y ('Dos', 60)</b> en nickname, power. Tipea:",r:"INSERT INTO warriors (nickname, power) VALUES ('Uno', 50), ('Dos', 60)",h:"Doble INSERT"},
-  {q:"Mete player con <b>nickname 'Final', level 30, guild_id 1, referido_id NULL, created_at '2024-12-31'</b>. Tipea:",r:"INSERT INTO players (nickname, level, guild_id, referido_id, created_at) VALUES ('Final', 30, 1, NULL, '2024-12-31')",h:"5 columnas"},
-  {q:"Copia a warriors <b>nickname, level, guild_id</b> de assassins donde <b>level > 15</b>. Tipea:",r:"INSERT INTO warriors (nickname, level, guild_id) SELECT nickname, level, guild_id FROM assassins WHERE level > 15",h:"INSERT SELECT"},
-  {q:"BOSS: Mete assassin con <b>nickname 'Maestro', level 30, mentor_id NULL, guild_id 1</b> RETURNING <b>id</b>. Tipea:",r:"INSERT INTO assassins (nickname, level, mentor_id, guild_id) VALUES ('Maestro', 30, NULL, 1) RETURNING id",h:"BOSS INSERT"}
+ update: [
+  {q:"TEORÍA 1/10 - Tablas: players(id, nickname, level, guild_id, referido_id, created_at), warriors(id, nickname, level, power, guild_id), assassins(id, nickname, level, mentor_id, guild_id), champions(id, nickname, level), gods(id, nickname, level), guilds(id, name), matches(id, player_id, score, fecha). ¿Qué hace UPDATE?",r:"Cambia datos que ya existen",h:"UPDATE cambia"},
+  {q:"TEORÍA 2/10 - ¿Cómo es la estructura de UPDATE?",r:"UPDATE tabla SET columna = valor WHERE condicion",h:"UPDATE - SET - WHERE"},
+  {q:"TEORÍA 3/10 - ¿Qué pasa si UPDATE no lleva WHERE?",r:"Le cambia a toda la tabla",h:"Sin WHERE, todos"},
+  {q:"TEORÍA 4/10 - ¿Cómo subes level en 1?",r:"SET level = level + 1",h:"level + 1"},
+  {q:"TEORÍA 5/10 - ¿Cómo cambias 2 columnas?",r:"SET level = 5, guild_id = 1, separadas con coma",h:"2 SET con coma"},
+  {q:"TEORÍA 6/10 - ¿Cuál está CORRECTA?",r:"UPDATE players SET level = 5 WHERE id = 1;",h:"UPDATE con WHERE"},
+  {q:"TEORÍA 7/10 - ¿Cuál está INCORRECTA?",r:"UPDATE players level = 5 WHERE id = 1;",h:"Falta SET"},
+  {q:"TEORÍA 8/10 - ¿Cuál está CORRECTA subiendo level?",r:"UPDATE players SET level = level + 1 WHERE id = 1;",h:"level + 1"},
+  {q:"TEORÍA 9/10 - ¿Cuál está INCORRECTA?",r:"UPDATE players SET level == 5 WHERE id = 1;",h:"Es un solo ="},
+  {q:"TEORÍA 10/10 - ¿Cuál es PELIGROSA?",r:"UPDATE players SET level = 1;",h:"Sin WHERE, todos a 1"},
+  {q:"Cambia <b>level = 5</b> en players donde <b>id = 1</b>. Tipea:",r:"UPDATE players SET level = 5 WHERE id = 1",h:"UPDATE"},
+  {q:"Cambia <b>level = level + 1</b> en players donde <b>id = 1</b>. Tipea:",r:"UPDATE players SET level = level + 1 WHERE id = 1",h:"Subir level"},
+  {q:"Cambia <b>level = level + 1</b> en assassins donde <b>id = 1</b>. Tipea:",r:"UPDATE assassins SET level = level + 1 WHERE id = 1",h:"Subir level"},
+  {q:"Cambia <b>power = power + 10</b> en warriors donde <b>id = 1</b>. Tipea:",r:"UPDATE warriors SET power = power + 10 WHERE id = 1",h:"Subir power"},
+  {q:"Cambia <b>nickname = 'Pro'</b> en players donde <b>id = 1</b>. Tipea:",r:"UPDATE players SET nickname = 'Pro' WHERE id = 1",h:"Cambiar nombre"},
+  {q:"Cambia <b>guild_id = 1</b> en players donde <b>nickname = 'Pro'</b>. Tipea:",r:"UPDATE players SET guild_id = 1 WHERE nickname = 'Pro'",h:"UPDATE por nombre"},
+  {q:"Cambia <b>guild_id = NULL</b> en players donde <b>id = 1</b>. Tipea:",r:"UPDATE players SET guild_id = NULL WHERE id = 1",h:"Sacar del gremio"},
+  {q:"Cambia <b>mentor_id = 1</b> en assassins donde <b>nickname = 'Novato'</b>. Tipea:",r:"UPDATE assassins SET mentor_id = 1 WHERE nickname = 'Novato'",h:"Asignar mentor"},
+  {q:"Cambia <b>mentor_id = NULL</b> en assassins donde <b>id = 1</b>. Tipea:",r:"UPDATE assassins SET mentor_id = NULL WHERE id = 1",h:"Quitar mentor"},
+  {q:"Cambia <b>name = 'Dragon'</b> en guilds donde <b>id = 1</b>. Tipea:",r:"UPDATE guilds SET name = 'Dragon' WHERE id = 1",h:"UPDATE guilds"},
+  {q:"Cambia <b>score = 100</b> en matches donde <b>id = 1</b>. Tipea:",r:"UPDATE matches SET score = 100 WHERE id = 1",h:"UPDATE matches"},
+  {q:"Cambia <b>level = 20</b> en champions donde <b>nickname = 'Campeon'</b>. Tipea:",r:"UPDATE champions SET level = 20 WHERE nickname = 'Campeon'",h:"UPDATE champions"},
+  {q:"Cambia <b>level = level + 5</b> en gods donde <b>nickname = 'Zeus'</b>. Tipea:",r:"UPDATE gods SET level = level + 5 WHERE nickname = 'Zeus'",h:"UPDATE gods"},
+  {q:"Cambia <b>level = 5, guild_id = 1</b> en players donde <b>id = 1</b>. Tipea:",r:"UPDATE players SET level = 5, guild_id = 1 WHERE id = 1",h:"2 columnas"},
+  {q:"Cambia <b>level = level + 1, guild_id = 2</b> en assassins donde <b>id = 2</b>. Tipea:",r:"UPDATE assassins SET level = level + 1, guild_id = 2 WHERE id = 2",h:"2 columnas"},
+  {q:"Cambia <b>level = 10, power = 80</b> en warriors donde <b>nickname = 'Tanque'</b>. Tipea:",r:"UPDATE warriors SET level = 10, power = 80 WHERE nickname = 'Tanque'",h:"2 columnas"},
+  {q:"Cambia <b>level = level + 1</b> en players donde <b>guild_id = 1</b>. Tipea:",r:"UPDATE players SET level = level + 1 WHERE guild_id = 1",h:"Todo el gremio"},
+  {q:"Cambia <b>level = level + 1</b> en players donde <b>level < 5</b>. Tipea:",r:"UPDATE players SET level = level + 1 WHERE level < 5",h:"UPDATE + WHERE"},
+  {q:"Cambia <b>power = power * 2</b> en warriors donde <b>power < 50</b>. Tipea:",r:"UPDATE warriors SET power = power * 2 WHERE power < 50",h:"Multiplicar"},
+  {q:"Cambia <b>level = level - 1</b> en players donde <b>level > 20</b>. Tipea:",r:"UPDATE players SET level = level - 1 WHERE level > 20",h:"Bajar level"},
+  {q:"Cambia <b>guild_id = 1</b> en players donde <b>guild_id IS NULL</b>. Tipea:",r:"UPDATE players SET guild_id = 1 WHERE guild_id IS NULL",h:"Asignar gremio"},
+  {q:"Cambia <b>mentor_id = 1</b> en assassins donde <b>mentor_id IS NULL AND level < 5</b>. Tipea:",r:"UPDATE assassins SET mentor_id = 1 WHERE mentor_id IS NULL AND level < 5",h:"WHERE + AND"},
+  {q:"Cambia <b>nickname = TRIM(nickname)</b> en players donde <b>nickname <> TRIM(nickname)</b>. Tipea:",r:"UPDATE players SET nickname = TRIM(nickname) WHERE nickname <> TRIM(nickname)",h:"Limpiar espacios"},
+  {q:"Cambia <b>nickname = LOWER(nickname)</b> en players donde <b>id = 1</b>. Tipea:",r:"UPDATE players SET nickname = LOWER(nickname) WHERE id = 1",h:"LOWER"},
+  {q:"Cambia <b>nickname = UPPER(nickname)</b> en champions donde <b>level > 20</b>. Tipea:",r:"UPDATE champions SET nickname = UPPER(nickname) WHERE level > 20",h:"UPPER"},
+  {q:"Cambia <b>level = 1</b> en players donde <b>level IS NULL</b>. Tipea:",r:"UPDATE players SET level = 1 WHERE level IS NULL",h:"Rellenar NULL"},
+  {q:"Cambia <b>level = COALESCE(level, 1)</b> en assassins donde <b>level IS NULL</b>. Tipea:",r:"UPDATE assassins SET level = COALESCE(level, 1) WHERE level IS NULL",h:"COALESCE"},
+  {q:"Cambia <b>guild_id = (SELECT id FROM guilds WHERE name = 'Dragon')</b> en players donde <b>nickname = 'Pro'</b>. Tipea:",r:"UPDATE players SET guild_id = (SELECT id FROM guilds WHERE name = 'Dragon') WHERE nickname = 'Pro'",h:"UPDATE + subquery"},
+  {q:"Cambia <b>level = level + 1</b> en players donde <b>level < (SELECT AVG(level) FROM players)</b>. Tipea:",r:"UPDATE players SET level = level + 1 WHERE level < (SELECT AVG(level) FROM players)",h:"UPDATE + subquery"},
+  {q:"Cambia <b>level = level + 1</b> en players donde <b>EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND matches.score > 100)</b>. Tipea:",r:"UPDATE players SET level = level + 1 WHERE EXISTS (SELECT 1 FROM matches WHERE matches.player_id = players.id AND matches.score > 100)",h:"UPDATE + EXISTS"},
+  {q:"Cambia <b>score = score + 10</b> en matches donde <b>player_id = 1</b>. Tipea:",r:"UPDATE matches SET score = score + 10 WHERE player_id = 1",h:"UPDATE matches"},
+  {q:"Cambia <b>fecha = '2024-01-01'</b> en matches donde <b>fecha IS NULL</b>. Tipea:",r:"UPDATE matches SET fecha = '2024-01-01' WHERE fecha IS NULL",h:"Rellenar fecha"},
+  {q:"Cambia <b>created_at = '2024-01-01'</b> en players donde <b>created_at IS NULL</b>. Tipea:",r:"UPDATE players SET created_at = '2024-01-01' WHERE created_at IS NULL",h:"Rellenar fecha"},
+  {q:"Cambia <b>referido_id = 1</b> en players donde <b>nickname = 'Nuevo'</b>. Tipea:",r:"UPDATE players SET referido_id = 1 WHERE nickname = 'Nuevo'",h:"Asignar referido"},
+  {q:"Cambia <b>level = CASE WHEN level > 15 THEN level + 5 ELSE level + 1 END</b> en players donde <b>guild_id = 1</b>. Tipea:",r:"UPDATE players SET level = CASE WHEN level > 15 THEN level + 5 ELSE level + 1 END WHERE guild_id = 1",h:"UPDATE + CASE"},
+  {q:"Cambia <b>level = level + 1</b> en players donde <b>id IN (SELECT player_id FROM matches WHERE score > 100)</b>. Tipea:",r:"UPDATE players SET level = level + 1 WHERE id IN (SELECT player_id FROM matches WHERE score > 100)",h:"UPDATE + IN"},
+  {q:"Cambia <b>level = 5</b> en players donde <b>id = 1</b> RETURNING <b>id, nickname, level</b>. Tipea:",r:"UPDATE players SET level = 5 WHERE id = 1 RETURNING id, nickname, level",h:"RETURNING"},
+  {q:"Cambia <b>power = 999</b> en warriors donde <b>nickname = 'Boss'</b> RETURNING <b>id</b>. Tipea:",r:"UPDATE warriors SET power = 999 WHERE nickname = 'Boss' RETURNING id",h:"RETURNING"},
+  {q:"Cambia <b>nickname = 'SinNombre'</b> en players donde <b>nickname IS NULL OR TRIM(nickname) = ''</b>. Tipea:",r:"UPDATE players SET nickname = 'SinNombre' WHERE nickname IS NULL OR TRIM(nickname) = ''",h:"Limpiar vacíos"},
+  {q:"BOSS: Cambia <b>level = level + 2, guild_id = (SELECT id FROM guilds WHERE name = 'Dragon')</b> en players donde <b>level > 15 AND guild_id IS NULL</b> RETURNING <b>id, nickname</b>. Tipea:",r:"UPDATE players SET level = level + 2, guild_id = (SELECT id FROM guilds WHERE name = 'Dragon') WHERE level > 15 AND guild_id IS NULL RETURNING id, nickname",h:"BOSS UPDATE"}
 ],
 delete: [
   {q:"TEORÍA 1/10 - Tablas: players(id, nickname, level, guild_id, referido_id, created_at), warriors(id, nickname, level, power, guild_id), assassins(id, nickname, level, mentor_id, guild_id), champions(id, nickname, level), gods(id, nickname, level), guilds(id, name), matches(id, player_id, score, fecha). ¿Qué hace DELETE?",r:"Borra filas",h:"DELETE borra"},
@@ -2461,9 +2472,6 @@ siguiente();
 iniciarFirebase();
 var burb = el('burbujaRacha');
 if(burb) burb.style.pointerEvents = "none";
-
-document.body.insertAdjacentHTML('beforeend','<a href="https://ko-fi.com/sasukeloco2313" target="_blank" rel="noopener" style="position:fixed;bottom:16px;left:16px;background:#FF5E5B;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9999">🧪 Invitame una Pocion de XP</a>');
-
 // 3. Misiones nuevas - solo si no existen
 if(!MISIONES.some(function(m){return m.id==='L1';})){
 MISIONES.push(
