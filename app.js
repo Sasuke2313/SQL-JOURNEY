@@ -610,21 +610,46 @@ function construirPrestigioDinamico(){
     p.q = 'PASO ' + (idx+1) + '/15 - ' + p.q; return p;
   });
   return PRESTIGIO_DINAMICO;
-}
+// Arma diaria como mini proyecto
 function construirDiaria(){
   var hechos = getHechos(), d = new Date();
-  var seed = d.getDate() + d.getMonth()*31 + d.getFullYear()*372, pasos = [];
-  for(var i = 0; i < 7; i++){
-    var nivel = hechos[i % hechos.length];
-    var arr = PASOS_POR_NIVEL[nivel] || PASOS_POR_NIVEL['intro'];
-    var p = arr[(seed + i) % arr.length];
-    pasos.push({ q: (i == 6 ? 'PASO 7/7 - MINI JEFE 🔥 - ' : 'PASO ' + (i+1) + '/7 - [' + NIV_TIT[nivel] + '] ') + p.q, r: p.r, nivel: nivel });
-  }
-  return pasos;
+  var seed = d.getDate() + d.getMonth()*31 + d.getFullYear()*372;
+  if(diariaEsReRoll) seed += diariaReRolls * 13;
+  var guild = 1 + (seed % 3);
+  var minNivel = [10,15,20][seed % 3];
+  var letra = ['A','K','R','S'][seed % 4];
+  function tiene(n){ return hechos.includes(n); }
+  var pasos = [];
+  // Paso base: ver la tabla
+  pasos.push({q:'Eres el admin del torneo. Primero ve todos los jugadores.', r:'SELECT * FROM players;'});
+  if(tiene('where')) pasos.push({q:'Ahora filtra los que pueden entrar: nivel mayor o igual a ' + minNivel + '.', r:'SELECT * FROM players WHERE level >= ' + minNivel + ';'});
+  if(tiene('where')) pasos.push({q:'El torneo es del guild ' + guild + '. Filtra solo ese guild.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ';'});
+  if(tiene('combo')) pasos.push({q:'Junta las dos reglas: guild ' + guild + ' Y nivel mayor o igual a ' + minNivel + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level >= ' + minNivel + ';'});
+  if(tiene('like')) pasos.push({q:'Busca a los del guild ' + guild + ' cuyo nickname empieza con ' + letra + '.', r:"SELECT * FROM players WHERE guild_id = " + guild + " AND nickname LIKE '" + letra + "%';"});
+  if(tiene('distinct')) pasos.push({q:'¿Qué guilds van a participar? Sin repetidos.', r:'SELECT DISTINCT guild_id FROM players;'});
+  if(tiene('alias')) pasos.push({q:'Muestra nickname como jugador y level como nivel, para el cartel.', r:'SELECT nickname AS jugador, level AS nivel FROM players;'});
+  if(tiene('orderby')) pasos.push({q:'Ordena el guild ' + guild + ' de mayor a menor nivel.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' ORDER BY level DESC;'});
+  if(tiene('agregados')) pasos.push({q:'¿Cuántos jugadores tiene el guild ' + guild + '?', r:'SELECT COUNT(*) FROM players WHERE guild_id = ' + guild + ';'});
+  if(tiene('groupby')) pasos.push({q:'Cuenta cuántos jugadores hay por guild.', r:'SELECT guild_id, COUNT(*) FROM players GROUP BY guild_id;'});
+  if(tiene('joins')) pasos.push({q:'Muestra nickname del jugador y nombre de su guild.', r:'SELECT players.nickname, guilds.name FROM players JOIN guilds ON players.guild_id = guilds.id;'});
+  // Mini jefe con lo mas avanzado que lleva
+  var jefe;
+  if(tiene('joins') && tiene('orderby')) jefe = {q:'MINI JEFE 🔥 Lista final: nickname y nombre de guild, solo guild ' + guild + ', nivel mayor o igual a ' + minNivel + ', ordenados por nivel descendente.', r:'SELECT players.nickname, guilds.name FROM players JOIN guilds ON players.guild_id = guilds.id WHERE players.guild_id = ' + guild + ' AND players.level >= ' + minNivel + ' ORDER BY players.level DESC;'};
+  else if(tiene('orderby')) jefe = {q:'MINI JEFE 🔥 Lista final: guild ' + guild + ', nivel mayor o igual a ' + minNivel + ', ordenados por nivel descendente, top 5.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level >= ' + minNivel + ' ORDER BY level DESC LIMIT 5;'};
+  else if(tiene('combo')) jefe = {q:'MINI JEFE 🔥 Lista final: guild ' + guild + ' y nivel mayor o igual a ' + minNivel + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ' AND level >= ' + minNivel + ';'};
+  else jefe = {q:'MINI JEFE 🔥 Muestra todos los jugadores del guild ' + guild + '.', r:'SELECT * FROM players WHERE guild_id = ' + guild + ';'};
+  // Deja 6 pasos de historia + jefe = 7
+  pasos = pasos.slice(0,6);
+  while(pasos.length < 6) pasos.push({q:'Repaso del torneo: muestra nickname y level de players.', r:'SELECT nickname, level FROM players;'});
+  pasos.push(jefe);
+  return pasos.map(function(p,i){
+    return { q:'PASO ' + (i+1) + '/7 - ' + p.q, r:p.r, nivel:'diaria' };
+  });
 }
 let diariaEsReRoll = false;
 let diariaReRolls = parseInt(localStorage.getItem('diaria_rerolls') || '0');
 let diariaReRollFecha = localStorage.getItem('diaria_rerolls_fecha') || '';
+// Resetea re-rolls si es nuevo dia
 function resetReRollsSiEsNuevoDia(){
   let hoy = hoyStr();
   if(diariaReRollFecha !== hoy){
@@ -634,6 +659,7 @@ function resetReRollsSiEsNuevoDia(){
     localStorage.setItem('diaria_rerolls_fecha', hoy);
   }
 }
+// Cobra re-roll y arma otra diaria
 function hacerReRollDiaria(){
   resetReRollsSiEsNuevoDia();
   if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
@@ -644,10 +670,17 @@ function hacerReRollDiaria(){
   localStorage.setItem('diaria_rerolls', String(diariaReRolls));
   localStorage.setItem('diaria_rerolls_fecha', hoyStr());
   guardar();
-  alert('🔄 Re-roll ' + diariaReRolls + '/2 usado. -50 XP. ¡Nueva diaria con preguntas nuevas!');
+  alert('🔄 Re-roll ' + diariaReRolls + '/2 usado. -50 XP. ¡Nuevo mini proyecto!');
   iniciarDiaria(true);
 }
+// Inicia diaria o vuelve a niveles
 function iniciarDiaria(esReRoll){
+  if(window._diariaTerminada){
+    window._diariaTerminada = false;
+    el('btnDiaria').textContent = '📅 MISIÓN DIARIA';
+    siguiente();
+    return;
+  }
   resetReRollsSiEsNuevoDia();
   if(examenActivo || misionActiva || diariaActiva) return alert('Termina lo que estas haciendo primero.');
   if(!esReRoll && diariaHechaHoy()){
@@ -663,7 +696,7 @@ function iniciarDiaria(esReRoll){
   diariaPreguntas = construirDiaria();
   el('btnPista').disabled = true;
   el('btnPista').textContent = '🚫 SIN PISTA EN DIARIA';
-  alert('🎯 MISIÓN DIARIA' + (diariaEsReRoll ? ' - RE-ROLL ' + diariaReRolls + '/2' : ' - MINI PROYECTO') + '\n\n7 pasos con solo tus niveles guardados: ' + nivelesHechos.join(', ') + '\nNecesitas 5/7 para pasar +50 XP.\nEres el admin del torneo, arma la lista paso a paso.');
+  alert('🎯 MISIÓN DIARIA' + (diariaEsReRoll ? ' - RE-ROLL ' + diariaReRolls + '/2' : ' - MINI PROYECTO') + '\n\n7 pasos de un solo caso, solo con tus niveles guardados: ' + nivelesHechos.join(', ') + '\nNecesitas 5/7 para pasar +50 XP.\nEres el admin del torneo, arma la lista paso a paso.');
   siguienteDiaria();
 }
 // Avanza a siguiente diaria
@@ -672,7 +705,6 @@ function siguienteDiaria(){
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
-  // Limpia caja Python de HTML
   if(el('pythonBox')) el('pythonBox').style.display = 'none';
   var cur = diariaPreguntas[diariaIdx];
   el('tema').textContent = '🎯 MISIÓN DIARIA ' + (diariaIdx+1) + '/7 - Score: ' + diariaScore + (diariaEsReRoll ? ' - RE-ROLL' : '');
@@ -693,15 +725,15 @@ function checarDiaria(val){
   el('msg').innerHTML = ok
     ? `<span class="good">✅ CORRECTA - Llevas ${diariaScore}/${diariaIdx+1}</span>`
     : `<span class="bad">❌ INCORRECTA - Correcta era:<br><code>${respReal}</code></span>`;
-  // Muestra Python en caja HTML
   actualizarPythonBox();
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
   if(ok) setTimeout(function(){ if(respondido) intentarSiguiente(); }, 900);
 }
-
 // Termina y premia diaria
 function terminarDiaria(){
   diariaActiva = false;
+  window._diariaTerminada = true;
+  el('btnDiaria').textContent = '↩️ VOLVER A NIVELES';
   var paso = diariaScore >= diariaNecesario;
   el('tema').textContent = '🎯 MISIÓN DIARIA TERMINADA';
   el('pregunta').innerHTML = paso ? '🎉 ¡MISIÓN DIARIA COMPLETADA! 🎉<br>Score: ' + diariaScore + '/7 - +50 XP' : '😢 NO PASASTE LA DIARIA<br>Score: ' + diariaScore + '/7 - Necesitabas 5/7';
