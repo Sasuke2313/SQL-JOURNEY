@@ -2171,9 +2171,11 @@ function renderOpciones(esExamen){
   inp.spellcheck = false;
   inp.onpaste = e => e.preventDefault();
   inp.oninput = () => empezarWPM();
+  // Enter checa, no avanza doble
   inp.onkeydown = e => {
     if(e.key !== 'Enter') return;
     e.preventDefault();
+    e.stopPropagation();
     if(respondido) return intentarSiguiente();
     checarActual(inp.value);
   };
@@ -2191,7 +2193,7 @@ function renderOpciones(esExamen){
   };
   box.appendChild(btn);
   setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
-} // <- ESTE SÍ VA, we. Este cierra renderOpciones, we.
+} 
 
 // Saca ID numérico limpio
 function sacarId(x){
