@@ -2406,6 +2406,14 @@ var DISCLAIMERS = {
       '<p>Regla: los dos SELECT deben traer el mismo número de columnas.</p>' +
       '<p>UNION quita repetidos. UNION ALL los deja.</p>'
   },
+  cast: {
+    titulo: '⚠️ Antes de convertir, conoce los tipos.',
+    cuerpo: '<p>Cada dato tiene tipo. En SQLite son 5: <b>NULL</b> vacío, <b>INTEGER</b> entero, <b>REAL</b> decimal, <b>TEXT</b> texto y <b>BLOB</b> binario.</p>' +
+      '<p><code>CAST(level AS TEXT)</code> lo vuelve texto. <code>CAST(score AS REAL)</code> lo vuelve decimal.</p>' +
+      '<p>En empresa, MySQL y Postgres, hay más y son estrictos: <code>INT</code>, <code>DECIMAL(10,2)</code> para dinero, <code>VARCHAR(50)</code> texto con límite, <code>DATE</code>, <code>DATETIME</code>, <code>BOOLEAN</code>.</p>' +
+      '<p>SQLite es flojo y a veces acepta texto donde va entero. Por eso existen los datos sucios que vas a limpiar después.</p>' +
+      '<p>En Postgres CAST también jala, y además existe el atajo <code>level::TEXT</code>.</p>'
+  },
   subquery: {
     titulo: '⚠️ Una pregunta adentro de otra.',
     cuerpo: '<p>Primero se resuelve la de adentro, entre paréntesis, y su resultado se usa en la de afuera.</p>' +
@@ -2421,7 +2429,7 @@ var DISCLAIMERS = {
     cuerpo: '<p>GROUP BY junta todo en una fila por grupo. Window calcula por grupo pero <b>deja cada fila</b>.</p>' +
       '<p><code>ROW_NUMBER()</code> numera las filas: 1, 2, 3 dentro de cada grupo.</p>'
   },
-  crud: {
+  insert: {
     titulo: '⚠️ Ya no lees. Ahora escribes.',
     cuerpo: '<p>Todo lo anterior era consultar. INSERT, UPDATE y DELETE <b>modifican</b> los datos.</p>' +
       '<p>Ojo con UPDATE y DELETE sin WHERE: le pegas a toda la tabla.</p>'
