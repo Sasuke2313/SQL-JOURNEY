@@ -679,24 +679,155 @@ function actualizarBurbujaRacha(){
   n.textContent = racha;
   b.className = (TIERS.find(([min]) => racha >= min) || TIERS.at(-1))[1];
 }
-// Arma prestigio solo tipeo
+// Arma prestigio como proyecto
 function construirPrestigioDinamico(){
   var bloque = getHechos().slice(-5), pasos = [];
+  var historias = [
+    'AUDITORÍA DEL SERVIDOR - El jefe quiere el reporte completo de la base.',
+    'TORNEO OFICIAL - Eres el admin y tienes que dejar todo listo.',
+    'LIMPIEZA DE CUENTAS - Hay datos sucios y te toca ordenarlos.',
+    'REPORTE PARA DIRECCIÓN - Quieren números claros, sin errores.'
+  ];
+  var historia = historias[(stats.examenesPrestigio || 0) % historias.length];
+  var PROYECTO = {
+    intro:[
+      {q:'Paso base: ve todos los players para conocer tu base.', r:'SELECT * FROM players'},
+      {q:'Ahora solo nickname y level de todos.', r:'SELECT nickname, level FROM players'},
+      {q:'Y lo mismo pero de warriors.', r:'SELECT nickname, level FROM warriors'}],
+    distinct:[
+      {q:'En el reporte no quieren repetidos: ¿qué guild_id hay en players?', r:'SELECT DISTINCT guild_id FROM players'},
+      {q:'¿Qué niveles hay entre los warriors, sin repetir?', r:'SELECT DISTINCT level FROM warriors'},
+      {q:'¿Qué guilds aparecen en assassins, sin repetir?', r:'SELECT DISTINCT guild_id FROM assassins'}],
+    where:[
+      {q:'Filtra el reporte: solo players de nivel mayor a 10.', r:'SELECT * FROM players WHERE level > 10'},
+      {q:'Solo los del guild 1.', r:'SELECT * FROM players WHERE guild_id = 1'},
+      {q:'Solo warriors con power mayor a 80.', r:'SELECT * FROM warriors WHERE power > 80'}],
+    combo:[
+      {q:'Junta reglas: guild 1 Y nivel mayor o igual a 15.', r:'SELECT * FROM players WHERE guild_id = 1 AND level >= 15'},
+      {q:'Guild 1 O guild 2, los dos entran al reporte.', r:'SELECT * FROM players WHERE guild_id = 1 OR guild_id = 2'},
+      {q:'Los que NO son del guild 1.', r:'SELECT * FROM players WHERE NOT guild_id = 1'}],
+    paren:[
+      {q:'Con paréntesis: guild 1 con nivel 15 o más, O todo el guild 2.', r:'SELECT * FROM players WHERE (guild_id = 1 AND level >= 15) OR guild_id = 2'},
+      {q:'Guild 2 o 3, pero solo nivel mayor a 10.', r:'SELECT * FROM players WHERE (guild_id = 2 OR guild_id = 3) AND level > 10'},
+      {q:'Warriors del guild 1 con power mayor a 80, O nivel 20 o más.', r:'SELECT * FROM warriors WHERE (guild_id = 1 AND power > 80) OR level >= 20'}],
+    in:[
+      {q:'Simplifica con IN: players de los guilds 1 y 3.', r:'SELECT * FROM players WHERE guild_id IN (1, 3)'},
+      {q:'Los que NO están en los guilds 1 y 2.', r:'SELECT * FROM players WHERE guild_id NOT IN (1, 2)'},
+      {q:'Warriors de nivel 10, 15 o 20 usando IN.', r:'SELECT * FROM warriors WHERE level IN (10, 15, 20)'}],
+    between:[
+      {q:'Rango del reporte: nivel entre 10 y 20.', r:'SELECT * FROM players WHERE level BETWEEN 10 AND 20'},
+      {q:'Los de fuera de ese rango, con NOT BETWEEN.', r:'SELECT * FROM players WHERE level NOT BETWEEN 10 AND 20'},
+      {q:'Warriors con power entre 40 y 110.', r:'SELECT * FROM warriors WHERE power BETWEEN 40 AND 110'}],
+    like:[
+      {q:'Busca por nombre: players que empiezan con A.', r:"SELECT * FROM players WHERE nickname LIKE 'A%'"},
+      {q:'Los que terminan con a.', r:"SELECT * FROM players WHERE nickname LIKE '%a'"},
+      {q:'Los que traen la letra u en medio.', r:"SELECT * FROM players WHERE nickname LIKE '%u%'"}],
+    alias:[
+      {q:'El reporte va bonito: nickname como nombre.', r:'SELECT nickname AS nombre FROM players'},
+      {q:'Nickname como jugador y level como nivel.', r:'SELECT nickname AS jugador, level AS nivel FROM players'},
+      {q:'Warriors: nickname como guerrero, power como poder.', r:'SELECT nickname AS guerrero, power AS poder FROM warriors'}],
+    math:[
+      {q:'Calcula el doble del nivel de cada player.', r:'SELECT nickname, level * 2 FROM players'},
+      {q:'Nivel más 5 de bono para todos.', r:'SELECT nickname, level + 5 FROM players'},
+      {q:'Warriors: power menos 10 de castigo.', r:'SELECT nickname, power - 10 FROM warriors'}],
+    round:[
+      {q:'Redondea el promedio de nivel a 2 decimales.', r:'SELECT ROUND(AVG(level), 2) FROM players'},
+      {q:'Redondea el promedio de power sin decimales.', r:'SELECT ROUND(AVG(power)) FROM warriors'},
+      {q:'La mitad del nivel, redondeada a 1 decimal.', r:'SELECT nickname, ROUND(level / 2.0, 1) FROM players'}],
+    fechas:[
+      {q:'Players registrados desde 2024.', r:"SELECT * FROM players WHERE created_at >= '2024-01-01'"},
+      {q:'Solo el año de registro de cada player.', r:'SELECT nickname, EXTRACT(YEAR FROM created_at) FROM players'},
+      {q:'Matches de 2024 en adelante.', r:"SELECT * FROM matches WHERE fecha >= '2024-01-01'"}],
+    orderby:[
+      {q:'Ordena el reporte: nivel de mayor a menor.', r:'SELECT * FROM players ORDER BY level DESC'},
+      {q:'Top 5 players por nivel.', r:'SELECT * FROM players ORDER BY level DESC LIMIT 5'},
+      {q:'Warriors por power ascendente, top 3.', r:'SELECT * FROM warriors ORDER BY power ASC LIMIT 3'}],
+    agregados:[
+      {q:'Cuenta cuántos players hay en total.', r:'SELECT COUNT(*) FROM players'},
+      {q:'Suma todo el power de los warriors.', r:'SELECT SUM(power) FROM warriors'},
+      {q:'Promedio de nivel de los players.', r:'SELECT AVG(level) FROM players'}],
+    groupby:[
+      {q:'Agrupa: cuántos players por guild.', r:'SELECT guild_id, COUNT(*) FROM players GROUP BY guild_id'},
+      {q:'Promedio de nivel por guild.', r:'SELECT guild_id, AVG(level) FROM players GROUP BY guild_id'},
+      {q:'Warriors por guild, con su power total.', r:'SELECT guild_id, SUM(power) FROM warriors GROUP BY guild_id'}],
+    having:[
+      {q:'Solo guilds con más de 1 player.', r:'SELECT guild_id, COUNT(*) FROM players GROUP BY guild_id HAVING COUNT(*) > 1'},
+      {q:'Guilds con promedio de nivel mayor a 10.', r:'SELECT guild_id, AVG(level) FROM players GROUP BY guild_id HAVING AVG(level) > 10'},
+      {q:'Guilds de warriors con power total mayor a 100.', r:'SELECT guild_id, SUM(power) FROM warriors GROUP BY guild_id HAVING SUM(power) > 100'}],
+    texto:[
+      {q:'Nombres en mayúsculas para el reporte.', r:'SELECT UPPER(nickname) FROM players'},
+      {q:'Nombres en minúsculas.', r:'SELECT LOWER(nickname) FROM players'},
+      {q:'Largo de cada nickname.', r:'SELECT nickname, LENGTH(nickname) FROM players'}],
+    case:[
+      {q:'Etiqueta: nivel 15 o más es PRO, si no NOVATO.', r:"SELECT nickname, CASE WHEN level >= 15 THEN 'PRO' ELSE 'NOVATO' END FROM players"},
+      {q:'Warriors: power 80 o más es FUERTE, si no DEBIL.', r:"SELECT nickname, CASE WHEN power >= 80 THEN 'FUERTE' ELSE 'DEBIL' END FROM warriors"},
+      {q:'Tres rangos: 20+ LEYENDA, 10+ PRO, si no NOVATO.', r:"SELECT nickname, CASE WHEN level >= 20 THEN 'LEYENDA' WHEN level >= 10 THEN 'PRO' ELSE 'NOVATO' END FROM players"}],
+    cast:[
+      {q:'Los players sin guild, guild_id en NULL.', r:'SELECT * FROM players WHERE guild_id IS NULL'},
+      {q:'Los que sí tienen guild.', r:'SELECT * FROM players WHERE guild_id IS NOT NULL'},
+      {q:'Nivel como texto con CAST.', r:'SELECT nickname, CAST(level AS TEXT) FROM players'}],
+    joins:[
+      {q:'Junta players con su guild: nickname y nombre del guild.', r:'SELECT players.nickname, guilds.name FROM players JOIN guilds ON players.guild_id = guilds.id'},
+      {q:'Warriors con nombre de su guild.', r:'SELECT warriors.nickname, guilds.name FROM warriors JOIN guilds ON warriors.guild_id = guilds.id'},
+      {q:'Players con sus matches: nickname y score.', r:'SELECT players.nickname, matches.score FROM players JOIN matches ON players.id = matches.player_id'}],
+    autojoin:[
+      {q:'Cada player con su referido.', r:'SELECT a.nickname, b.nickname FROM players a JOIN players b ON a.referido_id = b.id'},
+      {q:'Assassins con su mentor.', r:'SELECT a.nickname, b.nickname FROM assassins a JOIN assassins b ON a.mentor_id = b.id'},
+      {q:'Players que refirieron a alguien de su mismo guild.', r:'SELECT a.nickname, b.nickname FROM players a JOIN players b ON a.referido_id = b.id WHERE a.guild_id = b.guild_id'}],
+    union:[
+      {q:'Junta champions y gods en una lista de nicknames.', r:'SELECT nickname FROM champions UNION SELECT nickname FROM gods'},
+      {q:'Players y warriors, nickname y level, sin repetidos.', r:'SELECT nickname, level FROM players UNION SELECT nickname, level FROM warriors'},
+      {q:'Champions y gods con UNION ALL, con repetidos.', r:'SELECT nickname FROM champions UNION ALL SELECT nickname FROM gods'}],
+    subquery:[
+      {q:'Players arriba del promedio de nivel, con subquery.', r:'SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players)'},
+      {q:'El player de nivel máximo, con subquery.', r:'SELECT * FROM players WHERE level = (SELECT MAX(level) FROM players)'},
+      {q:'Guilds que sí tienen players, con EXISTS.', r:'SELECT * FROM guilds WHERE EXISTS (SELECT 1 FROM players WHERE players.guild_id = guilds.id)'}],
+    cte:[
+      {q:'CTE de pros: nivel 15 o más, y luego velos.', r:'WITH pros AS (SELECT * FROM players WHERE level >= 15) SELECT * FROM pros'},
+      {q:'CTE por guild y luego filtra los de más de 1.', r:'WITH conteo AS (SELECT guild_id, COUNT(*) AS total FROM players GROUP BY guild_id) SELECT * FROM conteo WHERE total > 1'},
+      {q:'CTE de warriors fuertes, power 80 o más.', r:'WITH fuertes AS (SELECT * FROM warriors WHERE power >= 80) SELECT * FROM fuertes'}],
+    window:[
+      {q:'Ranking de players por nivel con ROW_NUMBER.', r:'SELECT nickname, level, ROW_NUMBER() OVER (ORDER BY level DESC) FROM players'},
+      {q:'Ranking dentro de cada guild.', r:'SELECT nickname, guild_id, ROW_NUMBER() OVER (PARTITION BY guild_id ORDER BY level DESC) FROM players'},
+      {q:'Warriors rankeados por power.', r:'SELECT nickname, power, ROW_NUMBER() OVER (ORDER BY power DESC) FROM warriors'}],
+    insert:[
+      {q:'Registra un player nuevo: Rex, nivel 1, guild 1.', r:"INSERT INTO players (nickname, level, guild_id) VALUES ('Rex', 1, 1)"},
+      {q:'Registra un warrior: Luna, nivel 5, power 50, guild 2.', r:"INSERT INTO warriors (nickname, level, power, guild_id) VALUES ('Luna', 5, 50, 2)"},
+      {q:'Crea el guild Nova.', r:"INSERT INTO guilds (name) VALUES ('Nova')"}],
+    update:[
+      {q:'Sube a nivel 20 al player con id 1.', r:'UPDATE players SET level = 20 WHERE id = 1'},
+      {q:'Todos los del guild 1 suben 1 nivel.', r:'UPDATE players SET level = level + 1 WHERE guild_id = 1'},
+      {q:'Warrior id 2, power a 100.', r:'UPDATE warriors SET power = 100 WHERE id = 2'}],
+    delete:[
+      {q:'Borra al player con id 99.', r:'DELETE FROM players WHERE id = 99'},
+      {q:'Borra players de nivel menor a 2.', r:'DELETE FROM players WHERE level < 2'},
+      {q:'Borra warriors sin guild.', r:'DELETE FROM warriors WHERE guild_id IS NULL'}],
+    sucios:[
+      {q:'Nombres sin espacios sobrantes con TRIM.', r:'SELECT TRIM(nickname) FROM players'},
+      {q:'Guild en NULL mostrado como 0 con COALESCE.', r:'SELECT nickname, COALESCE(guild_id, 0) FROM players'},
+      {q:'Nicknames únicos en mayúsculas y sin espacios.', r:'SELECT DISTINCT UPPER(TRIM(nickname)) FROM players'}],
+    proyecto:[
+      {q:'Reporte final: top 5 por nivel con su guild.', r:'SELECT players.nickname, players.level, guilds.name FROM players JOIN guilds ON players.guild_id = guilds.id ORDER BY players.level DESC LIMIT 5'},
+      {q:'Cuántos por guild, solo guilds con más de 1, ordenado.', r:'SELECT guild_id, COUNT(*) AS total FROM players GROUP BY guild_id HAVING COUNT(*) > 1 ORDER BY total DESC'},
+      {q:'Pros arriba del promedio, ordenados por nivel.', r:'SELECT * FROM players WHERE level > (SELECT AVG(level) FROM players) ORDER BY level DESC'}]
+  };
   bloque.forEach(function(nivel){
-    var practica = (PASOS_POR_NIVEL[nivel] || []).filter(function(p){
-      return p.q.indexOf('TEORÍA') === -1 && p.q.indexOf('TEORIA') === -1;
-    });
-    if(!practica.length) practica = PASOS_POR_NIVEL[nivel] || [];
-    var idx = [0, Math.floor(practica.length / 2), practica.length - 1];
-    idx.forEach(function(i){
-      var p = practica[i];
-      if(p) pasos.push({ q: '[' + NIV_TIT[nivel] + '] ' + p.q, r: p.r });
+    var pasosNivel = PROYECTO[nivel];
+    if(!pasosNivel){
+      var practica = (PASOS_POR_NIVEL[nivel] || []).filter(function(p){
+        return p.q.indexOf('TEORÍA') === -1 && p.q.indexOf('TEORIA') === -1;
+      });
+      pasosNivel = practica.slice(0,3);
+    }
+    pasosNivel.forEach(function(p){
+      pasos.push({ q: '[' + NIV_TIT[nivel] + '] ' + p.q, r: p.r });
     });
   });
   for(var i = 0; pasos.length < 15 && pasos.length; i++)
-    pasos.push({ q: 'REPASO - ' + pasos[i % pasos.length].q, r: pasos[i % pasos.length].r });
+    pasos.push({ q: 'REPASO DEL PROYECTO - ' + pasos[i % pasos.length].q, r: pasos[i % pasos.length].r });
   PRESTIGIO_DINAMICO = pasos.slice(0,15).map(function(p, idx){
-    p.q = 'PASO ' + (idx+1) + '/15 - ' + p.q; return p;
+    p.q = (idx === 0 ? '🔥 ' + historia + '<br><br>' : '') + 'PASO ' + (idx+1) + '/15 - ' + p.q;
+    return p;
   });
   return PRESTIGIO_DINAMICO;
 }
