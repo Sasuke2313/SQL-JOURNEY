@@ -1183,10 +1183,15 @@ function checarExamen(val){
   if(inpE) inpE.disabled = true;
   if(ok){ examenScore++; el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + examenScore + '/' + (examenIdx + 1) + '</span>'; }
   else { el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + String(respReal).replace(/</g,'&lt;') + '</code></span>'; }
+  el('msg').innerHTML += '<br><button class="btn" onclick="siguientePreguntaExamen()" style="background:#00ff9d;color:#000;margin-top:8px">▶ SIGUIENTE</button>';
   if(typeof actualizarPythonBox === 'function') actualizarPythonBox(respReal);
   if(typeof mostrarResultado === 'function') mostrarResultado(ok ? val : respReal);
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
-  setTimeout(function(){ examenIdx++; siguienteExamen(); }, 1200);
+}
+// Avanza pregunta de examen
+function siguientePreguntaExamen(){
+  examenIdx++;
+  siguienteExamen();
 }
 // Termina y premia examen
 function terminarExamen(){
