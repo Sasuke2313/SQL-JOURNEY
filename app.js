@@ -679,11 +679,18 @@ function actualizarBurbujaRacha(){
   n.textContent = racha;
   b.className = (TIERS.find(([min]) => racha >= min) || TIERS.at(-1))[1];
 }
+// Arma prestigio solo tipeo
 function construirPrestigioDinamico(){
   var bloque = getHechos().slice(-5), pasos = [];
   bloque.forEach(function(nivel){
-    (PASOS_POR_NIVEL[nivel] || []).slice(0,3).forEach(function(p){
-      pasos.push({ q: '[' + NIV_TIT[nivel] + '] ' + p.q, r: p.r });
+    var practica = (PASOS_POR_NIVEL[nivel] || []).filter(function(p){
+      return p.q.indexOf('TEORÍA') === -1 && p.q.indexOf('TEORIA') === -1;
+    });
+    if(!practica.length) practica = PASOS_POR_NIVEL[nivel] || [];
+    var idx = [0, Math.floor(practica.length / 2), practica.length - 1];
+    idx.forEach(function(i){
+      var p = practica[i];
+      if(p) pasos.push({ q: '[' + NIV_TIT[nivel] + '] ' + p.q, r: p.r });
     });
   });
   for(var i = 0; pasos.length < 15 && pasos.length; i++)
@@ -694,10 +701,11 @@ function construirPrestigioDinamico(){
   return PRESTIGIO_DINAMICO;
 }
 var PRESTIGIO_DINAMICO = [];
-// Arma diaria como mini proyecto: 7 pasos revueltos de TODOS tus niveles hechos
+// Arma diaria mini proyecto
 function construirDiaria(){
   var hechos = getHechos(), d = new Date();
   var seedDia = d.getDate() + d.getMonth()*31 + d.getFullYear()*372;
+  // Generador aleatorio con semilla
   function randSemilla(s){ return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
   var rand = randSemilla(seedDia + (diariaEsReRoll ? diariaReRolls * 131 : 0));
   var pool = [0,1,2,3,4,5];
@@ -713,6 +721,7 @@ function construirDiaria(){
   var paresSeguros = [[1,10,'A'],[1,15,'L'],[1,20,'N'],[2,10,'Z'],[2,12,'Z'],[3,5,'K'],[3,8,'K']];
   var par = paresSeguros[seed % paresSeguros.length];
   var guild = par[0], minNivel = par[1], letra = par[2];
+  // Revisa si nivel hecho
   function tiene(n){ return hechos.includes(n); }
   var historias = [
     {nombre:'TORNEO', ver:'Eres el admin del torneo. Primero ve todos los jugadores.'},
