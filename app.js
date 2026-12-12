@@ -873,12 +873,10 @@ function iniciarExamen(){
     var pasos = construirPrestigioDinamico();
     for(var i = 0; i < pasos.length; i++) examenPreguntas.push({ n:'prestigio_dinamico', id:i });
   } else {
-    // CORREGIDO - Solo niveles hechos, nunca futuros
-    var todos = Object.keys(NIV_TIT);
-    var pool = todos.filter(function(t){ return nivelesHechos.includes(t); });
+    // Solo niveles hechos, nunca futuros
+    var pool = ORDEN_NIVELES.filter(function(t){ return nivelesHechos.includes(t); });
     if(!pool.length) pool = ['intro','distinct','where'];
     for(var i = 0; i < examenTotal; i++){
-      // CORREGIDO - Solo práctica, nunca teoría, nunca ORDER BY futuro
       var nAzar = pool[Math.floor(Math.random() * pool.length)];
       var arrLen = (PASOS_POR_NIVEL[nAzar] || []).length;
       var idPractica = 10 + Math.floor(Math.random() * Math.max(1, arrLen - 10));
@@ -897,20 +895,50 @@ function siguienteExamen(){
   respondido = false;
   el('msg').textContent = '';
   el('ayudaBox').style.display = 'none';
+  if(el('resultadoBox')) el('resultadoBox').style.display = 'none';
+  if(el('pythonBox')) el('pythonBox').style.display = 'none';
+  el('esquemaBox').style.display = 'none';
+  if(examenEsPrestigio){
+    mostrarTablasNivel('groupby');
+  } else if(el('tablasBox')){
+    el('tablasBox').style.display = 'none';
+  }
   var cur = examenPreguntas[examenIdx];
   el('tema').textContent = (examenEsPrestigio ? '🔥 EXAMEN DE PRESTIGIO - PROYECTO ' : '📝 EXAMEN ') + (examenIdx + 1) + '/' + examenTotal + ' - Score: ' + examenScore;
   el('contador').textContent = 'EXAMEN - Pregunta ' + (examenIdx + 1) + ' / ' + examenTotal;
   el('barra').style.width = ((examenIdx + 1) / examenTotal * 100) + '%';
-  el('esquemaBox').style.display = examenEsPrestigio ? 'block' : 'none';
+  // Concepto -> nivel donde se aprende, para que el banco no se adelante
+  var conceptos = [
+    ['DISTINCT','distinct'], [' IN ','in'], ['BETWEEN','between'],
+    ['LIKE','like'], [' AS ','alias'], ['ROUND','round'],
+    ['ORDER BY','orderby'], ['LIMIT','orderby'],
+    ['COUNT','agregados'], ['SUM(','agregados'], ['AVG(','agregados'],
+    ['GROUP BY','groupby'], ['HAVING','having'],
+    ['UPPER','texto'], ['LOWER','texto'], ['CASE','case'],
+    ['CAST','cast'], ['JOIN','joins'], ['UNION','union'],
+    ['OVER','window'], ['INSERT','insert'], ['UPDATE','update'], ['DELETE','delete']
+  ];
+  function conceptosOk(respTxt){
+    var r = ' ' + String(respTxt).toUpperCase() + ' ';
+    if(nivelesHechos.indexOf('subquery') === -1 && r.indexOf('(SELECT') !== -1) return false;
+    if(nivelesHechos.indexOf('cte') === -1 && r.indexOf('WITH ') !== -1) return false;
+    for(var c = 0; c < conceptos.length; c++){
+      if(r.indexOf(conceptos[c][0]) !== -1 && nivelesHechos.indexOf(conceptos[c][1]) === -1) return false;
+    }
+    return true;
+  }
   var g;
   if(cur.n == 'prestigio_dinamico'){
     var paso = PRESTIGIO_DINAMICO[cur.id];
     g = { q: paso.q, modo:'type', resp: paso.r, h:'' };
   } else {
     g = gen(cur.n, cur.id);
-    // CAMBIO 1 - Si gen da teoria, reintenta una vez
-    if(g.modo !== 'type'){
-      g = gen(cur.n, 10 + Math.floor(Math.random() * 15));
+    // Reintenta hasta que sea tipeo y sin conceptos adelantados
+    var intentos = 0;
+    while((g.modo !== 'type' || !conceptosOk(g.resp)) && intentos < 20){
+      var arrLen = (PASOS_POR_NIVEL[cur.n] || []).length;
+      g = gen(cur.n, 10 + Math.floor(Math.random() * Math.max(1, arrLen - 10)));
+      intentos++;
     }
     if(g.modo !== 'type'){
       g.modo = 'type';
@@ -921,24 +949,32 @@ function siguienteExamen(){
   el('pregunta').innerHTML = g.q;
   el('ayuda').textContent = '';
   renderOpciones(true);
+  var inpE = el('inpResp');
+  if(inpE) inpE.disabled = false;
 }
 // Revisa respuesta de examen
 function checarExamen(val){
   if(respondido) return;
   var ok = norm(val || '') === norm(respReal);
   respondido = true;
+  var inpE = el('inpResp');
+  if(inpE) inpE.disabled = true;
   if(ok){ examenScore++; el('msg').innerHTML = '<span class="good">✅ CORRECTA - Llevas ' + examenScore + '/' + (examenIdx + 1) + '</span>'; }
-  else { el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + respReal + '</code></span>'; }
-  // CORREGIDO - Python con respuesta actual, no fija
+  else { el('msg').innerHTML = '<span class="bad">❌ INCORRECTA - Correcta era:<br><code>' + String(respReal).replace(/</g,'&lt;') + '</code></span>'; }
   if(typeof actualizarPythonBox === 'function') actualizarPythonBox(respReal);
+  if(typeof mostrarResultado === 'function') mostrarResultado(ok ? val : respReal);
   if(ok) sonidoGamer('bien'); else sonidoGamer('mal');
-  // CAMBIO 2 - Avanza siempre, aunque falles
   setTimeout(function(){ examenIdx++; siguienteExamen(); }, 1200);
 }
 // Termina y premia examen
 function terminarExamen(){
   examenActivo = false;
   window._examenTerminado = true;
+  if(el('tablasBox')) el('tablasBox').style.display = 'none';
+  if(el('resultadoBox')) el('resultadoBox').style.display = 'none';
+  if(el('pythonBox')) el('pythonBox').style.display = 'none';
+  el('esquemaBox').style.display = 'none';
+  el('msg').textContent = '';
   var paso = examenScore >= examenNecesario;
   el('tema').textContent = '📝 EXAMEN TERMINADO';
   el('pregunta').innerHTML = paso ? '🎉 ¡PASASTE EL EXAMEN! 🎉<br>Score: ' + examenScore + '/' + examenTotal : '😢 REPROBASTE<br>Score: ' + examenScore + '/' + examenTotal;
@@ -948,8 +984,8 @@ function terminarExamen(){
   el('btnPista').textContent = '💡 VER PISTA';
   el('contador').textContent = 'Examen terminado';
   el('barra').style.width = '100%';
-  if(paso){examenesPasados++;if(examenEsPrestigio) stats.examenesPrestigio++;xp += examenEsPrestigio ? 200 : 100;alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP');} else {
-    alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '/' + examenTotal + ' para pasar.');}
+  if(paso){ examenesPasados++; if(examenEsPrestigio) stats.examenesPrestigio++; xp += examenEsPrestigio ? 200 : 100; alert(examenEsPrestigio ? '🏆 ¡PRESTIGIO DESBLOQUEADO! ' + PRESTIGIOS[prestigioActual()] : '🎉 ¡EXAMEN PASADO! +100 XP'); }
+  else { alert('😢 REPROBASTE. Necesitabas ' + examenNecesario + '/' + examenTotal + ' para pasar.'); }
   guardar(); actualizarBurbujaRacha();
 }
 // ===== Niveles =====
