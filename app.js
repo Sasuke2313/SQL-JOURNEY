@@ -736,7 +736,7 @@ function construirPrestigioDinamico(){
       {q:'La mitad del nivel, redondeada a 1 decimal.', r:'SELECT nickname, ROUND(level / 2.0, 1) FROM players'}],
     fechas:[
       {q:'Players registrados desde 2024.', r:"SELECT * FROM players WHERE created_at >= '2024-01-01'"},
-      {q:'Solo el año de registro de cada player.', r:'SELECT nickname, EXTRACT(YEAR FROM created_at) FROM players'},
+      {q:'Solo el año de registro de cada player, con strftime.', r:"SELECT nickname, strftime('%Y', created_at) FROM players"},
       {q:'Matches de 2024 en adelante.', r:"SELECT * FROM matches WHERE fecha >= '2024-01-01'"}],
     orderby:[
       {q:'Ordena el reporte: nivel de mayor a menor.', r:'SELECT * FROM players ORDER BY level DESC'},
