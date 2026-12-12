@@ -71,8 +71,35 @@ function mostrarRedencion(r){
   el('redencionInput').focus();
   el('redencionInput').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();responderRedencion();}};
 }
-function responderRedencion(){var ok=norm(el('redencionInput').value)===norm(redencion.pregunta.r);el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=true;if(ok){racha=Math.floor(redencion.antes/2);alert('🔥 REDENCIÓN LOGRADA! Te quedas en '+racha+' de '+redencion.antes);}else{racha=0;redencion.usada=false;alert('💀 REDENCIÓN FALLIDA. Racha a 0.');}guardar();}
-function cerrarRedencion(){el('redencionBox').style.display='none';redencion.activa=false;redencion.usada=false;racha=0;guardar();}
+// Revisa respuesta de redencion
+function responderRedencion(){
+  var ok = norm(el('redencionInput').value) === norm(redencion.pregunta.r);
+  el('redencionBox').style.display = 'none';
+  redencion.activa = false;
+  redencion.usada = true;
+  if(ok){
+    racha = Math.floor(redencion.antes / 2);
+    respondido = true;
+    el('msg').innerHTML = '<span class="good">🔥 REDENCIÓN LOGRADA - Te quedas en ' + racha + ' de ' + redencion.antes + '</span>'
+      + '<br><button class="btn" onclick="intentarSiguiente()" style="background:#00ff9d;color:#000;margin-top:8px">▶ SIGUIENTE</button>';
+    alert('🔥 REDENCIÓN LOGRADA! Te quedas en ' + racha + ' de ' + redencion.antes);
+  } else {
+    racha = 0;
+    redencion.usada = false;
+    alert('💀 REDENCIÓN FALLIDA. Racha a 0.');
+  }
+  guardar();
+  actualizarBurbujaRacha();
+}
+// Rendirse en la redencion
+function cerrarRedencion(){
+  el('redencionBox').style.display = 'none';
+  redencion.activa = false;
+  redencion.usada = false;
+  racha = 0;
+  guardar();
+  actualizarBurbujaRacha();
+}
 
 // Busca elemento por id
 function el(i){ return document.getElementById(i); }
@@ -98,7 +125,7 @@ var NIV_TIT = {intro:'NIVEL 1 - INTRODUCCION',distinct:'NIVEL 2 - DISTINCT',wher
 var stats = {comandosCompletos:0,examenesPrestigio:0,examenesPerfectos:0,maestroHechos:0,mejorRacha:0,combo5:0,combo10:0,combo15:0,combo20:0,combo25:0,combo30:0,mejorWPM:0,diariaHechas:0,prestigioLogros:{}};
 try{ var _statsGuardadas = JSON.parse(lsGet('stats_sqljourney','{}')); if(_statsGuardadas) stats = Object.assign(stats, _statsGuardadas); }catch(e){}
 var tiempoInicio = null, wpmActual = 0;
-// Arranca cronómetro de tecleo
+// Arranca cronometro de tecleo
 function empezarWPM(){ if(!tiempoInicio) tiempoInicio = Date.now(); }
 // Calcula palabras por minuto
 function calcularWPM(texto){ if(!tiempoInicio) return 0; var min = (Date.now()-tiempoInicio)/60000; if(min <= 0) return 0; return Math.round((texto.length/5)/min); }
